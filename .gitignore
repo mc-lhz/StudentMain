@@ -1,0 +1,16 @@
+.dsh/
+node_modules/
+*.pyc
+__pycache__/
+*.log
+*.i64
+*.asm
+*.id0
+*.id1
+*.nam
+*.til
+*.idb
+*.exe
+*.dll
+Thumbs.db
+.DS_Store
