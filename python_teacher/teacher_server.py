@@ -39,6 +39,7 @@ students = {}
 rooms = {}
 lock = threading.Lock()
 running = True
+broadcasting = False   # 教师端是否正在推流
 
 def log(msg):
     ts = time.strftime("%H:%M:%S")
@@ -198,10 +199,24 @@ def media_loop():
                 log("媒体面收到来自 {}: {} 字节".format(addr, len(data)))
             except Exception:
                 pass
+        # 仅在教师端开启广播时向学生推流
+        if not broadcasting:
+            time.sleep(0.5)
+            continue
         with lock:
             targets = [s for s in students.values() if s.media_port is not None]
         if targets:
-            payload = b"\x00" * 1400
+            # 生成简单测试图像：横向彩色条（模拟老师画面）
+            width, height = 1280, 720
+            buf = bytearray()
+            for y in range(height):
+                for x in range(0, width, 3):
+                    r = (x * 256 // width) & 0xFF
+                    g = (y * 256 // height) & 0xFF
+                    b = 128
+                    buf.extend([r, g, b])
+            # 截取前 1400 字节作为单帧（UDP 单包限制）
+            payload = bytes(buf[:1400])
             header = make_header(MSG_SCREEN_STREAM, frame_seq, len(payload))
             frame_seq += 1
             for t in targets:
