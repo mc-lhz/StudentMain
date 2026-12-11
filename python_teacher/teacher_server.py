@@ -144,7 +144,12 @@ def dispatch_student_msg(sess, msg_type, payload, seq):
         sess.last_hb = time.time()
         sess.send(MSG_HEARTBEAT_ACK)
     elif msg_type == MSG_STUDENT_SCREEN:
-        log("学生画面回传元信息: {} len={}".format(sess.name, len(payload)))
+        # 学生注册媒体接收端口（用于老师->学生 UDP 推流）
+        try:
+            sess.media_port = int(payload.decode("utf-8", errors="replace"))
+        except Exception:
+            sess.media_port = MEDIA_PORT
+        log("学生画面回传元信息: {} media_port={}".format(sess.name, sess.media_port))
         sess.send(0x83, b"ACK")
     elif msg_type == MSG_DISCONNECT:
         raise ConnectionAbortedError("client requested disconnect")
