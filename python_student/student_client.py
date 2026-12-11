@@ -255,16 +255,18 @@ class StudentClient:
 
     def _capture_send_loop(self):
         while self.running:
-            if not self.connected:
+            # 仅在老师推流且学生已连接时回传画面
+            if not self.connected or not self.broadcasting:
                 time.sleep(0.5)
                 continue
             try:
                 w, h, data = capture_screen()
-                payload = encode_frame_placeholder(w, h, data)
-                header = make_header(MSG_STUDENT_SCREEN, self.seq, len(payload))
+                # UDP 单包限制：截取前 1400 字节作为测试帧（实际应 JPEG 压缩+RTP 分片）
+                chunk = data[:1400]
+                header = make_header(MSG_SCREEN_STREAM, self.seq, chunk)
                 self.seq += 1
                 if self.media_sock:
-                    self.media_sock.sendto(header + payload,
+                    self.media_sock.sendto(header,
                                            (TEACHER_HOST, MEDIA_PORT))
             except Exception as e:
                 self._append_status("屏幕回传异常: {}".format(e))
