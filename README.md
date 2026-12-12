@@ -16,6 +16,16 @@
 - `docs/PROTOCOL_ALIGNMENT.md` — 协议帧格式与消息类型对齐文档
 - `phase2/STATIC_ANALYSIS_REPORT.md` — IDA 静态分析报告
 
+## 原版软件文件（从 3H3jiyudianzijiaoshi2016.rar 解压）
+
+| 文件 | 说明 |
+|------|------|
+| `extracted_student/student.exe` | 原版学生客户端主程序 (17MB, AutoIt 编写, UPX 壳, ProductVersion 6.2.7.13488) |
+| `extracted_student/teacher.exe` | 原版教师端主程序 (25MB) |
+| `extracted_student/破解文件/TeacherMain.exe` | 破解版教师端 (6.3MB) |
+
+原版客户端在当前环境下无法正常冷启动（缺驱动/权限，退出码 0xC0000005），需在具备完整 Mythware 驱动环境的 VM 中以管理员身份运行，并应用注册表重定向（见 `docs/REDIRECT_SCHEME.md`）。
+
 ## 快速开始
 ```cmd
 :: 1. 启动教师端
