@@ -226,8 +226,13 @@ def media_loop():
                     pass
     sock.close()
 
-def console_loop():
+def console_loop(enable=True):
     global running
+    if not enable:
+        # 无交互式终端时：持续运行，不退出
+        while running:
+            time.sleep(3600)
+        return
     log("教师端控制台已就绪。命令：list / broadcast <on|off> / kick <ip> / quit")
     while running:
         try:
@@ -267,11 +272,11 @@ def console_loop():
             print("未知命令: {}".format(cmd), flush=True)
     log("控制台退出")
 
-def main():
+def main(no_console=False):
     threads = [
         threading.Thread(target=control_loop, daemon=True, name="control"),
         threading.Thread(target=media_loop, daemon=True, name="media"),
-        threading.Thread(target=console_loop, daemon=False, name="console"),
+        threading.Thread(target=console_loop, args=(not no_console,), daemon=False, name="console"),
     ]
     for t in threads:
         t.start()
@@ -281,7 +286,8 @@ def main():
 
 if __name__ == "__main__":
     try:
-        main()
+        no_console = "--no-console" in sys.argv
+        main(no_console=no_console)
     except KeyboardInterrupt:
         running = False
         log("教师端被中断")
