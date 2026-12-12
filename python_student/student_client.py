@@ -1,8 +1,15 @@
-# 学生客户端骨架 (Python 3.7 / Win7 兼容)
+# 学生客户端 (Python 3.7 / Win7 兼容)
 # 角色：连接模拟教师端，接收并弹出可缩放窗口显示老师画面，
 #       将本地屏幕作为学生画面回传。
 # 特性：纯标准库 (tkinter/socket/ctypes)，无服务、无驱动、不污染环境
-# 状态：骨架阶段，协议字段/帧格式待 StudentMain.exe 二进制到位后对齐
+# 状态：基于 IDA 静态分析对齐，协议字段暂定
+#
+# 静态分析关键发现 (StudentMain.exe):
+#   - 媒体接收: IScreenBroadcastPassive::CreateInstance, DecodeFromJPEGBuffer,
+#               LibAVCodec52 (FFmpeg libavcodec 52), LibProjector (渲染)
+#   - 媒体发送: IScreenBroadcastActive::CreateInstance, EncodeToJPEGBuffer,
+#               BROADCASTPARAMS, IStudentFrame, LibRTP20 (RTP/UDP)
+#   - 音频:       VoIP::IAudioMixerModule, IDSoundRendererModule, IDSoundRendererEnumModule
 
 import socket
 import threading
@@ -26,6 +33,7 @@ LOCAL_MEDIA_PORT = int(os.environ.get("LOCAL_MEDIA_PORT", "9100"))
 STUDENT_NAME = os.environ.get("STUDENT_NAME", "student-py")
 ROOM_ID = os.environ.get("ROOM_ID", "default")
 RECONNECT_INTERVAL = 3.0
+CAPTURE_INTERVAL = 0.1   # 屏幕采集间隔 (秒)
 
 # ---------- 协议常量（与教师端 teacher_server.py 对齐，暂定） ----------
 MSG_LOGIN      = 0x01
@@ -39,9 +47,11 @@ MSG_BROADCAST_STOP  = 0x11
 MSG_SCREEN_STREAM   = 0x20
 MSG_STUDENT_SCREEN  = 0x30
 MSG_DISCONNECT    = 0xFF
+MSG_PROTOCOL_INFO   = 0x80   # 教师端 -> 客户端：协议信息 (版本、媒体端口等)
 
 BUFFER_SIZE = 65535
 MAGIC = 0xA5C3
+RTP_MAX_PAYLOAD = 1400   # UDP 单包最大载荷 (以太网 MTU 1500 - IP 头 20 - UDP 头 8 - 帧头 9 ≈ 1463，保守取 1400)
 
 # ---------- Win32 屏幕采集 (ctypes，零第三方依赖) ----------
 user32 = ctypes.windll.user32
@@ -68,7 +78,7 @@ def capture_screen():
     return width, height, buf.raw
 
 def encode_frame_placeholder(width, height, data):
-    """占位：返回原始 RGB，后续接入真实编码库。"""
+    """占位：返回原始 RGB，后续接入真实编码库（如 EncodeToJPEGBuffer）。"""
     return data
 
 # ---------- 协议帧 ----------
@@ -96,6 +106,36 @@ def send_frame(sock, msg_type, payload=b"", seq=0):
     except Exception:
         return False
 
+# ---------- RTP 分片/重组 ----------
+def rtp_fragment(msg_type, payload, seq_base, max_payload=RTP_MAX_PAYLOAD):
+    """将大载荷拆分为多个 RTP 分片，每个分片带 9 字节帧头 + 分片头。
+    
+    分片头格式：
+      字节 0-1: total_fragments (大端)
+      字节 2-3: fragment_index (大端)
+    """
+    fragments = []
+    total = (len(payload) + max_payload - 1) // max_payload
+    if total == 0:
+        total = 1
+    for i in range(total):
+        chunk = payload[i * max_payload:(i + 1) * max_payload]
+        frag_header = struct.pack(">H H", total, i)
+        full_payload = frag_header + chunk
+        fragments.append(make_header(msg_type, seq_base + i, len(full_payload)) + full_payload)
+    return fragments
+
+def rtp_reassemble(fragments_dict, total_fragments):
+    """尝试重组 RTP 分片。返回完整载荷或 None。"""
+    if total_fragments <= 0:
+        return None
+    parts = []
+    for i in range(total_fragments):
+        if i not in fragments_dict:
+            return None
+        parts.append(fragments_dict[i])
+    return b"".join(parts)
+
 # ---------- 学生客户端 ----------
 class StudentClient:
     def __init__(self):
@@ -116,6 +156,11 @@ class StudentClient:
         self.base_image = None      # 原始 PhotoImage (未缩放)
         self.display_image = None   # 当前显示的（可能已缩放）
         self.video_frame = None     # 承载视频的容器 Frame
+        # RTP 重组缓存：{frame_seq: {frag_index: payload}}
+        self.rtp_cache = {}
+        self.rtp_total = {}
+        self.teacher_media_port = MEDIA_PORT  # 从 HEARTBEAT_ACK 中获取的教师端媒体端口
+        self.protocol_version = None
 
     def connect_control(self):
         while self.running and not self.connected:
@@ -177,12 +222,22 @@ class StudentClient:
         if msg_type == MSG_LOGIN_ACK:
             self._append_status("登录成功: {}".format(payload.decode("utf-8", errors="replace")))
             self._set_connected(True)
+        elif msg_type == MSG_PROTOCOL_INFO:
+            # 教师端返回协议版本、媒体端口等信息
+            if len(payload) >= 4:
+                self.protocol_version = payload[0]
+                self.teacher_media_port = struct.unpack("<H", payload[1:3])[0]
+            self._append_status("协议信息: 版本={} 教师媒体端口={}".format(
+                self.protocol_version, self.teacher_media_port))
         elif msg_type == MSG_JOIN_ACK:
             room = payload.decode("utf-8", errors="replace")
             self._append_status("加入房间: {}".format(room))
             self._update_detail(room=room)
         elif msg_type == MSG_HEARTBEAT_ACK:
-            pass
+            # HEARTBEAT_ACK 载荷可能携带教师端媒体端口 (2 字节小端)
+            if len(payload) >= 2:
+                self.teacher_media_port = struct.unpack("<H", payload[:2])[0]
+                self._update_detail(media_port=self.teacher_media_port)
         elif msg_type == MSG_BROADCAST_START:
             self.broadcasting = True
             self._append_status("老师开始推流")
@@ -240,8 +295,27 @@ class StudentClient:
             hdr = parse_header(data[:9])
             if hdr is None or hdr["type"] != MSG_SCREEN_STREAM:
                 continue
-            payload = data[9:9 + hdr["len"]]
-            self._push_frame(payload)
+            full_payload = data[9:9 + hdr["len"]]
+            # 解析 RTP 分片头 (total_fragments, fragment_index)
+            if len(full_payload) < 4:
+                continue
+            total_frags, frag_index = struct.unpack(">H H", full_payload[:4])
+            chunk_payload = full_payload[4:]
+            if total_frags == 1:
+                # 单片，直接渲染
+                self._push_frame(chunk_payload)
+            else:
+                # 多片，缓存重组
+                frame_seq = hdr["seq"]
+                if frame_seq not in self.rtp_cache:
+                    self.rtp_cache[frame_seq] = {}
+                    self.rtp_total[frame_seq] = total_frags
+                self.rtp_cache[frame_seq][frag_index] = chunk_payload
+                reassembled = rtp_reassemble(self.rtp_cache[frame_seq], total_frags)
+                if reassembled is not None:
+                    self._push_frame(reassembled)
+                    del self.rtp_cache[frame_seq]
+                    del self.rtp_total[frame_seq]
 
     def _push_frame(self, raw):
         if self.root is None:
@@ -264,7 +338,6 @@ class StudentClient:
 
             # 应用缩放（PhotoImage 支持 subsample / zoom，无需 PIL）
             if self.scale != 1.0:
-                # subsample 只支持整数因子，scale < 1 时取倒数
                 if self.scale < 1.0:
                     factor = int(round(1.0 / self.scale))
                     disp = img.subsample(factor, factor)
@@ -317,16 +390,20 @@ class StudentClient:
                 continue
             try:
                 w, h, data = capture_screen()
-                # UDP 单包限制：截取前 1400 字节作为测试帧（实际应 JPEG 压缩+RTP 分片）
-                chunk = data[:1400]
-                header = make_header(MSG_SCREEN_STREAM, self.seq, chunk)
-                self.seq += 1
+                encoded = encode_frame_placeholder(w, h, data)
+                # RTP 分片发送（UDP 单包限制）
+                fragments = rtp_fragment(MSG_SCREEN_STREAM, encoded, self.seq)
+                self.seq += len(fragments)
                 if self.media_sock:
-                    self.media_sock.sendto(header,
-                                           (TEACHER_HOST, MEDIA_PORT))
+                    target_port = self.teacher_media_port or MEDIA_PORT
+                    for frag in fragments:
+                        try:
+                            self.media_sock.sendto(frag, (TEACHER_HOST, target_port))
+                        except Exception:
+                            pass
             except Exception as e:
                 self._append_status("屏幕回传异常: {}".format(e))
-            time.sleep(0.1)
+            time.sleep(CAPTURE_INTERVAL)
 
     def _append_status(self, msg):
         ts = time.strftime("%H:%M:%S")
@@ -351,7 +428,7 @@ class StudentClient:
                 self.root.title("学生客户端 — 教师画面 (未连接)")
             self.root.after(0, _apply)
 
-    def _update_detail(self, room=None, broadcast=None):
+    def _update_detail(self, room=None, broadcast=None, media_port=None):
         """更新底部状态栏详细信息。"""
         if self.detail_var is None:
             return
@@ -359,6 +436,8 @@ class StudentClient:
         if room is not None:
             parts.append("房间: {}".format(room))
         parts.append("媒体: {}".format(LOCAL_MEDIA_PORT))
+        if media_port is not None:
+            parts.append("教师媒体: {}".format(media_port))
         if broadcast is not None:
             parts.append("广播: {}".format(broadcast))
         self.root.after(0, lambda: self.detail_var.set(" | ".join(parts)))

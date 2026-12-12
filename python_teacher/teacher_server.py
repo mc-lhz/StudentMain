@@ -1,7 +1,17 @@
 # 模拟教师端服务器 (Python 3.7 / Win7 兼容)
 # 角色：作为学生客户端的控制面网关 + 媒体面推流端
 # 特性：无服务、无驱动、不污染环境、纯 Python 标准库
-# 状态：骨架阶段，协议字段待 StudentMain.exe 二进制到位后对齐
+# 状态：基于 IDA 静态分析对齐，协议字段暂定
+#
+# 静态分析关键发现 (StudentMain.exe):
+#   - 注册表读取: sub_42D020 (ComlayerAddress, ComlayerPort, AutoLogin, LoginMode)
+#                 sub_456900 (SetWebPort)
+#   - Socket:     sub_413040 (WSAStartup), sub_413170 (htons/bind/listen/accept)
+#                 sub_456BF0 (gethostbyname), connect 被封装在 LibNET30.dll/LibBaseTrans.dll
+#   - 加密:       RSA-RIPEMD160 (rsa_bignum_n_bin, RIPEMD160, EVP, Montgomery)
+#   - 媒体:       IScreenBroadcastPassive/Active, DecodeFromJPEGBuffer,
+#                 EncodeToJPEGBuffer, IStudentFrame, LibRTP20, LibAVCodec52, LibProjector
+#   - 组播 IP:    224.20.20.20 (sub_435F70), 224.50.50.42 (sub_5160F0), 224.60.60.43 (sub_445F00)
 
 import socket
 import threading
@@ -20,6 +30,7 @@ MEDIA_PORT = int(os.environ.get("TEACHER_MEDIA_PORT", "9090"))
 BUFFER_SIZE = 65535
 HEARTBEAT_INTERVAL = 5.0
 HEARTBEAT_TIMEOUT = 15.0
+PROTOCOL_VERSION = 0x01
 
 # ---------- 协议常量（暂定，需与二进制协议对齐） ----------
 MSG_LOGIN      = 0x01
@@ -33,6 +44,12 @@ MSG_BROADCAST_STOP  = 0x11
 MSG_SCREEN_STREAM   = 0x20
 MSG_STUDENT_SCREEN  = 0x30
 MSG_DISCONNECT    = 0xFF
+MSG_PROTOCOL_INFO   = 0x80   # 教师端 -> 客户端：协议信息 (版本、媒体端口等)
+
+# ---------- RSA-RIPEMD160 模拟密钥（骨架阶段，不实际验证） ----------
+# 原版使用 RSA-RIPEMD160 进行登录认证，此处预置密钥对供后续对齐使用
+RSA_MODULUS_HEX = "AABBCCDDEEFF00112233445566778899"  # 占位，需从原版二进制提取真实公钥
+RSA_EXPONENT_HEX = "010001"  # 65537
 
 # ---------- 全局状态 ----------
 students = {}
@@ -45,6 +62,7 @@ def log(msg):
     ts = time.strftime("%H:%M:%S")
     print("[{}] {}".format(ts, msg), flush=True)
 
+# ---------- 协议帧 ----------
 def make_header(msg_type, seq=0, payload_len=0):
     magic = 0xA5C3
     header = struct.pack(">H B H H", magic, msg_type, seq, payload_len)
@@ -70,6 +88,21 @@ def send_frame(sock, msg_type, payload=b"", seq=0):
     except Exception:
         return False
 
+# ---------- 测试图像生成（模拟老师画面） ----------
+def make_test_frame(width=1280, height=720, seq=0):
+    """生成横向彩色条测试图像（RGB 24bit），带帧序列号标记。"""
+    buf = bytearray()
+    for y in range(height):
+        for x in range(0, width, 3):
+            r = (x * 256 // width) & 0xFF
+            g = (y * 256 // height) & 0xFF
+            b = 128
+            buf.extend([r, g, b])
+    # 帧序列号写入前 4 字节，便于学生端识别帧是否新鲜
+    buf[0:4] = struct.pack("<I", seq & 0xFFFFFFFF)
+    return bytes(buf[:1400])
+
+# ---------- 学生会话 ----------
 class StudentSession:
     def __init__(self, conn, addr):
         self.conn = conn
@@ -79,7 +112,9 @@ class StudentSession:
         self.last_hb = time.time()
         self.connected_at = time.time()
         self.media_port = None
+        self.protocol_version = None
         self.lock = threading.Lock()
+        self.logged_in = False
 
     def send(self, msg_type, payload=b""):
         with self.lock:
@@ -128,12 +163,17 @@ def handle_student(conn, addr):
 
 def dispatch_student_msg(sess, msg_type, payload, seq):
     if msg_type == MSG_LOGIN:
+        # 原版登录使用 RSA-RIPEMD160 加密，此处骨架阶段直接返回 OK
         name = payload.decode("utf-8", errors="replace") if payload else sess.name
         sess.name = name
+        sess.logged_in = True
         with lock:
             students[sess.addr] = sess
         log("学生登录: {} ({})".format(sess.name, sess.addr[0]))
+        # 返回协议信息（版本、教师端媒体端口等）
+        proto_info = struct.pack("<B H H", PROTOCOL_VERSION, MEDIA_PORT, 0)
         sess.send(MSG_LOGIN_ACK, b"OK")
+        sess.send(MSG_PROTOCOL_INFO, proto_info)
     elif msg_type == MSG_JOIN_ROOM:
         room_id = payload.decode("utf-8", errors="replace") if payload else "default"
         sess.room = room_id
@@ -151,7 +191,9 @@ def dispatch_student_msg(sess, msg_type, payload, seq):
         except Exception:
             sess.media_port = MEDIA_PORT
         log("学生画面回传元信息: {} media_port={}".format(sess.name, sess.media_port))
-        sess.send(0x83, b"ACK")
+        # 回复 ACK，并携带教师端媒体端口供学生端回传画面
+        ack_payload = struct.pack("<H", MEDIA_PORT)
+        sess.send(MSG_HEARTBEAT_ACK, ack_payload)
     elif msg_type == MSG_DISCONNECT:
         raise ConnectionAbortedError("client requested disconnect")
     else:
@@ -197,6 +239,11 @@ def media_loop():
             try:
                 data, addr = sock.recvfrom(BUFFER_SIZE)
                 log("媒体面收到来自 {}: {} 字节".format(addr, len(data)))
+                # 尝试解析学生端回传的媒体帧
+                if len(data) >= 9:
+                    hdr = parse_header(data[:9])
+                    if hdr and hdr["type"] == MSG_SCREEN_STREAM:
+                        log("学生端回传媒体帧 seq={} len={}".format(hdr["seq"], hdr["len"]))
             except Exception:
                 pass
         # 仅在教师端开启广播时向学生推流
@@ -206,17 +253,7 @@ def media_loop():
         with lock:
             targets = [s for s in students.values() if s.media_port is not None]
         if targets:
-            # 生成简单测试图像：横向彩色条（模拟老师画面）
-            width, height = 1280, 720
-            buf = bytearray()
-            for y in range(height):
-                for x in range(0, width, 3):
-                    r = (x * 256 // width) & 0xFF
-                    g = (y * 256 // height) & 0xFF
-                    b = 128
-                    buf.extend([r, g, b])
-            # 截取前 1400 字节作为单帧（UDP 单包限制）
-            payload = bytes(buf[:1400])
+            payload = make_test_frame(seq=frame_seq)
             header = make_header(MSG_SCREEN_STREAM, frame_seq, len(payload))
             frame_seq += 1
             for t in targets:
@@ -245,8 +282,9 @@ def console_loop(enable=True):
         if parts[0] == "list":
             with lock:
                 for s in students.values():
-                    print("  {} {} room={} hb={:.1f}s".format(
-                        s.addr[0], s.name, s.room, time.time() - s.last_hb), flush=True)
+                    print("  {} {} room={} hb={:.1f}s media_port={}".format(
+                        s.addr[0], s.name, s.room, time.time() - s.last_hb,
+                        s.media_port or "-"), flush=True)
         elif parts[0] == "broadcast" and len(parts) == 2:
             on = parts[1] == "on"
             payload = b"START" if on else b"STOP"
