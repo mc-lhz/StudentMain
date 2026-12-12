@@ -113,6 +113,9 @@ class StudentClient:
         self.video_label = None
         self.status_var = None
         self.scale = 1.0
+        self.base_image = None      # 原始 PhotoImage (未缩放)
+        self.display_image = None   # 当前显示的（可能已缩放）
+        self.video_frame = None     # 承载视频的容器 Frame
 
     def connect_control(self):
         while self.running and not self.connected:
@@ -148,6 +151,7 @@ class StudentClient:
             except Exception as e:
                 self._append_status("控制面异常: {}".format(e))
                 self.connected = False
+                self._set_connected(False)
                 try:
                     self.control_sock.close()
                 except Exception:
@@ -172,20 +176,26 @@ class StudentClient:
     def _dispatch_control(self, msg_type, payload):
         if msg_type == MSG_LOGIN_ACK:
             self._append_status("登录成功: {}".format(payload.decode("utf-8", errors="replace")))
+            self._set_connected(True)
         elif msg_type == MSG_JOIN_ACK:
-            self._append_status("加入房间: {}".format(payload.decode("utf-8", errors="replace")))
+            room = payload.decode("utf-8", errors="replace")
+            self._append_status("加入房间: {}".format(room))
+            self._update_detail(room=room)
         elif msg_type == MSG_HEARTBEAT_ACK:
             pass
         elif msg_type == MSG_BROADCAST_START:
             self.broadcasting = True
             self._append_status("老师开始推流")
+            self._update_detail(broadcast="ON")
             self._start_media_receiver()
         elif msg_type == MSG_BROADCAST_STOP:
             self.broadcasting = False
             self._append_status("老师停止推流")
+            self._update_detail(broadcast="OFF")
         elif msg_type == MSG_DISCONNECT:
             self._append_status("被服务器断开")
             self.connected = False
+            self._set_connected(False)
         else:
             self._append_status("未知控制消息 0x{:02X}".format(msg_type))
 
@@ -246,12 +256,58 @@ class StudentClient:
             expected = width * height * 3
             if len(raw) < expected:
                 raw = raw + b"\x00" * (expected - len(raw))
+
+            # 创建原始 PhotoImage
             img = tk.PhotoImage(data=raw, width=width, height=height,
                                 format="RGB")
-            self.video_label.config(image=img)
-            self.video_label.image = img
+            self.base_image = img
+
+            # 应用缩放（PhotoImage 支持 subsample / zoom，无需 PIL）
+            if self.scale != 1.0:
+                # subsample 只支持整数因子，scale < 1 时取倒数
+                if self.scale < 1.0:
+                    factor = int(round(1.0 / self.scale))
+                    disp = img.subsample(factor, factor)
+                else:
+                    factor = int(round(self.scale))
+                    disp = img.zoom(factor, factor)
+                self.display_image = disp
+            else:
+                self.display_image = img
+
+            self.video_label.config(image=self.display_image)
+            self.video_label.image = self.display_image  # 保持引用
+            self.video_label.config(text="")  # 清空占位文字
+            self.zoom_label.config(text="{}%".format(int(self.scale * 100)))
         except Exception:
             pass
+
+    def zoom_in(self):
+        self.scale = min(3.0, self.scale + 0.25)
+        self._refresh_zoom()
+
+    def zoom_out(self):
+        self.scale = max(0.25, self.scale - 0.25)
+        self._refresh_zoom()
+
+    def _refresh_zoom(self):
+        """用当前缩放比例重新渲染最近一帧。"""
+        if self.base_image is not None:
+            try:
+                if self.scale < 1.0:
+                    factor = int(round(1.0 / self.scale))
+                    disp = self.base_image.subsample(factor, factor)
+                elif self.scale > 1.0:
+                    factor = int(round(self.scale))
+                    disp = self.base_image.zoom(factor, factor)
+                else:
+                    disp = self.base_image
+                self.display_image = disp
+                self.video_label.config(image=self.display_image)
+                self.video_label.image = self.display_image
+                self.zoom_label.config(text="{}%".format(int(self.scale * 100)))
+            except Exception:
+                pass
 
     def _capture_send_loop(self):
         while self.running:
@@ -279,25 +335,83 @@ class StudentClient:
             self.root.after(0, lambda: self.status_var.set(line))
         print(line, flush=True)
 
+    def _set_connected(self, connected):
+        """更新连接状态指示灯和窗口标题。"""
+        self.connected = connected
+        if self.root is None:
+            return
+        if connected:
+            def _apply():
+                self.status_dot.config(fg="green")
+                self.root.title("学生客户端 — 教师画面 (已连接 {})".format(TEACHER_HOST))
+            self.root.after(0, _apply)
+        else:
+            def _apply():
+                self.status_dot.config(fg="red")
+                self.root.title("学生客户端 — 教师画面 (未连接)")
+            self.root.after(0, _apply)
+
+    def _update_detail(self, room=None, broadcast=None):
+        """更新底部状态栏详细信息。"""
+        if self.detail_var is None:
+            return
+        parts = []
+        if room is not None:
+            parts.append("房间: {}".format(room))
+        parts.append("媒体: {}".format(LOCAL_MEDIA_PORT))
+        if broadcast is not None:
+            parts.append("广播: {}".format(broadcast))
+        self.root.after(0, lambda: self.detail_var.set(" | ".join(parts)))
+
     def build_gui(self):
         root = tk.Tk()
-        root.title("学生客户端 — 教师画面 (Python 3.7 骨架)")
-        root.geometry("900x600")
+        root.title("学生客户端 — 教师画面 (未连接)")
+        root.geometry("960x700")
+        root.minsize(400, 300)
+
+        # ---------- 顶部工具栏 ----------
         top = ttk.Frame(root)
         top.pack(side=tk.TOP, fill=tk.X)
+
         self.status_var = tk.StringVar(value="等待连接教师端...")
         ttk.Label(top, textvariable=self.status_var, anchor="w").pack(side=tk.LEFT, padx=8, pady=4)
+
+        # 连接状态指示灯
+        self.status_dot = tk.Label(top, text="●", fg="gray", font=("Arial", 12))
+        self.status_dot.pack(side=tk.LEFT, padx=(0, 8))
+
+        # 缩放控制
+        ttk.Label(top, text="缩放:").pack(side=tk.RIGHT, padx=(4, 0))
+        ttk.Button(top, text="-", width=2, command=self.zoom_out).pack(side=tk.RIGHT, padx=1)
+        self.zoom_label = ttk.Label(top, text="100%", width=5, anchor="center")
+        self.zoom_label.pack(side=tk.RIGHT, padx=1)
+        ttk.Button(top, text="+", width=2, command=self.zoom_in).pack(side=tk.RIGHT, padx=1)
         ttk.Button(top, text="重连", command=lambda: None).pack(side=tk.RIGHT, padx=6)
+
+        # ---------- 视频显示区（可缩放，带滚动条） ----------
         canvas_frame = ttk.Frame(root)
         canvas_frame.pack(side=tk.TOP, fill=tk.BOTH, expand=True)
-        canvas = tk.Canvas(canvas_frame, bg="black")
-        canvas.pack(fill=tk.BOTH, expand=True)
-        self.video_label = tk.Label(canvas, bg="black", text="老师画面将在此显示",
-                                    fg="gray")
+
+        self.video_canvas = tk.Canvas(canvas_frame, bg="black", highlightthickness=0)
+        self.video_canvas.pack(side=tk.TOP, fill=tk.BOTH, expand=True)
+
+        # 视频画面标签，居中放置
+        self.video_label = tk.Label(self.video_canvas, bg="black",
+                                    text="老师画面将在此显示", fg="gray")
         self.video_label.place(relx=0.5, rely=0.5, anchor=tk.CENTER)
+
         def on_resize(event):
-            pass
-        canvas.bind("<Configure>", on_resize)
+            # 窗口大小变化时保持画面居中
+            self.video_label.place(relx=0.5, rely=0.5, anchor=tk.CENTER)
+        self.video_canvas.bind("<Configure>", on_resize)
+
+        # ---------- 底部状态栏 ----------
+        bottom = ttk.Frame(root)
+        bottom.pack(side=tk.BOTTOM, fill=tk.X)
+        self.detail_var = tk.StringVar(value="房间: - | 媒体: - | 帧率: -")
+        ttk.Label(bottom, textvariable=self.detail_var, anchor="w",
+                  font=("Consolas", 9)).pack(side=tk.LEFT, padx=8, pady=2)
+
         self.root = root
         root.protocol("WM_DELETE_WINDOW", self._on_close)
         return root
