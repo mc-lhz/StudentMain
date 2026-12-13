@@ -12,5 +12,31 @@ __pycache__/
 *.idb
 *.exe
 *.dll
+*.sys
+*.pdb
+*.lib
 Thumbs.db
 .DS_Store
+
+# ---- 大体积分发包与提取物（不入库）----
+*.rar
+*.zip
+*.7z
+autoit_dump/
+extracted_student/
+work/
+
+# ---- 运行期产物 / 临时数据 ----
+phase2/*.json
+phase2/shot*.png
+phase2/windows*.json
+phase2/children*.json
+phase2/after_*.json
+phase2/sniff*.json
+phase2/start_original_login.json
+teacher_run.log
+*.pid
+listen_out*.txt
+listen_err*.txt
+test_err.txt
+test_pid.txt
