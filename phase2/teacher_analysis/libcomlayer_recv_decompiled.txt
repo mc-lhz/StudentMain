@@ -1,0 +1,461 @@
+
+=== 0x10002980 sub_10002980 ===
+int __thiscall sub_10002980(int this)
+{
+  unsigned int Handle; // eax
+  unsigned int v3; // eax
+  DWORD v4; // eax
+  int v5; // ecx
+  int v6; // eax
+  bool v7; // zf
+  int v8; // ecx
+  int v9; // eax
+  int v10; // ecx
+  void (__thiscall *v11)(int); // edx
+  int v12; // edi
+  int (__thiscall *v13)(int); // edx
+  int v14; // eax
+  int v15; // eax
+  char v16; // al
+  CTransactionHandler *v17; // edi
+  int v18; // ebp
+  void (__thiscall **v19)(CTransactionHandler *, int); // ebx
+  int v20; // eax
+  int v21; // eax
+  CTransactionHandler *v22; // edi
+  char v24; // [esp-Ch] [ebp-628h] BYREF
+  int v25; // [esp-8h] [ebp-624h]
+  int v26; // [esp-4h] [ebp-620h]
+  int v27; // [esp+0h] [ebp-61Ch]
+  int v28; // [esp+4h] [ebp-618h]
+  int v29; // [esp+8h] [ebp-614h]
+  int v30; // [esp+Ch] [ebp-610h]
+  int v31; // [esp+10h] [ebp-60Ch]
+  int v32; // [esp+20h] [ebp-5FCh]
+  DWORD v33; // [esp+24h] [ebp-5F8h] BYREF
+  unsigned int v34; // [esp+28h] [ebp-5F4h] BYREF
+  unsigned int v35; // [esp+2Ch] [ebp-5F0h] BYREF
+  _BYTE v36[4]; // [esp+30h] [ebp-5ECh] BYREF
+  _DWORD v37[3]; // [esp+34h] [ebp-5E8h] BYREF
+  unsigned int v38; // [esp+40h] [ebp-5DCh] BYREF
+  HANDLE hEvents[3]; // [esp+44h] [ebp-5D8h] BYREF
+  unsigned int v40[2]; // [esp+50h] [ebp-5CCh] BYREF
+  _BYTE v41[20]; // [esp+58h] [ebp-5C4h] BYREF
+  _BYTE v42[1452]; // [esp+6Ch] [ebp-5B0h] BYREF
+  int v43; // [esp+618h] [ebp-4h]
+
+  CNetworkEvent::CNetworkEvent((CNetworkEvent *)v36);
+  v43 = 0;
+  CNetworkEvent::Create((CNetworkEvent *)v36);
+  Handle = CUDPSocket::GetHandle((CUDPSocket *)(this + 180));
+  CNetworkEvent::Select((CNetworkEvent *)v37, Handle, v30);
+  hEvents[0] = *(HANDLE *)(this + 20);
+  hEvents[1] = CNetworkEvent::GetHandle((CNetworkEvent *)v36);
+  v3 = _time64(nullptr);
+  srand(v3);
+  rand();
+  v40[1] = this + 84;
+  v32 = 1;
+  hEvents[2] = (HANDLE)(this + 24);
+  do
+  {
+    v4 = WSAWaitForMultipleEvents(2u, hEvents, 0, 0x14u, 0);
+    if ( v4 )
+    {
+      if ( v4 == 1 )
+      {
+        CNetworkEvent::Reset((CNetworkEvent *)v36);
+        CIpAddress::CIpAddress((CIpAddress *)v41);
+        LOBYTE(v43) = 1;
+        if ( CUDPSocket::Receive((CUDPSocket *)(this + 180), v42, 0x5A0u, &v35, (struct CIpAddress *)v41)
+          && CIpAddress::GetIpAddress((CIpAddress *)v41) != *(_DWORD *)(this + 4)
+          && CIpAddress::GetIpAddress((CIpAddress *)v41) )
+        {
+          sub_10002180(v42, v35);
+        }
+        LOBYTE(v43) = 0;
+        CIpAddress::~CIpAddress((CIpAddress *)v41);
+      }
+    }
+    else
+    {
+      v32 = 0;
+    }
+    EnterCriticalSection((LPCRITICAL_SECTION)(this + 84));
+    v5 = *(_DWORD *)(this + 80);
+    LOBYTE(v43) = 2;
+    v6 = sub_10001E40(v5);
+    v7 = v32 == 0;
+    *(_DWORD *)(this + 108) = v6;
+    if ( !v7 )
+    {
+      while ( 1 )
+      {
+        v8 = *(_DWORD *)(this + 108);
+        if ( !v8 )
+          break;
+        v9 = (*(int (__thiscall **)(int))(*(_DWORD *)v8 + 16))(v8);
+        v10 = *(_DWORD *)(this + 108);
+        v11 = *(void (__thiscall **)(int))(*(_DWORD *)v10 + 24);
+        v29 = v9;
+        v37[2] = &v24;
+        v11(v10);
+        v12 = *(_DWORD *)(this + 108);
+        v13 = *(int (__thiscall **)(int))(*(_DWORD *)v12 + 4);
+        v42[1448] = 3;
+        v14 = v13(v12);
+        v15 = (**(int (__thiscall ***)(int, int))v12)(v12, v14);
+        LOBYTE(v43) = 2;
+        sub_10002230(v15, &v24, v24, v25, v26, v27, v28, v29);
+        v16 = (*(int (__thiscall **)(_DWORD))(**(_DWORD **)(this + 108) + 16))(*(_DWORD *)(this + 108));
+        v17 = (CTransactionHandler *)sub_10006B80(v16);
+        if ( v17 )
+        {
+          v18 = *(_DWORD *)(this + 108);
+          v19 = (void (__thiscall **)(CTransactionHandler *, int))(*(_DWORD *)v17 + 8);
+          v20 = (*(int (__thiscall **)(int))(*(_DWORD *)v18 + 4))(v18);
+          v21 = (**(int (__thiscall ***)(int, int))v18)(v18, v20);
+          (*v19)(v17, v21);
+          CTransactionHandler::Release(v17);
+        }
+        sub_10001F90(*(_DWORD *)(this + 108));
+        *(_DWORD *)(this + 108) = sub_10001E40(*(_DWORD *)(this + 80));
+      }
+    }
+    LeaveCriticalSection((LPCRITICAL_SECTION)(this + 84));
+    EnterCriticalSection((LPCRITICAL_SECTION)(this + 24));
+    LOBYTE(v43) = 4;
+    if ( v32 )
+    {
+      while ( CTimeoutHeap::PeekMin((CTimeoutHeap *)(this + 48), &v33, nullptr, nullptr, nullptr)
+           && v33 <= GetTickCount() )
+      {
+        CTimeoutHeap::ExtractMin((CTimeoutHeap *)(this + 48), &v33, &v34, &v38, v40);
+        v22 = (CTransactionHandler *)sub_10006B80(v34);
+        if ( v22 )
+        {
+          (*(void (__thiscall **)(CTransactionHandler *, unsigned int))(*(_DWORD *)v22 + 4))(v22, v38);
+          CTransactionHandler::Release(v22);
+        }
+      }
+    }
+    LOBYTE(v43) = 0;
+    LeaveCriticalSection((LPCRITICAL_SECTION)(this + 24));
+    sub_10006430(v30, v31);
+  }
+  while ( v32 );
+  v43 = -1;
+  CNetworkEvent::~CNetworkEvent((CNetworkEvent *)v36);
+  return 0;
+}
+
+
+=== 0x10002F30 sub_10002F30 ===
+void __thiscall sub_10002F30(int this, int a2)
+{
+  struct _RTL_CRITICAL_SECTION *v3; // edi
+  int v4; // ecx
+  void *v5; // ecx
+
+  v3 = (struct _RTL_CRITICAL_SECTION *)(this + 12);
+  EnterCriticalSection((LPCRITICAL_SECTION)(this + 12));
+  *(_DWORD *)(this + 116) = (unsigned int)(*(_DWORD *)(this + 116) + sub_10002D20(a2)) % *(_DWORD *)(this + 104);
+  *(_DWORD *)(this + 108) += sub_10002D20(v4);
+  operator delete(v5);
+  SetEvent(*(HANDLE *)(this + 84));
+  LeaveCriticalSection(v3);
+}
+
+
+=== 0x10002F80 sub_10002F80 ===
+_DWORD *__thiscall sub_10002F80(int this, unsigned int a2, int a3)
+{
+  struct _RTL_CRITICAL_SECTION *v4; // edi
+  unsigned int v5; // ebx
+  int v6; // ecx
+  unsigned int v7; // eax
+  int v8; // eax
+  _DWORD *v10; // eax
+  int v11; // ecx
+  _DWORD *v12; // ebp
+  int v13; // [esp+14h] [ebp-18h]
+  int v14; // [esp+18h] [ebp-14h]
+
+  v4 = (struct _RTL_CRITICAL_SECTION *)(this + 12);
+  EnterCriticalSection((LPCRITICAL_SECTION)(this + 12));
+  v5 = a2;
+  v13 = *(_DWORD *)(this + 108);
+  v14 = *(_DWORD *)(this + 112);
+  while ( *(_DWORD *)(this + 108) >= v5 )
+  {
+LABEL_5:
+    v6 = *(_DWORD *)(this + 112);
+    v7 = *(_DWORD *)(this + 104);
+    if ( v6 + v5 <= v7 )
+    {
+      v10 = operator new(0x10u);
+      if ( v10 )
+      {
+        v11 = *(_DWORD *)(this + 112) + *(_DWORD *)(this + 120);
+        *v10 = &CEventItem::`vftable';
+        v10[1] = a2;
+        v10[2] = v11;
+        v10[3] = v5;
+        v12 = v10;
+      }
+      else
+      {
+        v12 = nullptr;
+      }
+      *(_DWORD *)(this + 112) += v5;
+      *(_DWORD *)(this + 108) -= v5;
+      LeaveCriticalSection(v4);
+      return v12;
+    }
+    v8 = v7 - v6;
+    *(_DWORD *)(this + 108) -= v8;
+    a2 += v8;
+    *(_DWORD *)(this + 112) = 0;
+  }
+  while ( a3 )
+  {
+    ResetEvent(*(HANDLE *)(this + 84));
+    LeaveCriticalSection(v4);
+    WaitForSingleObject(*(HANDLE *)(this + 84), 0xFFFFFFFF);
+    ResetEvent(*(HANDLE *)(this + 84));
+    EnterCriticalSection(v4);
+    if ( *(_DWORD *)(this + 108) >= v5 )
+      goto LABEL_5;
+  }
+  *(_DWORD *)(this + 108) = v13;
+  *(_DWORD *)(this + 112) = v14;
+  LeaveCriticalSection(v4);
+  return nullptr;
+}
+
+
+=== 0x100022C0 sub_100022C0 ===
+char *__thiscall sub_100022C0(char *this, int a2)
+{
+  int v3; // eax
+  int v4; // eax
+  void *v5; // eax
+  int v6; // eax
+
+  *(_DWORD *)this = &CCommunicationLayer::`vftable';
+  CTimeoutHeap::CTimeoutHeap((CTimeoutHeap *)(this + 48), nullptr, 1024, 0x7FFFFFFF, 1024);
+  CUDPSocket::CUDPSocket((CUDPSocket *)(this + 112));
+  CUDPSocket::CUDPSocket((CUDPSocket *)(this + 180));
+  *((_DWORD *)this + 4) = 0;
+  *((_DWORD *)this + 5) = 0;
+  *((_DWORD *)this + 27) = 0;
+  InitializeCriticalSection((LPCRITICAL_SECTION)this + 1);
+  InitializeCriticalSection((LPCRITICAL_SECTION)(this + 84));
+  *((_DWORD *)this + 19) = a2;
+  (*(void (__thiscall **)(int))(*(_DWORD *)a2 + 4))(a2);
+  if ( operator new(0x54u) )
+    v3 = sub_10001B00(1440);
+  else
+    v3 = 0;
+  *((_DWORD *)this + 20) = v3;
+  if ( operator new(0x38u) )
+    v4 = sub_100073F0();
+  else
+    v4 = 0;
+  *((_DWORD *)this + 62) = v4;
+  v5 = operator new(0x2Cu);
+  if ( v5 )
+    v6 = sub_100051C0(v5);
+  else
+    v6 = 0;
+  *((_DWORD *)this + 63) = v6;
+  *((_DWORD *)this + 64) = 1;
+  return this;
+}
+
+
+=== 0x100024C0 sub_100024C0 ===
+int __thiscall sub_100024C0(char *lpParameter, int a2, unsigned int a3, unsigned __int16 a4)
+{
+  bool v5; // zf
+  HANDLE EventW; // eax
+  bool v7; // bl
+  bool v8; // bl
+  HANDLE v9; // eax
+  const struct CIpAddress *v11; // [esp-38h] [ebp-9Ch]
+  const struct CIpAddress *v12; // [esp-2Ch] [ebp-90h]
+  const struct CIpAddress *v13; // [esp-14h] [ebp-78h]
+  int v14; // [esp+0h] [ebp-64h] BYREF
+  _BYTE v15[20]; // [esp+10h] [ebp-54h] BYREF
+  int v16; // [esp+24h] [ebp-40h] BYREF
+  int v17; // [esp+28h] [ebp-3Ch] BYREF
+  _DWORD pExceptionObject[2]; // [esp+2Ch] [ebp-38h] BYREF
+  int v19; // [esp+34h] [ebp-30h] BYREF
+  DWORD ThreadId; // [esp+38h] [ebp-2Ch] BYREF
+  _BYTE v21[20]; // [esp+3Ch] [ebp-28h] BYREF
+  int *v22; // [esp+54h] [ebp-10h]
+  int v23; // [esp+60h] [ebp-4h]
+
+  v22 = &v14;
+  v5 = *((_DWORD *)lpParameter + 4) == 0;
+  pExceptionObject[1] = lpParameter;
+  if ( v5 )
+  {
+    *((_DWORD *)lpParameter + 1) = a2;
+    *((_WORD *)lpParameter + 6) = a4;
+    v23 = 0;
+    *((_DWORD *)lpParameter + 2) = a3;
+    CIpAddress::CIpAddress((CIpAddress *)v21, a3, a4);
+    LOBYTE(v23) = 1;
+    EventW = CreateEventW(nullptr, 0, 0, nullptr);
+    *((_DWORD *)lpParameter + 5) = EventW;
+    if ( !EventW )
+    {
+      pExceptionObject[0] = 0;
+      CxxThrowException(pExceptionObject, (_ThrowInfo *)&_TI1H);
+    }
+    v13 = CIpAddress::CIpAddress((CIpAddress *)v15, *((_DWORD *)lpParameter + 1), 0);
+    LOBYTE(v23) = 2;
+    v7 = CUDPSocket::Create((CUDPSocket *)(lpParameter + 112), v13) == 0;
+    LOBYTE(v23) = 1;
+    CIpAddress::~CIpAddress((CIpAddress *)v15);
+    if ( v7 )
+    {
+      v17 = 0;
+      CxxThrowException(&v17, (_ThrowInfo *)&_TI1H);
+    }
+    if ( CIpAddress::IsBroadcastAddress((CIpAddress *)v21) )
+      CUDPSocket::EnableBroadcast((CUDPSocket *)(lpParameter + 112));
+    CUDPSocket::SetSendBufferSize((CUDPSocket *)(lpParameter + 112), 0x10000);
+    CUDPSocket::SetLoopback((CUDPSocket *)(lpParameter + 112), 0);
+    CUDPSocket::SetTTL((CUDPSocket *)(lpParameter + 112), 64);
+    v12 = CIpAddress::CIpAddress((CIpAddress *)v15, *((_DWORD *)lpParameter + 1), *((_WORD *)lpParameter + 6));
+    LOBYTE(v23) = 3;
+    v8 = CUDPSocket::Create((CUDPSocket *)(lpParameter + 180), v12) == 0;
+    LOBYTE(v23) = 1;
+    CIpAddress::~CIpAddress((CIpAddress *)v15);
+    if ( v8 )
+    {
+      v16 = 0;
+      CxxThrowException(&v16, (_ThrowInfo *)&_TI1H);
+    }
+    if ( CIpAddress::IsMulticastAddress((CIpAddress *)v21) )
+    {
+      v11 = CIpAddress::CIpAddress((CIpAddress *)v15, *((_DWORD *)lpParameter + 2), *((_WORD *)lpParameter + 6));
+      LOBYTE(v23) = 4;
+      CUDPSocket::JoinMulticastGroup((CUDPSocket *)(lpParameter + 180), v11);
+      LOBYTE(v23) = 1;
+      CIpAddress::~CIpAddress((CIpAddress *)v15);
+    }
+    else if ( CIpAddress::IsBroadcastAddress((CIpAddress *)v21) )
+    {
+      CUDPSocket::EnableBroadcast((CUDPSocket *)(lpParameter + 180));
+    }
+    CUDPSocket::SetRecvBufferSize((CUDPSocket *)(lpParameter + 180), 0x10000);
+    ThreadId = 0;
+    v9 = CreateThread(nullptr, 0, StartAddress, lpParameter, 4u, &ThreadId);
+    *((_DWORD *)lpParameter + 4) = v9;
+    if ( !v9 )
+    {
+      v19 = 0;
+      CxxThrowException(&v19, (_ThrowInfo *)&_TI1H);
+    }
+    SetThreadPriority(v9, 2);
+    ResumeThread(*((HANDLE *)lpParameter + 4));
+    LOBYTE(v23) = 0;
+    CIpAddress::~CIpAddress((CIpAddress *)v21);
+  }
+  return 1;
+}
+
+
+=== 0x10002720 sub_10002720 ===
+int __thiscall sub_10002720(struct _RTL_CRITICAL_SECTION *this, unsigned int a2, int a3, unsigned int a4)
+{
+  DWORD TickCount; // eax
+  int v7; // eax
+  int v8; // edi
+  struct _RTL_CRITICAL_SECTION *v9; // [esp-4h] [ebp-20h]
+
+  if ( !this->LockSemaphore )
+    return 0;
+  EnterCriticalSection(this + 1);
+  TickCount = GetTickCount();
+  v7 = CTimeoutHeap::Insert((CTimeoutHeap *)(this + 2), a3 + TickCount, a2, a4, 0);
+  v9 = this + 1;
+  v8 = v7;
+  LeaveCriticalSection(v9);
+  return v8;
+}
+
+
+=== 0x100027C0 sub_100027C0 ===
+void __thiscall sub_100027C0(struct _RTL_CRITICAL_SECTION *this, unsigned int a2, unsigned int a3)
+{
+  struct _RTL_CRITICAL_SECTION *v4; // esi
+
+  v4 = this + 1;
+  EnterCriticalSection(this + 1);
+  CTimeoutHeap::Delete((CTimeoutHeap *)(this + 2), a2, a3, 0, 3u);
+  LeaveCriticalSection(v4);
+}
+
+
+=== 0x10002830 sub_10002830 ===
+int __thiscall sub_10002830(int this, char a2)
+{
+  struct _RTL_CRITICAL_SECTION *v2; // esi
+
+  v2 = (struct _RTL_CRITICAL_SECTION *)(this + 84);
+  EnterCriticalSection((LPCRITICAL_SECTION)(this + 84));
+  sub_10001F00(a2);
+  LeaveCriticalSection(v2);
+  return 1;
+}
+
+
+=== 0x100028A0 sub_100028A0 ===
+int __thiscall sub_100028A0(int this, int a2)
+{
+  struct _RTL_CRITICAL_SECTION *v3; // ebp
+  bool v4; // zf
+  int (__thiscall *v6)(int); // edx
+  int v7; // eax
+  int v8; // eax
+  int v9; // esi
+  char v11; // [esp-18h] [ebp-38h] BYREF
+  int v12; // [esp-14h] [ebp-34h]
+  int v13; // [esp-10h] [ebp-30h]
+  int v14; // [esp-Ch] [ebp-2Ch]
+  int v15; // [esp-8h] [ebp-28h]
+  int v16; // [esp-4h] [ebp-24h]
+  int v17; // [esp+10h] [ebp-10h]
+  char v18; // [esp+18h] [ebp-8h]
+  int v19; // [esp+1Ch] [ebp-4h]
+
+  v3 = (struct _RTL_CRITICAL_SECTION *)(this + 84);
+  v17 = this + 84;
+  EnterCriticalSection((LPCRITICAL_SECTION)(this + 84));
+  v4 = *(_DWORD *)(this + 108) == 0;
+  v19 = 0;
+  if ( v4 )
+  {
+    *(_DWORD *)(this + 108) = a2;
+    v16 = (*(int (__thiscall **)(int))(*(_DWORD *)a2 + 16))(a2);
+    (*(void (__thiscall **)(int))(*(_DWORD *)a2 + 24))(a2);
+    v6 = *(int (__thiscall **)(int))(*(_DWORD *)a2 + 4);
+    v18 = 1;
+    v7 = v6(a2);
+    v8 = (**(int (__thiscall ***)(int, int))a2)(a2, v7);
+    LOBYTE(v19) = 0;
+    v9 = sub_10002230(v8, &v11, v11, v12, v13, v14, v15, v16);
+    LeaveCriticalSection(v3);
+    return v9;
+  }
+  else
+  {
+    sub_10001F00(a2);
+    LeaveCriticalSection(v3);
+    return 1;
+  }
+}

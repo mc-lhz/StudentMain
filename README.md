@@ -8,12 +8,21 @@
 - 学生端使用 Python 3.7/3.9 实现：连接教师端、弹出可缩放窗口显示老师画面、将本地屏幕作为学生画面回传；
 - 通过修改配置文件 / hosts / IP 别名，使客户端连接到本地 Python 教师端。
 
+## 当前状态
+
+- Python 纪念版：纯标准库、无服务/驱动，已端到端验证；
+- **原版客户端：`TeacherMain.exe` + `StudentMain.exe` 已同机完成发现、上线和成员列表展示**；
+- 原版一键回归：`python phase2\run_original_e2e.py`；
+- 详细结论：`docs/PHASE5_original_teacher_student_e2e.md`。
+
 ## 目录结构
 - `python_teacher/teacher_server.py` — Python 教师端（TCP 控制面 8090 + UDP 媒体面 9090）
 - `python_student/student_client.py` — Python 学生客户端（tkinter GUI + ctypes 截屏 + UDP 回传）
 - `phase2/test_*.py` — 握手/媒体/全流程测试脚本
+- `phase2/run_original_e2e.py` — 原版教师端 + 原版学生端一键回归
 - `docs/REDIRECT_SCHEME.md` — 注册表 / IP 重定向方案
-- `docs/PROTOCOL_ALIGNMENT.md` — 协议帧格式与消息类型对齐文档
+- `docs/PROTOCOL_ALIGNMENT.md` — 原版真实协议与 Python 纪念版协议
+- `docs/PHASE5_original_teacher_student_e2e.md` — 原版端到端最终报告
 - `phase2/STATIC_ANALYSIS_REPORT.md` — IDA 静态分析报告
 
 ## 原版软件文件（从 3H3jiyudianzijiaoshi2016.rar 解压）
@@ -24,9 +33,21 @@
 | `extracted_student/teacher.exe` | 原版教师端主程序 (25MB) |
 | `extracted_student/破解文件/TeacherMain.exe` | 破解版教师端 (6.3MB) |
 
-原版客户端在当前环境下无法正常冷启动（缺驱动/权限，退出码 0xC0000005），需在具备完整 Mythware 驱动环境的 VM 中以管理员身份运行，并应用注册表重定向（见 `docs/REDIRECT_SCHEME.md`）。
+原版客户端早期因缺少 `LanguageID` 崩溃；补齐注册表、教师端资源和同机发现/媒体补丁后，原版教师端与原版学生端已完成端到端互联。详见 `docs/PHASE5_original_teacher_student_e2e.md`。
 
-## 快速开始
+## 原版端到端快速开始
+```powershell
+cd F:\Reverse\reverse\reverse_analysis
+python phase2\run_original_e2e.py
+```
+
+成功时输出 `RESULT=E2E_OK`，并生成教师端在线截图。默认测试结束会清理双方进程；如需保留界面：
+
+```powershell
+python phase2\run_original_e2e.py --keep-running
+```
+
+## Python 纪念版快速开始
 ```cmd
 :: 1. 启动教师端
 set TEACHER_CONTROL_HOST=0.0.0.0

@@ -1,0 +1,175 @@
+
+=== 0x004156D0 sub_4156D0 ===
+DWORD __stdcall sub_4156D0(LPVOID lpThreadParameter)
+{
+  return (*(DWORD (__thiscall **)(LPVOID))(*(_DWORD *)lpThreadParameter + 8))(lpThreadParameter);
+}
+
+
+=== 0x00415EC0 sub_415EC0 ===
+void __thiscall sub_415EC0(LPSTR *this, LPCWSTR lpString, UINT CodePage)
+{
+  int v4; // edi
+  int v5; // eax
+  BOOL v6; // esi
+  int v7; // esi
+
+  if ( lpString )
+  {
+    v4 = lstrlenW(lpString) + 1;
+    sub_415D00((int)this, 4 * v4, (int)(this + 1), 128);
+    v5 = WideCharToMultiByte(CodePage, 0, lpString, v4, *this, 4 * v4, nullptr, nullptr);
+    v6 = v5 == 0;
+    if ( !v5 )
+    {
+      if ( GetLastError() == 122 )
+      {
+        v7 = WideCharToMultiByte(CodePage, 0, lpString, v4, nullptr, 0, nullptr, nullptr);
+        sub_415D00((int)this, v7, (int)(this + 1), 128);
+        v6 = WideCharToMultiByte(CodePage, 0, lpString, v4, *this, v7, nullptr, nullptr) == 0;
+      }
+      if ( v6 )
+        ATL::AtlThrowLastWin32();
+    }
+  }
+  else
+  {
+    *this = nullptr;
+  }
+}
+
+
+=== 0x00416260 sub_416260 ===
+int __thiscall sub_416260(char *lpParameter, LPCWSTR lpString, LPCWSTR a3, unsigned __int16 a4)
+{
+  UINT v5; // eax
+  UINT v6; // eax
+  unsigned int v7; // eax
+  const struct CIpAddress *v8; // eax
+  bool v9; // bl
+  void (__cdecl *v10)(void *); // esi
+  char *v11; // eax
+  bool v12; // zf
+  const struct CIpAddress *v14; // ebx
+  const struct CIpAddress *v15; // eax
+  const struct CIpAddress *v16; // eax
+  const struct CIpAddress *v17; // eax
+  HANDLE v18; // eax
+  bool v19; // [esp+3Fh] [ebp-15Dh]
+  const struct CIpAddress *v20; // [esp+40h] [ebp-15Ch]
+  _BYTE v21[20]; // [esp+44h] [ebp-158h] BYREF
+  DWORD v22[5]; // [esp+58h] [ebp-144h] BYREF
+  DWORD ThreadId; // [esp+6Ch] [ebp-130h] BYREF
+  char *v24[5]; // [esp+70h] [ebp-12Ch] BYREF
+  char *cp; // [esp+84h] [ebp-118h] BYREF
+  _BYTE v26[128]; // [esp+88h] [ebp-114h] BYREF
+  char *v27; // [esp+108h] [ebp-94h] BYREF
+  _BYTE v28[128]; // [esp+10Ch] [ebp-90h] BYREF
+  int v29; // [esp+198h] [ebp-4h]
+
+  if ( *((_DWORD *)lpParameter + 35) )
+    return 0;
+  cp = v26;
+  v5 = ((UINT (__stdcall *)())off_5712C0)();
+  sub_415EC0((int)&cp, lpString, v5);
+  v29 = 0;
+  v27 = v28;
+  v6 = ((UINT (__stdcall *)())off_5712C0)();
+  sub_415EC0((int)&v27, a3, v6);
+  LOBYTE(v29) = 1;
+  *((_DWORD *)lpParameter + 40) = inet_addr(cp);
+  v7 = inet_addr(v27);
+  *((_DWORD *)lpParameter + 41) = v7;
+  *((_WORD *)lpParameter + 84) = a4;
+  CIpAddress::CIpAddress((CIpAddress *)v24, v7, a4);
+  LOBYTE(v29) = 2;
+  v8 = CIpAddress::CIpAddress((CIpAddress *)v22, cp, 0);
+  LOBYTE(v29) = 3;
+  v9 = CUDPSocket::Create((CUDPSocket *)(lpParameter + 4), v8) == 0;
+  LOBYTE(v29) = 2;
+  CIpAddress::~CIpAddress((CIpAddress *)v22);
+  if ( v9 )
+    goto LABEL_3;
+  if ( CIpAddress::IsMulticastAddress((CIpAddress *)v24) )
+  {
+    v14 = CIpAddress::CIpAddress((CIpAddress *)v21, cp, 0);
+    LOBYTE(v29) = 4;
+    v15 = CIpAddress::CIpAddress((CIpAddress *)v22, v27, a4);
+    LOBYTE(v29) = 5;
+    CUDPSocket::JoinMulticastGroup((CUDPSocket *)(lpParameter + 4), v15, v14);
+    LOBYTE(v29) = 4;
+    CIpAddress::~CIpAddress((CIpAddress *)v22);
+    LOBYTE(v29) = 2;
+    CIpAddress::~CIpAddress((CIpAddress *)v21);
+  }
+  else if ( CIpAddress::IsBroadcastAddress((CIpAddress *)v24) )
+  {
+    CUDPSocket::EnableBroadcast((CUDPSocket *)(lpParameter + 4));
+  }
+  CUDPSocket::SetSendBufferSize((CUDPSocket *)(lpParameter + 4), 0x10000);
+  CUDPSocket::SetLoopback((CUDPSocket *)(lpParameter + 4), 0);
+  CUDPSocket::SetTTL((CUDPSocket *)(lpParameter + 4), 64);
+  v16 = CIpAddress::CIpAddress((CIpAddress *)v21, cp, a4);
+  LOBYTE(v29) = 6;
+  v19 = CUDPSocket::Create((CUDPSocket *)(lpParameter + 72), v16) == 0;
+  LOBYTE(v29) = 2;
+  CIpAddress::~CIpAddress((CIpAddress *)v21);
+  if ( v19 )
+  {
+LABEL_3:
+    LOBYTE(v29) = 1;
+    CIpAddress::~CIpAddress((CIpAddress *)v24);
+    v10 = free;
+    if ( v27 != v28 )
+      free(v27);
+    v11 = cp;
+    v12 = cp == v26;
+LABEL_6:
+    if ( !v12 )
+      v10(v11);
+    return 0;
+  }
+  if ( CIpAddress::IsMulticastAddress((CIpAddress *)v24) )
+  {
+    v20 = CIpAddress::CIpAddress((CIpAddress *)v22, cp, 0);
+    LOBYTE(v29) = 7;
+    v17 = CIpAddress::CIpAddress((CIpAddress *)v21, v27, a4);
+    LOBYTE(v29) = 8;
+    CUDPSocket::JoinMulticastGroup((CUDPSocket *)(lpParameter + 72), v17, v20);
+    LOBYTE(v29) = 7;
+    CIpAddress::~CIpAddress((CIpAddress *)v21);
+    LOBYTE(v29) = 2;
+    CIpAddress::~CIpAddress((CIpAddress *)v22);
+  }
+  else if ( CIpAddress::IsBroadcastAddress((CIpAddress *)v24) )
+  {
+    CUDPSocket::EnableBroadcast((CUDPSocket *)(lpParameter + 72));
+  }
+  CUDPSocket::SetRecvBufferSize((CUDPSocket *)(lpParameter + 72), 0x10000);
+  ResetEvent(*((HANDLE *)lpParameter + 38));
+  v18 = CreateThread(nullptr, 0, sub_4156D0, lpParameter, 4u, &ThreadId);
+  *((_DWORD *)lpParameter + 37) = v18;
+  if ( !v18 )
+  {
+    CUDPSocket::Destroy((CUDPSocket *)(lpParameter + 4));
+    CUDPSocket::Destroy((CUDPSocket *)(lpParameter + 72));
+    LOBYTE(v29) = 1;
+    CIpAddress::~CIpAddress((CIpAddress *)v24);
+    v10 = free;
+    if ( v27 != v28 )
+      free(v27);
+    v11 = cp;
+    v12 = cp == v26;
+    goto LABEL_6;
+  }
+  SetThreadPriority(v18, 2);
+  ResumeThread(*((HANDLE *)lpParameter + 37));
+  *((_DWORD *)lpParameter + 35) = 1;
+  LOBYTE(v29) = 1;
+  CIpAddress::~CIpAddress((CIpAddress *)v24);
+  if ( v27 != v28 )
+    free(v27);
+  if ( cp != v26 )
+    free(cp);
+  return 1;
+}

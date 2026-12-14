@@ -173,9 +173,13 @@ RESULT=LOGIN_DIALOG_SHOWN
 
 ---
 
-## 6. 下一步（进入"被控"）
+## 6. 后续结果（已完成）
 
-1. 在登录框填入登录名并确认，观察是否进入 `正在连接到教师端`。
-2. 学生端当前为**被动监听**（TCP `53176`、UDP `4705`），抓包未见其主动连 8090，说明真实流程依赖教师端发起的发现/连接。
-3. 需要原版教师端才能完成"被控"：`TeacherMain.exe` 缺 `LibAppPolicy.dll`、`LibWebPolicy.dll` 两个导出依赖，当前无法启动；后续可从教师端安装包（`teacher.exe`，AutoIt）中提取完整 DLL 集。
-4. 若获得真实教师端，可抓取其与学生端的完整交互，用于对齐 `python_teacher/teacher_server.py` 的发现与登录协议。
+原版学生端启动与登录框弹出后，已继续完成原版教师端发现并列出学生的端到端验证：
+
+1. 教师端 `TeacherMain.exe` 已进入主界面；
+2. 学生端启动后自动回复发现请求；
+3. 教师端通过 UDP `5512` 收到学生 `LOGI`；
+4. 教师端成员列表显示 `Student:01`，事件区显示 `Student-01: 会话中!`。
+
+完整结论、补丁偏移与一键回归见 `docs/PHASE5_original_teacher_student_e2e.md`。

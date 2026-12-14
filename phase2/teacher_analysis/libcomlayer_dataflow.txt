@@ -1,0 +1,806 @@
+LibComLayer dataflow
+Input: F:\Reverse\reverse\reverse_analysis\phase2\teacher_analysis\LibComLayer.dll
+
+=== IMPORTS ===
+  LibNET30!?Reset@CNetworkEvent@@QAEHXZ ea=0x10009070
+    used at 0x10002A61 func=sub_10002980 insn=call    ds:__imp_?Reset@CNetworkEvent@@QAEHXZ; CNetworkEvent::Reset(void)
+    used at 0x10002A61 func=sub_10002980 insn=call    ds:__imp_?Reset@CNetworkEvent@@QAEHXZ; CNetworkEvent::Reset(void)
+    used at 0x10007604 func=?Reset@CNetworkEvent@@QAEHXZ insn=jmp     ds:__imp_?Reset@CNetworkEvent@@QAEHXZ
+    used at 0x1000A58C func=<none> insn=dd rva __imp_?Reset@CNetworkEvent@@QAEHXZ; Import Address Table
+  LibNET30!?GetHandle@CNetworkEvent@@QBEQAXXZ ea=0x10009074
+    used at 0x10002A00 func=sub_10002980 insn=call    ds:__imp_?GetHandle@CNetworkEvent@@QBEQAXXZ; CNetworkEvent::GetHandle(void)
+    used at 0x10002A00 func=sub_10002980 insn=call    ds:__imp_?GetHandle@CNetworkEvent@@QBEQAXXZ; CNetworkEvent::GetHandle(void)
+    used at 0x1000760A func=?GetHandle@CNetworkEvent@@QBEQAXXZ insn=jmp     ds:__imp_?GetHandle@CNetworkEvent@@QBEQAXXZ
+  LibNET30!?Select@CNetworkEvent@@QAEHIJ@Z ea=0x10009078
+    used at 0x100029EF func=sub_10002980 insn=call    ds:__imp_?Select@CNetworkEvent@@QAEHIJ@Z; CNetworkEvent::Select(uint,long)
+    used at 0x100029EF func=sub_10002980 insn=call    ds:__imp_?Select@CNetworkEvent@@QAEHIJ@Z; CNetworkEvent::Select(uint,long)
+    used at 0x10007610 func=?Select@CNetworkEvent@@QAEHIJ@Z insn=jmp     ds:__imp_?Select@CNetworkEvent@@QAEHIJ@Z
+  LibNET30!?Receive@CUDPSocket@@QAEHPBXKAAKAAVCIpAddress@@@Z ea=0x1000907C
+    used at 0x10002A93 func=sub_10002980 insn=call    ds:__imp_?Receive@CUDPSocket@@QAEHPBXKAAKAAVCIpAddress@@@Z; CUDPSocket::Receive(void const *,ulong,ulong &,CIpAddress &)
+    used at 0x10002A93 func=sub_10002980 insn=call    ds:__imp_?Receive@CUDPSocket@@QAEHPBXKAAKAAVCIpAddress@@@Z; CUDPSocket::Receive(void const *,ulong,ulong &,CIpAddress &)
+    used at 0x100075FE func=?Receive@CUDPSocket@@QAEHPBXKAAKAAVCIpAddress@@@Z insn=jmp     ds:__imp_?Receive@CUDPSocket@@QAEHPBXKAAKAAVCIpAddress@@@Z
+  LibNET30!?Create@CNetworkEvent@@QAEHXZ ea=0x10009080
+    used at 0x100029D6 func=sub_10002980 insn=call    ds:__imp_?Create@CNetworkEvent@@QAEHXZ; CNetworkEvent::Create(void)
+    used at 0x100029D6 func=sub_10002980 insn=call    ds:__imp_?Create@CNetworkEvent@@QAEHXZ; CNetworkEvent::Create(void)
+    used at 0x1000761C func=?Create@CNetworkEvent@@QAEHXZ insn=jmp     ds:__imp_?Create@CNetworkEvent@@QAEHXZ
+  LibNET30!??0CNetworkEvent@@QAE@XZ ea=0x10009084
+    used at 0x100029C1 func=sub_10002980 insn=call    ds:__imp_??0CNetworkEvent@@QAE@XZ; CNetworkEvent::CNetworkEvent(void)
+    used at 0x100029C1 func=sub_10002980 insn=call    ds:__imp_??0CNetworkEvent@@QAE@XZ; CNetworkEvent::CNetworkEvent(void)
+    used at 0x10007622 func=??0CNetworkEvent@@QAE@XZ insn=jmp     ds:__imp_??0CNetworkEvent@@QAE@XZ
+  LibNET30!??1CNetworkEvent@@UAE@XZ ea=0x10009094
+    used at 0x10002C9F func=sub_10002980 insn=call    ds:__imp_??1CNetworkEvent@@UAE@XZ; CNetworkEvent::~CNetworkEvent(void)
+    used at 0x10002C9F func=sub_10002980 insn=call    ds:__imp_??1CNetworkEvent@@UAE@XZ; CNetworkEvent::~CNetworkEvent(void)
+    used at 0x100075E6 func=??1CNetworkEvent@@UAE@XZ insn=jmp     ds:__imp_??1CNetworkEvent@@UAE@XZ
+    used at 0x10008476 func=sub_10002980 insn=jmp     ds:__imp_??1CNetworkEvent@@UAE@XZ; CNetworkEvent::~CNetworkEvent(void)
+  LibNET30!?Create@CUDPSocket@@QAEHABVCIpAddress@@@Z ea=0x100090A4
+    used at 0x1000255D func=sub_100024C0 insn=call    ds:__imp_?Create@CUDPSocket@@QAEHABVCIpAddress@@@Z; CUDPSocket::Create(CIpAddress const &)
+    used at 0x100025E3 func=sub_100024C0 insn=call    ds:__imp_?Create@CUDPSocket@@QAEHABVCIpAddress@@@Z; CUDPSocket::Create(CIpAddress const &)
+    used at 0x1000255D func=sub_100024C0 insn=call    ds:__imp_?Create@CUDPSocket@@QAEHABVCIpAddress@@@Z; CUDPSocket::Create(CIpAddress const &)
+    used at 0x100025E3 func=sub_100024C0 insn=call    ds:__imp_?Create@CUDPSocket@@QAEHABVCIpAddress@@@Z; CUDPSocket::Create(CIpAddress const &)
+    used at 0x100075CE func=?Create@CUDPSocket@@QAEHABVCIpAddress@@@Z insn=jmp     ds:__imp_?Create@CUDPSocket@@QAEHABVCIpAddress@@@Z
+  LibNET30!?EnableBroadcast@CUDPSocket@@QAEHXZ ea=0x100090AC
+    used at 0x1000259D func=sub_100024C0 insn=call    ds:__imp_?EnableBroadcast@CUDPSocket@@QAEHXZ; CUDPSocket::EnableBroadcast(void)
+    used at 0x10002660 func=sub_100024C0 insn=call    ds:__imp_?EnableBroadcast@CUDPSocket@@QAEHXZ; CUDPSocket::EnableBroadcast(void)
+    used at 0x1000259D func=sub_100024C0 insn=call    ds:__imp_?EnableBroadcast@CUDPSocket@@QAEHXZ; CUDPSocket::EnableBroadcast(void)
+    used at 0x10002660 func=sub_100024C0 insn=call    ds:__imp_?EnableBroadcast@CUDPSocket@@QAEHXZ; CUDPSocket::EnableBroadcast(void)
+    used at 0x100075C2 func=?EnableBroadcast@CUDPSocket@@QAEHXZ insn=jmp     ds:__imp_?EnableBroadcast@CUDPSocket@@QAEHXZ
+  LibNET30!?SetSendBufferSize@CUDPSocket@@QAEHH@Z ea=0x100090B0
+    used at 0x100025AA func=sub_100024C0 insn=call    ds:__imp_?SetSendBufferSize@CUDPSocket@@QAEHH@Z; CUDPSocket::SetSendBufferSize(int)
+    used at 0x100025AA func=sub_100024C0 insn=call    ds:__imp_?SetSendBufferSize@CUDPSocket@@QAEHH@Z; CUDPSocket::SetSendBufferSize(int)
+    used at 0x100075BC func=?SetSendBufferSize@CUDPSocket@@QAEHH@Z insn=jmp     ds:__imp_?SetSendBufferSize@CUDPSocket@@QAEHH@Z
+  LibNET30!?SetLoopback@CUDPSocket@@QAEHH@Z ea=0x100090B4
+    used at 0x100025B4 func=sub_100024C0 insn=call    ds:__imp_?SetLoopback@CUDPSocket@@QAEHH@Z; CUDPSocket::SetLoopback(int)
+    used at 0x100025B4 func=sub_100024C0 insn=call    ds:__imp_?SetLoopback@CUDPSocket@@QAEHH@Z; CUDPSocket::SetLoopback(int)
+    used at 0x100075B6 func=?SetLoopback@CUDPSocket@@QAEHH@Z insn=jmp     ds:__imp_?SetLoopback@CUDPSocket@@QAEHH@Z
+  LibNET30!?SetTTL@CUDPSocket@@QAEHH@Z ea=0x100090B8
+    used at 0x100025BE func=sub_100024C0 insn=call    ds:__imp_?SetTTL@CUDPSocket@@QAEHH@Z; CUDPSocket::SetTTL(int)
+    used at 0x100025BE func=sub_100024C0 insn=call    ds:__imp_?SetTTL@CUDPSocket@@QAEHH@Z; CUDPSocket::SetTTL(int)
+    used at 0x100075B0 func=?SetTTL@CUDPSocket@@QAEHH@Z insn=jmp     ds:__imp_?SetTTL@CUDPSocket@@QAEHH@Z
+  LibNET30!?JoinMulticastGroup@CUDPSocket@@QAEHABVCIpAddress@@@Z ea=0x100090C0
+    used at 0x1000263C func=sub_100024C0 insn=call    ds:__imp_?JoinMulticastGroup@CUDPSocket@@QAEHABVCIpAddress@@@Z; CUDPSocket::JoinMulticastGroup(CIpAddress const &)
+    used at 0x1000263C func=sub_100024C0 insn=call    ds:__imp_?JoinMulticastGroup@CUDPSocket@@QAEHABVCIpAddress@@@Z; CUDPSocket::JoinMulticastGroup(CIpAddress const &)
+    used at 0x100075A4 func=?JoinMulticastGroup@CUDPSocket@@QAEHABVCIpAddress@@@Z insn=jmp     ds:__imp_?JoinMulticastGroup@CUDPSocket@@QAEHABVCIpAddress@@@Z
+  LibNET30!?SetRecvBufferSize@CUDPSocket@@QAEHH@Z ea=0x100090C4
+    used at 0x1000266D func=sub_100024C0 insn=call    ds:__imp_?SetRecvBufferSize@CUDPSocket@@QAEHH@Z; CUDPSocket::SetRecvBufferSize(int)
+    used at 0x1000266D func=sub_100024C0 insn=call    ds:__imp_?SetRecvBufferSize@CUDPSocket@@QAEHH@Z; CUDPSocket::SetRecvBufferSize(int)
+    used at 0x1000759E func=?SetRecvBufferSize@CUDPSocket@@QAEHH@Z insn=jmp     ds:__imp_?SetRecvBufferSize@CUDPSocket@@QAEHH@Z
+  LibNET30!??0CUDPSocket@@QAE@XZ ea=0x100090CC
+    used at 0x10002312 func=sub_100022C0 insn=call    ds:__imp_??0CUDPSocket@@QAE@XZ; CUDPSocket::CUDPSocket(void)
+    used at 0x10002323 func=sub_100022C0 insn=call    ds:__imp_??0CUDPSocket@@QAE@XZ; CUDPSocket::CUDPSocket(void)
+    used at 0x10002312 func=sub_100022C0 insn=call    ds:__imp_??0CUDPSocket@@QAE@XZ; CUDPSocket::CUDPSocket(void)
+    used at 0x10002323 func=sub_100022C0 insn=call    ds:__imp_??0CUDPSocket@@QAE@XZ; CUDPSocket::CUDPSocket(void)
+    used at 0x10007592 func=??0CUDPSocket@@QAE@XZ insn=jmp     ds:__imp_??0CUDPSocket@@QAE@XZ
+  LibNET30!??1CUDPSocket@@UAE@XZ ea=0x100090D8
+    used at 0x10002485 func=sub_10002400 insn=call    ds:__imp_??1CUDPSocket@@UAE@XZ; CUDPSocket::~CUDPSocket(void)
+    used at 0x10002493 func=sub_10002400 insn=call    ds:__imp_??1CUDPSocket@@UAE@XZ; CUDPSocket::~CUDPSocket(void)
+    used at 0x10002485 func=sub_10002400 insn=call    ds:__imp_??1CUDPSocket@@UAE@XZ; CUDPSocket::~CUDPSocket(void)
+    used at 0x10002493 func=sub_10002400 insn=call    ds:__imp_??1CUDPSocket@@UAE@XZ; CUDPSocket::~CUDPSocket(void)
+    used at 0x10007586 func=??1CUDPSocket@@UAE@XZ insn=jmp     ds:__imp_??1CUDPSocket@@UAE@XZ
+    used at 0x100082B2 func=sub_100022C0 insn=jmp     ds:__imp_??1CUDPSocket@@UAE@XZ; CUDPSocket::~CUDPSocket(void)
+    used at 0x100082C1 func=sub_100022C0 insn=jmp     ds:__imp_??1CUDPSocket@@UAE@XZ; CUDPSocket::~CUDPSocket(void)
+    used at 0x10008322 func=sub_10002400 insn=jmp     ds:__imp_??1CUDPSocket@@UAE@XZ; CUDPSocket::~CUDPSocket(void)
+    used at 0x10008331 func=sub_10002400 insn=jmp     ds:__imp_??1CUDPSocket@@UAE@XZ; CUDPSocket::~CUDPSocket(void)
+  LibNET30!?Send@CUDPSocket@@QAEHPBXKAAKABVCIpAddress@@@Z ea=0x100090DC
+    used at 0x10002271 func=sub_10002230 insn=call    ds:__imp_?Send@CUDPSocket@@QAEHPBXKAAKABVCIpAddress@@@Z; CUDPSocket::Send(void const *,ulong,ulong &,CIpAddress const &)
+    used at 0x10002271 func=sub_10002230 insn=call    ds:__imp_?Send@CUDPSocket@@QAEHPBXKAAKABVCIpAddress@@@Z; CUDPSocket::Send(void const *,ulong,ulong &,CIpAddress const &)
+    used at 0x10007580 func=?Send@CUDPSocket@@QAEHPBXKAAKABVCIpAddress@@@Z insn=jmp     ds:__imp_?Send@CUDPSocket@@QAEHPBXKAAKABVCIpAddress@@@Z
+  LibNET30!?Destroy@CUDPSocket@@QAEHXZ ea=0x100090E0
+    used at 0x1000213D func=sub_10002100 insn=call    ebx ; CUDPSocket::Destroy(void); CUDPSocket::Destroy(void)
+    used at 0x10002145 func=sub_10002100 insn=call    ebx ; CUDPSocket::Destroy(void); CUDPSocket::Destroy(void)
+    used at 0x100026EA func=sub_100024C0 insn=call    edi ; CUDPSocket::Destroy(void); CUDPSocket::Destroy(void)
+    used at 0x100026F2 func=sub_100024C0 insn=call    edi ; CUDPSocket::Destroy(void); CUDPSocket::Destroy(void)
+    used at 0x1000212D func=sub_10002100 insn=mov     ebx, ds:__imp_?Destroy@CUDPSocket@@QAEHXZ; CUDPSocket::Destroy(void)
+    used at 0x100026E1 func=sub_100024C0 insn=mov     edi, ds:__imp_?Destroy@CUDPSocket@@QAEHXZ; CUDPSocket::Destroy(void)
+    used at 0x1000757A func=?Destroy@CUDPSocket@@QAEHXZ insn=jmp     ds:__imp_?Destroy@CUDPSocket@@QAEHXZ
+  LibNET30!?GetHandle@CUDPSocket@@QBE?BIXZ ea=0x100090F4
+    used at 0x100029E4 func=sub_10002980 insn=call    ds:__imp_?GetHandle@CUDPSocket@@QBE?BIXZ; CUDPSocket::GetHandle(void)
+    used at 0x100029E4 func=sub_10002980 insn=call    ds:__imp_?GetHandle@CUDPSocket@@QBE?BIXZ; CUDPSocket::GetHandle(void)
+    used at 0x10007616 func=?GetHandle@CUDPSocket@@QBE?BIXZ insn=jmp     ds:__imp_?GetHandle@CUDPSocket@@QBE?BIXZ
+  WS2_32!WSAWaitForMultipleEvents ea=0x100091A4
+    used at 0x10002A45 func=sub_10002980 insn=call    ds:__imp_WSAWaitForMultipleEvents
+    used at 0x10002A45 func=sub_10002980 insn=call    ds:__imp_WSAWaitForMultipleEvents
+    used at 0x10007628 func=WSAWaitForMultipleEvents insn=jmp     ds:__imp_WSAWaitForMultipleEvents
+    used at 0x1000A5A0 func=<none> insn=dd rva __imp_WSAWaitForMultipleEvents; Import Address Table
+  KERNEL32!InterlockedCompareExchange ea=0x10009008
+    used at 0x10007909 func=__CRT_INIT@12 insn=call    ebx ; __imp_InterlockedCompareExchange
+    used at 0x100079CE func=__CRT_INIT@12 insn=call    esi ; __imp_InterlockedCompareExchange
+    used at 0x100078DF func=__CRT_INIT@12 insn=mov     ebx, ds:__imp_InterlockedCompareExchange
+    used at 0x100079B2 func=__CRT_INIT@12 insn=mov     esi, ds:__imp_InterlockedCompareExchange
+    used at 0x1000806E func=InterlockedCompareExchange insn=jmp     ds:__imp_InterlockedCompareExchange
+  KERNEL32!ResetEvent ea=0x10009024
+    used at 0x10002FF0 func=sub_10002F80 insn=call    ebp ; __imp_ResetEvent
+    used at 0x10003009 func=sub_10002F80 insn=call    ebp ; __imp_ResetEvent
+    used at 0x10002FC1 func=sub_10002F80 insn=mov     ebp, ds:__imp_ResetEvent
+    used at 0x10007682 func=ResetEvent insn=jmp     ds:__imp_ResetEvent
+  KERNEL32!CreateEventW ea=0x1000902C
+    used at 0x10002527 func=sub_100024C0 insn=call    ds:__imp_CreateEventW
+    used at 0x10003690 func=sub_10003650 insn=call    ds:__imp_CreateEventW
+    used at 0x10002527 func=sub_100024C0 insn=call    ds:__imp_CreateEventW
+    used at 0x10003690 func=sub_10003650 insn=call    ds:__imp_CreateEventW
+    used at 0x10007676 func=CreateEventW insn=jmp     ds:__imp_CreateEventW
+  KERNEL32!SetEvent ea=0x1000903C
+    used at 0x1000210F func=sub_10002100 insn=call    ds:__imp_SetEvent
+    used at 0x10002F67 func=sub_10002F30 insn=call    ds:__imp_SetEvent
+    used at 0x1000210F func=sub_10002100 insn=call    ds:__imp_SetEvent
+    used at 0x10002F67 func=sub_10002F30 insn=call    ds:__imp_SetEvent
+    used at 0x1000765E func=SetEvent insn=jmp     ds:__imp_SetEvent
+  KERNEL32!DeleteCriticalSection ea=0x10009048
+    used at 0x10001BE4 func=sub_10001BA0 insn=call    esi ; __imp_DeleteCriticalSection
+    used at 0x10001BEA func=sub_10001BA0 insn=call    esi ; __imp_DeleteCriticalSection
+    used at 0x10002446 func=sub_10002400 insn=call    edi ; __imp_DeleteCriticalSection
+    used at 0x1000244C func=sub_10002400 insn=call    edi ; __imp_DeleteCriticalSection
+    used at 0x10003713 func=sub_100036D0 insn=call    esi ; __imp_DeleteCriticalSection
+    used at 0x10003719 func=sub_100036D0 insn=call    esi ; __imp_DeleteCriticalSection
+    used at 0x1000371F func=sub_100036D0 insn=call    esi ; __imp_DeleteCriticalSection
+    used at 0x100050B1 func=sub_10005070 insn=call    ds:__imp_DeleteCriticalSection
+    used at 0x100072E1 func=sub_100072A0 insn=call    ds:__imp_DeleteCriticalSection
+    used at 0x10001BD2 func=sub_10001BA0 insn=mov     esi, ds:__imp_DeleteCriticalSection
+    used at 0x1000243C func=sub_10002400 insn=mov     edi, ds:__imp_DeleteCriticalSection
+    used at 0x10003701 func=sub_100036D0 insn=mov     esi, ds:__imp_DeleteCriticalSection
+    used at 0x100050B1 func=sub_10005070 insn=call    ds:__imp_DeleteCriticalSection
+    used at 0x100072E1 func=sub_100072A0 insn=call    ds:__imp_DeleteCriticalSection
+    used at 0x1000764C func=DeleteCriticalSection insn=jmp     ds:__imp_DeleteCriticalSection
+  KERNEL32!InitializeCriticalSection ea=0x1000904C
+    used at 0x10001B70 func=sub_10001B00 insn=call    edi ; __imp_InitializeCriticalSection
+    used at 0x10001B76 func=sub_10001B00 insn=call    edi ; __imp_InitializeCriticalSection
+    used at 0x10002341 func=sub_100022C0 insn=call    edi ; __imp_InitializeCriticalSection
+    used at 0x10002347 func=sub_100022C0 insn=call    edi ; __imp_InitializeCriticalSection
+    used at 0x1000367D func=sub_10003650 insn=call    edi ; __imp_InitializeCriticalSection
+    used at 0x10003683 func=sub_10003650 insn=call    edi ; __imp_InitializeCriticalSection
+    used at 0x10003689 func=sub_10003650 insn=call    edi ; __imp_InitializeCriticalSection
+    used at 0x100051F7 func=sub_100051C0 insn=call    ds:__imp_InitializeCriticalSection
+    used at 0x10007468 func=sub_100073F0 insn=call    ds:__imp_InitializeCriticalSection
+    used at 0x10001B63 func=sub_10001B00 insn=mov     edi, ds:__imp_InitializeCriticalSection
+    used at 0x10002329 func=sub_100022C0 insn=mov     edi, ds:__imp_InitializeCriticalSection
+    used at 0x1000366D func=sub_10003650 insn=mov     edi, ds:__imp_InitializeCriticalSection
+    used at 0x100051F7 func=sub_100051C0 insn=call    ds:__imp_InitializeCriticalSection
+    used at 0x10007468 func=sub_100073F0 insn=call    ds:__imp_InitializeCriticalSection
+    used at 0x10007646 func=InitializeCriticalSection insn=jmp     ds:__imp_InitializeCriticalSection
+  KERNEL32!LeaveCriticalSection ea=0x10009050
+    used at 0x10001473 func=sub_10001D50 insn=call    ds:__imp_LeaveCriticalSection
+    used at 0x10001DB9 func=sub_10001D50 insn=call    ds:__imp_LeaveCriticalSection
+    used at 0x10001DD7 func=sub_10001D50 insn=call    ds:__imp_LeaveCriticalSection
+    used at 0x10001E1B func=sub_10001D50 insn=call    ds:__imp_LeaveCriticalSection
+    used at 0x10001E58 func=sub_10001E40 insn=call    ds:__imp_LeaveCriticalSection
+    used at 0x10001E90 func=sub_10001E40 insn=call    ds:__imp_LeaveCriticalSection
+    used at 0x10001F68 func=sub_10001F00 insn=call    ds:__imp_LeaveCriticalSection
+    used at 0x10001FF8 func=sub_10001F90 insn=call    ds:__imp_LeaveCriticalSection
+    used at 0x1000279A func=sub_10002720 insn=call    ds:__imp_LeaveCriticalSection
+    used at 0x10002813 func=sub_100027C0 insn=call    ds:__imp_LeaveCriticalSection
+    used at 0x10002879 func=sub_10002830 insn=call    ds:__imp_LeaveCriticalSection
+    used at 0x1000292D func=sub_100028A0 insn=call    ds:__imp_LeaveCriticalSection
+    used at 0x10002958 func=sub_100028A0 insn=call    ds:__imp_LeaveCriticalSection
+    used at 0x10002BE2 func=sub_10002980 insn=call    ebp ; __imp_LeaveCriticalSection
+    used at 0x10002C78 func=sub_10002980 insn=call    ebp ; __imp_LeaveCriticalSection
+    used at 0x10002F6E func=sub_10002F30 insn=call    ds:__imp_LeaveCriticalSection
+    used at 0x10002FF3 func=sub_10002F80 insn=call    ds:__imp_LeaveCriticalSection
+    used at 0x10003045 func=sub_10002F80 insn=call    ds:__imp_LeaveCriticalSection
+    used at 0x10003083 func=sub_10002F80 insn=call    ds:__imp_LeaveCriticalSection
+    used at 0x10003818 func=sub_10003800 insn=call    ds:__imp_LeaveCriticalSection
+    used at 0x10003850 func=sub_10003800 insn=call    ds:__imp_LeaveCriticalSection
+    used at 0x1000394B func=sub_100038C0 insn=call    ds:__imp_LeaveCriticalSection
+    used at 0x10003981 func=sub_10003970 insn=call    ds:__imp_LeaveCriticalSection
+    used at 0x10004B9E func=sub_10004B00 insn=call    ds:__imp_LeaveCriticalSection
+    used at 0x10004C01 func=sub_10004BC0 insn=call    ds:__imp_LeaveCriticalSection
+    used at 0x10004C39 func=sub_10004BC0 insn=call    ds:__imp_LeaveCriticalSection
+    used at 0x10004CDF func=sub_10004C50 insn=call    ds:__imp_LeaveCriticalSection
+    used at 0x10005291 func=sub_10005230 insn=call    ds:__imp_LeaveCriticalSection
+    used at 0x100052C5 func=sub_10005230 insn=call    ds:__imp_LeaveCriticalSection
+    used at 0x100064E3 func=sub_10006430 insn=call    ds:__imp_LeaveCriticalSection
+    used at 0x10006BC1 func=sub_10006B80 insn=call    ds:__imp_LeaveCriticalSection
+    used at 0x10006BF9 func=sub_10006B80 insn=call    ds:__imp_LeaveCriticalSection
+    used at 0x10006D1F func=sub_10006C10 insn=call    ds:__imp_LeaveCriticalSection
+    used at 0x10006F85 func=sub_10006F10 insn=call    ds:__imp_LeaveCriticalSection
+    used at 0x10006FEC func=sub_10006F10 insn=call    ds:__imp_LeaveCriticalSection
+    used at 0x10007504 func=sub_100074B0 insn=call    ds:__imp_LeaveCriticalSection
+    used at 0x1000753C func=sub_100074B0 insn=call    ds:__imp_LeaveCriticalSection
+    used at 0x10001473 func=sub_10001D50 insn=call    ds:__imp_LeaveCriticalSection
+    used at 0x10001DB9 func=sub_10001D50 insn=call    ds:__imp_LeaveCriticalSection
+    used at 0x10001DD7 func=sub_10001D50 insn=call    ds:__imp_LeaveCriticalSection
+    used at 0x10001E1B func=sub_10001D50 insn=call    ds:__imp_LeaveCriticalSection
+    used at 0x10001E58 func=sub_10001E40 insn=call    ds:__imp_LeaveCriticalSection
+    used at 0x10001E90 func=sub_10001E40 insn=call    ds:__imp_LeaveCriticalSection
+    used at 0x10001F68 func=sub_10001F00 insn=call    ds:__imp_LeaveCriticalSection
+    used at 0x10001FF8 func=sub_10001F90 insn=call    ds:__imp_LeaveCriticalSection
+    used at 0x1000279A func=sub_10002720 insn=call    ds:__imp_LeaveCriticalSection
+    used at 0x10002813 func=sub_100027C0 insn=call    ds:__imp_LeaveCriticalSection
+    used at 0x10002879 func=sub_10002830 insn=call    ds:__imp_LeaveCriticalSection
+    used at 0x1000292D func=sub_100028A0 insn=call    ds:__imp_LeaveCriticalSection
+    used at 0x10002958 func=sub_100028A0 insn=call    ds:__imp_LeaveCriticalSection
+    used at 0x10002BD8 func=sub_10002980 insn=mov     ebp, ds:__imp_LeaveCriticalSection
+    used at 0x10002F6E func=sub_10002F30 insn=call    ds:__imp_LeaveCriticalSection
+    used at 0x10002FF3 func=sub_10002F80 insn=call    ds:__imp_LeaveCriticalSection
+    used at 0x10003045 func=sub_10002F80 insn=call    ds:__imp_LeaveCriticalSection
+    used at 0x10003083 func=sub_10002F80 insn=call    ds:__imp_LeaveCriticalSection
+    used at 0x10003818 func=sub_10003800 insn=call    ds:__imp_LeaveCriticalSection
+    used at 0x10003850 func=sub_10003800 insn=call    ds:__imp_LeaveCriticalSection
+    used at 0x1000394B func=sub_100038C0 insn=call    ds:__imp_LeaveCriticalSection
+    used at 0x10003981 func=sub_10003970 insn=call    ds:__imp_LeaveCriticalSection
+    used at 0x10004B9E func=sub_10004B00 insn=call    ds:__imp_LeaveCriticalSection
+    used at 0x10004C01 func=sub_10004BC0 insn=call    ds:__imp_LeaveCriticalSection
+    used at 0x10004C39 func=sub_10004BC0 insn=call    ds:__imp_LeaveCriticalSection
+    used at 0x10004CDF func=sub_10004C50 insn=call    ds:__imp_LeaveCriticalSection
+    used at 0x10005291 func=sub_10005230 insn=call    ds:__imp_LeaveCriticalSection
+    used at 0x100052C5 func=sub_10005230 insn=call    ds:__imp_LeaveCriticalSection
+    used at 0x100064E3 func=sub_10006430 insn=call    ds:__imp_LeaveCriticalSection
+    used at 0x10006BC1 func=sub_10006B80 insn=call    ds:__imp_LeaveCriticalSection
+    used at 0x10006BF9 func=sub_10006B80 insn=call    ds:__imp_LeaveCriticalSection
+    used at 0x10006D1F func=sub_10006C10 insn=call    ds:__imp_LeaveCriticalSection
+    used at 0x10006F85 func=sub_10006F10 insn=call    ds:__imp_LeaveCriticalSection
+    used at 0x10006FEC func=sub_10006F10 insn=call    ds:__imp_LeaveCriticalSection
+    used at 0x10007504 func=sub_100074B0 insn=call    ds:__imp_LeaveCriticalSection
+    used at 0x1000753C func=sub_100074B0 insn=call    ds:__imp_LeaveCriticalSection
+    used at 0x10007640 func=LeaveCriticalSection insn=jmp     ds:__imp_LeaveCriticalSection
+  KERNEL32!EnterCriticalSection ea=0x10009054
+    used at 0x1000145A func=<none> insn=call    ds:__imp_EnterCriticalSection
+    used at 0x10001D80 func=sub_10001D50 insn=call    ds:__imp_EnterCriticalSection
+    used at 0x10001E4B func=sub_10001E40 insn=call    ds:__imp_EnterCriticalSection
+    used at 0x10001F2F func=sub_10001F00 insn=call    ds:__imp_EnterCriticalSection
+    used at 0x10001FBF func=sub_10001F90 insn=call    ds:__imp_EnterCriticalSection
+    used at 0x10002769 func=sub_10002720 insn=call    ds:__imp_EnterCriticalSection
+    used at 0x100027ED func=sub_100027C0 insn=call    ds:__imp_EnterCriticalSection
+    used at 0x1000285D func=sub_10002830 insn=call    ds:__imp_EnterCriticalSection
+    used at 0x100028CE func=sub_100028A0 insn=call    ds:__imp_EnterCriticalSection
+    used at 0x10002AFA func=sub_10002980 insn=call    ds:__imp_EnterCriticalSection
+    used at 0x10002BE8 func=sub_10002980 insn=call    ds:__imp_EnterCriticalSection
+    used at 0x10002F38 func=sub_10002F30 insn=call    ds:__imp_EnterCriticalSection
+    used at 0x10002FB1 func=sub_10002F80 insn=call    ds:__imp_EnterCriticalSection
+    used at 0x1000300C func=sub_10002F80 insn=call    ds:__imp_EnterCriticalSection
+    used at 0x10003237 func=sub_10003230 insn=call    ds:__imp_EnterCriticalSection
+    used at 0x1000380B func=sub_10003800 insn=call    ds:__imp_EnterCriticalSection
+    used at 0x100038F5 func=sub_100038C0 insn=call    ds:__imp_EnterCriticalSection
+    used at 0x10004B31 func=sub_10004B00 insn=call    ds:__imp_EnterCriticalSection
+    used at 0x10004BCD func=sub_10004BC0 insn=call    ds:__imp_EnterCriticalSection
+    used at 0x10004C81 func=sub_10004C50 insn=call    ds:__imp_EnterCriticalSection
+    used at 0x1000525E func=sub_10005230 insn=call    ds:__imp_EnterCriticalSection
+    used at 0x1000645F func=sub_10006430 insn=call    ds:__imp_EnterCriticalSection
+    used at 0x10006B8D func=sub_10006B80 insn=call    ds:__imp_EnterCriticalSection
+    used at 0x10006C45 func=sub_10006C10 insn=call    ds:__imp_EnterCriticalSection
+    used at 0x10006F45 func=sub_10006F10 insn=call    ds:__imp_EnterCriticalSection
+    used at 0x100074DE func=sub_100074B0 insn=call    ds:__imp_EnterCriticalSection
+    used at 0x1000145A func=<none> insn=call    ds:__imp_EnterCriticalSection
+    used at 0x10001D80 func=sub_10001D50 insn=call    ds:__imp_EnterCriticalSection
+    used at 0x10001E4B func=sub_10001E40 insn=call    ds:__imp_EnterCriticalSection
+    used at 0x10001F2F func=sub_10001F00 insn=call    ds:__imp_EnterCriticalSection
+    used at 0x10001FBF func=sub_10001F90 insn=call    ds:__imp_EnterCriticalSection
+    used at 0x10002769 func=sub_10002720 insn=call    ds:__imp_EnterCriticalSection
+    used at 0x100027ED func=sub_100027C0 insn=call    ds:__imp_EnterCriticalSection
+    used at 0x1000285D func=sub_10002830 insn=call    ds:__imp_EnterCriticalSection
+    used at 0x100028CE func=sub_100028A0 insn=call    ds:__imp_EnterCriticalSection
+    used at 0x10002AFA func=sub_10002980 insn=call    ds:__imp_EnterCriticalSection
+    used at 0x10002BE8 func=sub_10002980 insn=call    ds:__imp_EnterCriticalSection
+    used at 0x10002F38 func=sub_10002F30 insn=call    ds:__imp_EnterCriticalSection
+    used at 0x10002FB1 func=sub_10002F80 insn=call    ds:__imp_EnterCriticalSection
+    used at 0x1000300C func=sub_10002F80 insn=call    ds:__imp_EnterCriticalSection
+    used at 0x10003237 func=sub_10003230 insn=call    ds:__imp_EnterCriticalSection
+    used at 0x1000380B func=sub_10003800 insn=call    ds:__imp_EnterCriticalSection
+    used at 0x100038F5 func=sub_100038C0 insn=call    ds:__imp_EnterCriticalSection
+    used at 0x10004B31 func=sub_10004B00 insn=call    ds:__imp_EnterCriticalSection
+    used at 0x10004BCD func=sub_10004BC0 insn=call    ds:__imp_EnterCriticalSection
+    used at 0x10004C81 func=sub_10004C50 insn=call    ds:__imp_EnterCriticalSection
+    used at 0x1000525E func=sub_10005230 insn=call    ds:__imp_EnterCriticalSection
+    used at 0x1000645F func=sub_10006430 insn=call    ds:__imp_EnterCriticalSection
+    used at 0x10006B8D func=sub_10006B80 insn=call    ds:__imp_EnterCriticalSection
+    used at 0x10006C45 func=sub_10006C10 insn=call    ds:__imp_EnterCriticalSection
+    used at 0x10006F45 func=sub_10006F10 insn=call    ds:__imp_EnterCriticalSection
+    used at 0x100074DE func=sub_100074B0 insn=call    ds:__imp_EnterCriticalSection
+    used at 0x1000763A func=EnterCriticalSection insn=jmp     ds:__imp_EnterCriticalSection
+  KERNEL32!InterlockedDecrement ea=0x10009058
+    used at 0x10001148 func=sub_10001140 insn=call    ds:__imp_InterlockedDecrement
+    used at 0x100020AB func=sub_100020A0 insn=call    ds:__imp_InterlockedDecrement
+    used at 0x10002D78 func=sub_10002D70 insn=call    ds:__imp_InterlockedDecrement
+    used at 0x10003B08 func=?Release@CPacketHandler@@QAEJXZ insn=call    ds:__imp_InterlockedDecrement
+    used at 0x10003B58 func=sub_10003B50 insn=call    ds:__imp_InterlockedDecrement
+    used at 0x100055C8 func=?Release@CTransactionHandler@@QAEJXZ insn=call    ds:__imp_InterlockedDecrement
+    used at 0x10005628 func=sub_10005620 insn=call    ds:__imp_InterlockedDecrement
+    used at 0x10001148 func=sub_10001140 insn=call    ds:__imp_InterlockedDecrement
+    used at 0x100020AB func=sub_100020A0 insn=call    ds:__imp_InterlockedDecrement
+    used at 0x10002D78 func=sub_10002D70 insn=call    ds:__imp_InterlockedDecrement
+    used at 0x10003B08 func=?Release@CPacketHandler@@QAEJXZ insn=call    ds:__imp_InterlockedDecrement
+    used at 0x10003B58 func=sub_10003B50 insn=call    ds:__imp_InterlockedDecrement
+    used at 0x100055C8 func=?Release@CTransactionHandler@@QAEJXZ insn=call    ds:__imp_InterlockedDecrement
+    used at 0x10005628 func=sub_10005620 insn=call    ds:__imp_InterlockedDecrement
+    used at 0x10007634 func=InterlockedDecrement insn=jmp     ds:__imp_InterlockedDecrement
+  KERNEL32!InterlockedIncrement ea=0x1000905C
+    used at 0x10001134 func=<none> insn=call    ds:__imp_InterlockedIncrement
+    used at 0x10002097 func=sub_10002090 insn=call    ds:__imp_InterlockedIncrement
+    used at 0x10002D64 func=sub_10002D60 insn=call    ds:__imp_InterlockedIncrement
+    used at 0x10003AF4 func=?AddRef@CPacketHandler@@QAEJXZ insn=call    ds:__imp_InterlockedIncrement
+    used at 0x10003B44 func=sub_10003B40 insn=call    ds:__imp_InterlockedIncrement
+    used at 0x100055B4 func=?AddRef@CTransactionHandler@@QAEJXZ insn=call    ds:__imp_InterlockedIncrement
+    used at 0x10005614 func=sub_10005610 insn=call    ds:__imp_InterlockedIncrement
+    used at 0x10001134 func=<none> insn=call    ds:__imp_InterlockedIncrement
+    used at 0x10002097 func=sub_10002090 insn=call    ds:__imp_InterlockedIncrement
+    used at 0x10002D64 func=sub_10002D60 insn=call    ds:__imp_InterlockedIncrement
+    used at 0x10003AF4 func=?AddRef@CPacketHandler@@QAEJXZ insn=call    ds:__imp_InterlockedIncrement
+    used at 0x10003B44 func=sub_10003B40 insn=call    ds:__imp_InterlockedIncrement
+    used at 0x100055B4 func=?AddRef@CTransactionHandler@@QAEJXZ insn=call    ds:__imp_InterlockedIncrement
+    used at 0x10005614 func=sub_10005610 insn=call    ds:__imp_InterlockedIncrement
+    used at 0x1000762E func=InterlockedIncrement insn=jmp     ds:__imp_InterlockedIncrement
+  KERNEL32!InterlockedExchange ea=0x10009068
+    used at 0x10007973 func=__CRT_INIT@12 insn=call    ds:__imp_InterlockedExchange
+    used at 0x10007A56 func=__CRT_INIT@12 insn=call    ds:__imp_InterlockedExchange
+    used at 0x10007973 func=__CRT_INIT@12 insn=call    ds:__imp_InterlockedExchange
+    used at 0x10007A56 func=__CRT_INIT@12 insn=call    ds:__imp_InterlockedExchange
+    used at 0x10008062 func=InterlockedExchange insn=jmp     ds:__imp_InterlockedExchange
+  MSVCR80!memcpy ea=0x10009130
+    used at 0x10007770 func=memcpy insn=jmp     ds:__imp_memcpy
+  MSVCR80!_unlock ea=0x10009170
+    used at 0x10008050 func=_unlock insn=jmp     ds:__imp__unlock
+  MSVCR80!_lock ea=0x10009178
+    used at 0x1000805C func=_lock insn=jmp     ds:__imp__lock
+
+=== FUNCTIONS ===
+0x10001000 size=0x9 sub_10001000
+0x10001010 size=0x20 sub_10001010
+0x10001030 size=0x4 sub_10001030
+0x10001040 size=0x4 sub_10001040
+0x10001050 size=0xA sub_10001050
+0x10001060 size=0x4 sub_10001060
+0x10001070 size=0x4 sub_10001070
+0x10001080 size=0x1E sub_10001080
+0x100010A0 size=0x21 sub_100010A0
+0x100010D0 size=0x5A sub_100010D0
+0x10001140 size=0x27 sub_10001140
+0x10001180 size=0x5 sub_10001180
+0x10001190 size=0x8 sub_10001190
+0x100011A0 size=0x3 sub_100011A0
+0x100011C0 size=0x2A sub_100011C0
+0x100011F0 size=0x8 sub_100011F0
+0x10001200 size=0x5 sub_10001200
+0x10001240 size=0x4 sub_10001240
+0x10001250 size=0x6 sub_10001250
+0x10001260 size=0x1 nullsub_1
+0x10001270 size=0x5 sub_10001270
+0x10001280 size=0x1 nullsub_2
+0x10001290 size=0x9 unknown_libname_1
+0x100012A0 size=0x5 sub_100012A0
+0x100012D0 size=0xC sub_100012D0
+0x100012E0 size=0x25 sub_100012E0
+0x10001310 size=0x5 ??2@YAPAXIPAX@Z
+0x10001320 size=0x5F sub_10001320
+0x100013A0 size=0x9 sub_100013A0
+0x100013B0 size=0x30 sub_100013B0
+0x10001400 size=0x1B sub_10001400
+0x10001420 size=0x30 sub_10001420
+0x10001480 size=0x3F sub_10001480
+0x100014C0 size=0x1E sub_100014C0
+0x100014E0 size=0x2A sub_100014E0
+0x10001510 size=0x3 nullsub_3
+0x10001580 size=0x3 nullsub_4
+0x10001590 size=0x9 unknown_libname_2
+0x100015A0 size=0x6 sub_100015A0
+0x100015B0 size=0x5 sub_100015B0
+0x100015C0 size=0x5B sub_100015C0
+0x10001620 size=0x1A sub_10001620
+0x100016F0 size=0x3B sub_100016F0
+0x10001730 size=0x60 sub_10001730
+0x100017E0 size=0x8A sub_100017E0
+0x10001870 size=0x65 sub_10001870
+0x100018E0 size=0x19 sub_100018E0
+0x10001900 size=0x5 sub_10001900
+0x10001950 size=0x28 sub_10001950
+0x100019B0 size=0x1A sub_100019B0
+0x100019D0 size=0x5 sub_100019D0
+0x100019E0 size=0x28 sub_100019E0
+0x10001A10 size=0x33 sub_10001A10
+0x10001A70 size=0x11 sub_10001A70
+0x10001A90 size=0xF sub_10001A90
+0x10001AA0 size=0x18 sub_10001AA0
+0x10001AC0 size=0x33 sub_10001AC0
+0x10001B00 size=0x95 sub_10001B00
+0x10001BA0 size=0x1AB sub_10001BA0
+0x10001D50 size=0xE6 sub_10001D50
+0x10001E40 size=0x5F sub_10001E40
+0x10001EA0 size=0x32 sub_10001EA0
+0x10001EE0 size=0x1E sub_10001EE0
+0x10001F00 size=0x84 sub_10001F00
+0x10001F90 size=0x84 sub_10001F90
+0x10002020 size=0x9 sub_10002020
+0x10002030 size=0x12 sub_10002030
+0x10002050 size=0x17 sub_10002050
+0x10002070 size=0x17 sub_10002070
+0x10002090 size=0xE sub_10002090
+0x100020A0 size=0x2B sub_100020A0
+0x100020D0 size=0x4 sub_100020D0
+0x100020E0 size=0x4 sub_100020E0
+0x100020F0 size=0x5 sub_100020F0
+0x10002100 size=0x62 sub_10002100
+0x10002170 size=0x8 sub_10002170
+0x10002180 size=0xA3 sub_10002180
+0x10002230 size=0x70 sub_10002230
+0x100022A0 size=0xE StartAddress
+0x100022C0 size=0x13C sub_100022C0
+0x10002400 size=0xBC sub_10002400
+0x100024C0 size=0x25A sub_100024C0
+0x10002720 size=0x96 sub_10002720
+0x100027C0 size=0x6D sub_100027C0
+0x10002830 size=0x68 sub_10002830
+0x100028A0 size=0xD8 sub_100028A0
+0x10002980 size=0x34F sub_10002980
+0x10002CD0 size=0x1E sub_10002CD0
+0x10002CF0 size=0x9 sub_10002CF0
+0x10002D00 size=0x4 sub_10002D00
+0x10002D10 size=0x4 sub_10002D10
+0x10002D20 size=0x4 sub_10002D20
+0x10002D30 size=0x9 sub_10002D30
+0x10002D40 size=0x11 sub_10002D40
+0x10002D60 size=0xB sub_10002D60
+0x10002D70 size=0x28 sub_10002D70
+0x10002DA0 size=0x4 sub_10002DA0
+0x10002DC0 size=0x5 sub_10002DC0
+0x10002DD0 size=0x8 sub_10002DD0
+0x10002DE0 size=0x3 sub_10002DE0
+0x10002E00 size=0x2A sub_10002E00
+0x10002E30 size=0x8 sub_10002E30
+0x10002E40 size=0x5 sub_10002E40
+0x10002E80 size=0x4 sub_10002E80
+0x10002E90 size=0x6 sub_10002E90
+0x10002EA0 size=0x1 nullsub_5
+0x10002EB0 size=0x5 sub_10002EB0
+0x10002EC0 size=0x1 nullsub_6
+0x10002ED0 size=0x5 sub_10002ED0
+0x10002EE0 size=0x20 sub_10002EE0
+0x10002F00 size=0x7 sub_10002F00
+0x10002F10 size=0x1F sub_10002F10
+0x10002F30 size=0x49 sub_10002F30
+0x10002F80 size=0x121 sub_10002F80
+0x100030B0 size=0x2A sub_100030B0
+0x100030E0 size=0x3 nullsub_7
+0x10003150 size=0x3 nullsub_8
+0x10003160 size=0x9 unknown_libname_3
+0x10003170 size=0x6 sub_10003170
+0x10003180 size=0x5 sub_10003180
+0x10003190 size=0x5B sub_10003190
+0x10003230 size=0x22 sub_10003230
+0x100032D0 size=0x3B sub_100032D0
+0x10003310 size=0x60 sub_10003310
+0x100033C0 size=0x8A sub_100033C0
+0x10003450 size=0x5 sub_10003450
+0x100034A0 size=0x28 sub_100034A0
+0x10003500 size=0x1A sub_10003500
+0x10003520 size=0x5 sub_10003520
+0x10003530 size=0x28 sub_10003530
+0x10003560 size=0x33 sub_10003560
+0x100035C0 size=0x11 sub_100035C0
+0x100035E0 size=0xF sub_100035E0
+0x100035F0 size=0x18 sub_100035F0
+0x10003610 size=0x33 sub_10003610
+0x10003650 size=0x78 sub_10003650
+0x100036D0 size=0x125 sub_100036D0
+0x10003800 size=0x5F sub_10003800
+0x10003860 size=0x32 sub_10003860
+0x100038A0 size=0x1E sub_100038A0
+0x100038C0 size=0xA7 sub_100038C0
+0x10003970 size=0x1B sub_10003970
+0x10003990 size=0x38 sub_10003990
+0x100039D0 size=0x8 _DllMain@12
+0x100039E0 size=0x69 ?CreateEventManager@@YAPAVIEventItemManager@@K@Z
+0x10003A50 size=0x6C ?CreateCommunicationLayer@@YAPAVICommunicationLayer@@PAVIEventItemManager@@@Z
+0x10003AC0 size=0x19 ??0CPacketHandler@@QAE@PAVICommunicationLayer@@@Z
+0x10003AE0 size=0x7 ??1CPacketHandler@@MAE@XZ
+0x10003AF0 size=0xB ?AddRef@CPacketHandler@@QAEJXZ
+0x10003B00 size=0x27 ?Release@CPacketHandler@@QAEJXZ
+0x10003B30 size=0x9 sub_10003B30
+0x10003B40 size=0xB sub_10003B40
+0x10003B50 size=0x28 sub_10003B50
+0x10003B80 size=0x2A sub_10003B80
+0x10003BB0 size=0x2A sub_10003BB0
+0x10003BE0 size=0x8 sub_10003BE0
+0x10003BF0 size=0x8 sub_10003BF0
+0x10003C00 size=0x5 sub_10003C00
+0x10003C10 size=0x8 sub_10003C10
+0x10003C20 size=0x8 sub_10003C20
+0x10003C30 size=0x4 sub_10003C30
+0x10003C40 size=0x1C sub_10003C40
+0x10003C60 size=0x1B sub_10003C60
+0x10003C80 size=0x7 sub_10003C80
+0x10003C90 size=0x7 sub_10003C90
+0x10003CA0 size=0x52 sub_10003CA0
+0x10003D00 size=0x3 sub_10003D00
+0x10003D40 size=0x4 sub_10003D40
+0x10003D50 size=0x16 sub_10003D50
+0x10003D70 size=0x9 unknown_libname_4
+0x10003D80 size=0x1 nullsub_9
+0x10003D90 size=0x8 sub_10003D90
+0x10003DA0 size=0x4 sub_10003DA0
+0x10003DD0 size=0x1B sub_10003DD0
+0x10003DF0 size=0x30 sub_10003DF0
+0x10003E20 size=0x5 sub_10003E20
+0x10003E30 size=0x5 sub_10003E30
+0x10003E40 size=0x28 sub_10003E40
+0x10003E70 size=0x6C sub_10003E70
+0x10003EE0 size=0x1C sub_10003EE0
+0x10003F00 size=0x6 sub_10003F00
+0x10003F10 size=0x84 sub_10003F10
+0x10003FA0 size=0x33 sub_10003FA0
+0x10003FE0 size=0x5 sub_10003FE0
+0x10003FF0 size=0x13 sub_10003FF0
+0x10004010 size=0x1 nullsub_10
+0x10004020 size=0x1 nullsub_11
+0x10004030 size=0x5 sub_10004030
+0x10004040 size=0x5 sub_10004040
+0x10004050 size=0x5D sub_10004050
+0x100040D0 size=0x52 sub_100040D0
+0x10004130 size=0x8 sub_10004130
+0x10004140 size=0x4E sub_10004140
+0x10004190 size=0x3 nullsub_12
+0x100041A0 size=0x28 sub_100041A0
+0x100041D0 size=0x10 ??0_ReaderWriterLock@details@Concurrency@@QAE@XZ
+0x10004240 size=0x3 nullsub_13
+0x10004260 size=0x6 sub_10004260
+0x10004280 size=0x35 sub_10004280
+0x100042C0 size=0x5 sub_100042C0
+0x10004310 size=0x11 sub_10004310
+0x10004330 size=0xF sub_10004330
+0x10004340 size=0x10 ??0_ReaderWriterLock@details@Concurrency@@QAE@XZ_0
+0x10004410 size=0x37 sub_10004410
+0x10004450 size=0x3F sub_10004450
+0x10004490 size=0x5 sub_10004490
+0x100044C0 size=0x2A7 sub_100044C0
+0x10004770 size=0x19 sub_10004770
+0x10004790 size=0x69 sub_10004790
+0x10004800 size=0xCB sub_10004800
+0x10004900 size=0x1ED sub_10004900
+0x10004AF0 size=0x5 sub_10004AF0
+0x10004B00 size=0xBA sub_10004B00
+0x10004BC0 size=0x8B sub_10004BC0
+0x10004C50 size=0xA9 sub_10004C50
+0x10004D30 size=0x34 sub_10004D30
+0x10004D70 size=0xB9 sub_10004D70
+0x10004E30 size=0x34 sub_10004E30
+0x10004E70 size=0x1BE sub_10004E70
+0x10005030 size=0x34 sub_10005030
+0x10005070 size=0x92 sub_10005070
+0x10005140 size=0x7F sub_10005140
+0x100051C0 size=0x49 sub_100051C0
+0x10005210 size=0x1E sub_10005210
+0x10005230 size=0xB5 sub_10005230
+0x100052F0 size=0x1B ??0CPacketHandler@@QAE@ABV0@@Z
+0x10005310 size=0x15 ??4CPacketHandler@@QAEAAV0@ABV0@@Z
+0x10005350 size=0x21 ??0CTransactionHandler@@QAE@ABV0@@Z
+0x10005380 size=0x1B ??4CTransactionHandler@@QAEAAV0@ABV0@@Z
+0x100053C0 size=0x52 sub_100053C0
+0x10005420 size=0x9 ??0IEventManagerNotify@@QAE@XZ
+0x10005430 size=0xB ??0IEventManagerNotify@@QAE@ABV0@@Z
+0x10005440 size=0x5 ??4IEventManagerNotify@@QAEAAV0@ABV0@@Z
+0x10005450 size=0xA1 sub_10005450
+0x10005500 size=0x77 ??0CTransactionHandler@@QAE@PAVICommunicationLayer@@PAU_GUID@@@Z
+0x10005580 size=0x23 ??1CTransactionHandler@@MAE@XZ
+0x100055B0 size=0xB ?AddRef@CTransactionHandler@@QAEJXZ
+0x100055C0 size=0x27 ?Release@CTransactionHandler@@QAEJXZ
+0x100055F0 size=0x4 ?GetTransactionID@CTransactionHandler@@QAEPAU_GUID@@XZ
+0x10005600 size=0x9 sub_10005600
+0x10005610 size=0xB sub_10005610
+0x10005620 size=0x28 sub_10005620
+0x10005650 size=0x2A sub_10005650
+0x10005680 size=0x2A sub_10005680
+0x100056B0 size=0x8 sub_100056B0
+0x100056C0 size=0x8 sub_100056C0
+0x100056D0 size=0x5 sub_100056D0
+0x100056E0 size=0x8 sub_100056E0
+0x100056F0 size=0x8 sub_100056F0
+0x10005700 size=0x4 sub_10005700
+0x10005710 size=0x1C sub_10005710
+0x10005730 size=0x1B sub_10005730
+0x10005750 size=0x7 sub_10005750
+0x10005760 size=0x7 sub_10005760
+0x10005770 size=0x52 sub_10005770
+0x100057D0 size=0x3 sub_100057D0
+0x100057F0 size=0x5 sub_100057F0
+0x10005800 size=0x8 sub_10005800
+0x10005810 size=0x3 sub_10005810
+0x10005830 size=0x4 sub_10005830
+0x10005840 size=0x16 sub_10005840
+0x10005860 size=0x2A sub_10005860
+0x10005890 size=0x9 unknown_libname_5
+0x100058A0 size=0x9 unknown_libname_6
+0x100058B0 size=0x8 sub_100058B0
+0x100058C0 size=0x4 sub_100058C0
+0x100058D0 size=0x5 sub_100058D0
+0x100058E0 size=0x5 sub_100058E0
+0x100058F0 size=0x8 sub_100058F0
+0x10005900 size=0x5 sub_10005900
+0x10005910 size=0x28 sub_10005910
+0x10005940 size=0x28 sub_10005940
+0x100059A0 size=0x4 sub_100059A0
+0x100059B0 size=0x6C sub_100059B0
+0x10005A20 size=0x1C sub_10005A20
+0x10005A40 size=0x6 sub_10005A40
+0x10005A50 size=0x6 sub_10005A50
+0x10005A60 size=0x84 sub_10005A60
+0x10005AF0 size=0x33 sub_10005AF0
+0x10005B30 size=0x5 sub_10005B30
+0x10005B40 size=0x1 nullsub_14
+0x10005B50 size=0x1 nullsub_15
+0x10005B60 size=0x1 nullsub_16
+0x10005B70 size=0x5 sub_10005B70
+0x10005B80 size=0x5B sub_10005B80
+0x10005C00 size=0x1 nullsub_17
+0x10005C10 size=0x5 sub_10005C10
+0x10005C20 size=0x5 sub_10005C20
+0x10005C50 size=0x5 sub_10005C50
+0x10005C60 size=0x5D sub_10005C60
+0x10005CE0 size=0x2A sub_10005CE0
+0x10005D10 size=0x8 sub_10005D10
+0x10005D20 size=0x4E sub_10005D20
+0x10005D70 size=0x3 nullsub_18
+0x10005D80 size=0x3 nullsub_19
+0x10005D90 size=0x28 sub_10005D90
+0x10005DC0 size=0x10 ??0_ReaderWriterLock@details@Concurrency@@QAE@XZ_1
+0x10005E00 size=0x28 sub_10005E00
+0x10005E60 size=0x10 ??0_ReaderWriterLock@details@Concurrency@@QAE@XZ_2
+0x10005EA0 size=0x48 sub_10005EA0
+0x10005EF0 size=0x3 nullsub_20
+0x10005F40 size=0x3 nullsub_21
+0x10005F60 size=0x6 sub_10005F60
+0x10005F70 size=0x6 sub_10005F70
+0x10005F80 size=0x5 sub_10005F80
+0x10005FC0 size=0x35 sub_10005FC0
+0x10006000 size=0x5 sub_10006000
+0x10006050 size=0x11 sub_10006050
+0x10006070 size=0xF sub_10006070
+0x10006080 size=0x11 sub_10006080
+0x100060A0 size=0xF sub_100060A0
+0x100060F0 size=0x10 ??0_ReaderWriterLock@details@Concurrency@@QAE@XZ_3
+0x10006130 size=0x10 ??0_ReaderWriterLock@details@Concurrency@@QAE@XZ_4
+0x10006170 size=0x3B sub_10006170
+0x100061E0 size=0x1A sub_100061E0
+0x10006200 size=0x48 sub_10006200
+0x10006260 size=0x33 sub_10006260
+0x100062A0 size=0x8A sub_100062A0
+0x10006330 size=0x5 sub_10006330
+0x10006380 size=0x37 sub_10006380
+0x100063C0 size=0x3F sub_100063C0
+0x10006400 size=0x5 sub_10006400
+0x10006430 size=0xCD sub_10006430
+0x10006500 size=0x2A7 sub_10006500
+0x100067B0 size=0x6B sub_100067B0
+0x10006820 size=0x5 sub_10006820
+0x10006830 size=0x33 sub_10006830
+0x10006870 size=0x5 sub_10006870
+0x10006880 size=0xCB sub_10006880
+0x10006980 size=0x1ED sub_10006980
+0x10006B70 size=0x5 sub_10006B70
+0x10006B80 size=0x8B sub_10006B80
+0x10006C10 size=0x129 sub_10006C10
+0x10006D60 size=0x32 sub_10006D60
+0x10006DD0 size=0x34 sub_10006DD0
+0x10006E10 size=0xF6 sub_10006E10
+0x10006F10 size=0xFD sub_10006F10
+0x10007010 size=0x34 sub_10007010
+0x10007050 size=0x20E sub_10007050
+0x10007260 size=0x34 sub_10007260
+0x100072A0 size=0x94 sub_100072A0
+0x10007370 size=0x78 sub_10007370
+0x100073F0 size=0x99 sub_100073F0
+0x10007490 size=0x1E sub_10007490
+0x100074B0 size=0xAC sub_100074B0
+0x1000755C size=0x6 ??1CIpAddress@@UAE@XZ
+0x10007562 size=0x6 ??0CIpAddress@@QAE@ABV0@@Z
+0x10007568 size=0x6 ??4CIpAddress@@QAEABV0@ABV0@@Z
+0x1000756E size=0x6 ??0CIpAddress@@QAE@XZ
+0x10007574 size=0x6 ?DeleteAll@CTimeoutHeap@@QAEXXZ
+0x1000757A size=0x6 ?Destroy@CUDPSocket@@QAEHXZ
+0x10007580 size=0x6 ?Send@CUDPSocket@@QAEHPBXKAAKABVCIpAddress@@@Z
+0x10007586 size=0x6 ??1CUDPSocket@@UAE@XZ
+0x1000758C size=0x6 ??1CTimeoutHeap@@UAE@XZ
+0x10007592 size=0x6 ??0CUDPSocket@@QAE@XZ
+0x10007598 size=0x6 ??0CTimeoutHeap@@QAE@PAHHHH@Z
+0x1000759E size=0x6 ?SetRecvBufferSize@CUDPSocket@@QAEHH@Z
+0x100075A4 size=0x6 ?JoinMulticastGroup@CUDPSocket@@QAEHABVCIpAddress@@@Z
+0x100075AA size=0x6 ?IsMulticastAddress@CIpAddress@@QBEHXZ
+0x100075B0 size=0x6 ?SetTTL@CUDPSocket@@QAEHH@Z
+0x100075B6 size=0x6 ?SetLoopback@CUDPSocket@@QAEHH@Z
+0x100075BC size=0x6 ?SetSendBufferSize@CUDPSocket@@QAEHH@Z
+0x100075C2 size=0x6 ?EnableBroadcast@CUDPSocket@@QAEHXZ
+0x100075C8 size=0x6 ?IsBroadcastAddress@CIpAddress@@QBEHXZ
+0x100075CE size=0x6 ?Create@CUDPSocket@@QAEHABVCIpAddress@@@Z
+0x100075D4 size=0x6 ??0CIpAddress@@QAE@KG@Z
+0x100075DA size=0x6 ?Insert@CTimeoutHeap@@QAEHKKKK@Z
+0x100075E0 size=0x6 ?Delete@CTimeoutHeap@@QAEHKKKK@Z
+0x100075E6 size=0x6 ??1CNetworkEvent@@UAE@XZ
+0x100075EC size=0x6 ?ExtractMin@CTimeoutHeap@@QAEHPAK000@Z
+0x100075F2 size=0x6 ?PeekMin@CTimeoutHeap@@QAEHPAK000@Z
+0x100075F8 size=0x6 ?GetIpAddress@CIpAddress@@QBEKXZ
+0x100075FE size=0x6 ?Receive@CUDPSocket@@QAEHPBXKAAKAAVCIpAddress@@@Z
+0x10007604 size=0x6 ?Reset@CNetworkEvent@@QAEHXZ
+0x1000760A size=0x6 ?GetHandle@CNetworkEvent@@QBEQAXXZ
+0x10007610 size=0x6 ?Select@CNetworkEvent@@QAEHIJ@Z
+0x10007616 size=0x6 ?GetHandle@CUDPSocket@@QBE?BIXZ
+0x1000761C size=0x6 ?Create@CNetworkEvent@@QAEHXZ
+0x10007622 size=0x6 ??0CNetworkEvent@@QAE@XZ
+0x10007628 size=0x6 WSAWaitForMultipleEvents
+0x1000762E size=0x6 InterlockedIncrement
+0x10007634 size=0x6 InterlockedDecrement
+0x1000763A size=0x6 EnterCriticalSection
+0x10007640 size=0x6 LeaveCriticalSection
+0x10007646 size=0x6 InitializeCriticalSection
+0x1000764C size=0x6 DeleteCriticalSection
+0x10007652 size=0x6 CloseHandle
+0x10007658 size=0x6 WaitForSingleObject
+0x1000765E size=0x6 SetEvent
+0x10007664 size=0x6 ResumeThread
+0x1000766A size=0x6 SetThreadPriority
+0x10007670 size=0x6 CreateThread
+0x10007676 size=0x6 CreateEventW
+0x1000767C size=0x6 GetTickCount
+0x10007682 size=0x6 ResetEvent
+0x10007688 size=0x6 CoCreateGuid
+0x1000768E size=0x6 ??0?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@ABV01@@Z
+0x10007694 size=0x6 ??1?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@XZ
+0x1000769A size=0x6 ?c_str@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QBEPBDXZ
+0x100076A0 size=0x6 ??0?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@PBD@Z
+0x100076A6 size=0xB sub_100076A6
+0x100076B1 size=0x49 ??_Etype_info@@UAEPAXI@Z
+0x100076FA size=0x5 sub_100076FA
+0x10007700 size=0x6 _purecall
+0x10007706 size=0x6 free
+0x1000770C size=0x6 __CxxFrameHandler3
+0x10007712 size=0xF @__security_check_cookie@4
+0x10007722 size=0x6 ??3@YAXPAX@Z
+0x10007728 size=0x6 _invalid_parameter_noinfo
+0x1000772E size=0x6 ??0exception@std@@QAE@ABQBD@Z
+0x10007734 size=0x6 ?what@exception@std@@UBEPBDXZ
+0x1000773A size=0x6 ??1exception@std@@UAE@XZ
+0x10007740 size=0x6 ??0exception@std@@QAE@XZ
+0x10007746 size=0x6 malloc
+0x1000774C size=0x6 ??2@YAPAXI@Z
+0x10007752 size=0x6 _CxxThrowException
+0x10007758 size=0x6 ??0exception@std@@QAE@ABV01@@Z
+0x1000775E size=0x6 _time64
+0x10007764 size=0x6 rand
+0x1000776A size=0x6 srand
+0x10007770 size=0x6 memcpy
+0x10007776 size=0x6 ??_V@YAXPAX@Z
+0x1000777C size=0x12 ?ArrayUnwindFilter@@YAHPAU_EXCEPTION_POINTERS@@@Z
+0x1000778E size=0x5E ?__ArrayUnwind@@YGXPAXIHP6EX0@Z@Z
+0x100077EC size=0x63 ??_M@YGXPAXIHP6EX0@Z@Z
+0x1000784F size=0x7 sub_1000784F
+0x10007856 size=0x4D _pre_c_init
+0x100078A3 size=0x1C3 __CRT_INIT@12
+0x10007A66 size=0x116 ___DllMainCRTStartup
+0x10007B7C size=0x21 DllEntryPoint
+0x10007B9D size=0x104 ___report_gsfailure
+0x10007CA2 size=0x6 ?terminate@@YAXXZ
+0x10007CA8 size=0x45 __SEH_prolog4
+0x10007CED size=0x14 __SEH_epilog4
+0x10007D01 size=0x23 SEH_10007ED0
+0x10007D24 size=0xC sub_10007D24
+0x10007D30 size=0xA5 __onexit
+0x10007DD5 size=0x12 _atexit
+0x10007DE7 size=0x24 sub_10007DE7
+0x10007E0B size=0x24 sub_10007E0B
+0x10007E30 size=0x6 _encode_pointer
+0x10007E36 size=0x6 _malloc_crt
+0x10007E3C size=0x6 _encoded_null
+0x10007E42 size=0x6 _decode_pointer
+0x10007E50 size=0x29 __ValidateImageBase
+0x10007E80 size=0x42 __FindPESection
+0x10007ED0 size=0xBB __IsNonwritableInCurrentImage
+0x10007F8C size=0x6 _initterm
+0x10007F92 size=0x6 _initterm_e
+0x10007F98 size=0x6 _amsg_exit
+0x10007F9E size=0x6 __CppXcptFilter
+0x10007FA4 size=0x94 ___security_init_cookie
+0x10008038 size=0x6 ?_type_info_dtor_internal_method@type_info@@QAEXXZ
+0x1000803E size=0x6 _crt_debugger_hook
+0x10008044 size=0x6 _except_handler4_common
+0x1000804A size=0x6 __clean_type_info_names_internal
+0x10008050 size=0x6 _unlock
+0x10008056 size=0x6 __dllonexit
+0x1000805C size=0x6 _lock
+0x10008062 size=0x6 InterlockedExchange
+0x10008068 size=0x6 Sleep
+0x1000806E size=0x6 InterlockedCompareExchange
+0x10008074 size=0x6 TerminateProcess
+0x1000807A size=0x6 GetCurrentProcess
+0x10008080 size=0x6 UnhandledExceptionFilter
+0x10008086 size=0x6 SetUnhandledExceptionFilter
+0x1000808C size=0x6 IsDebuggerPresent
+0x10008092 size=0x6 QueryPerformanceCounter
+0x10008098 size=0x6 GetCurrentThreadId
+0x1000809E size=0x6 GetCurrentProcessId
+0x100080A4 size=0x6 GetSystemTimeAsFileTime
+
+=== DECOMPILE RECV FUNCTIONS ===

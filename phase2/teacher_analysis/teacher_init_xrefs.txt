@@ -1,0 +1,137 @@
+TeacherMain.exe initialization checkpoints
+Input: F:\Reverse\reverse\reverse_analysis\phase2\teacher_analysis\TeacherMain_original.exe
+ImageBase: 0x00400000
+STRING_COUNT 5869
+
+KEY Failed to initialize hits=0
+
+KEY Failed to load Classroom Management hits=0
+
+KEY LimitDate.dat hits=0
+
+KEY Rockey2.dll hits=1
+  string EA=0x0068DC5C name=LibFileName text='Rockey2.dll'
+    xref=0x0058BE9B func=0x0058BE90 (sub_58BE90) type=1 insn=push    offset LibFileName; "Rockey2.dll"
+      + 0x0058BEA0 mov     dword ptr [esi], offset ??_7CRockeyHidHandle@@6B@; const CRockeyHidHandle::`vftable'
+      + 0x0058BEA6 mov     dword ptr [esi+4], 0FFFFFFFFh
+      + 0x0058BEAD mov     [esi+8], ebx
+      + 0x0058BEB0 mov     [esi+0Ch], ebx
+      + 0x0058BEB3 mov     [esi+10h], ebx
+      + 0x0058BEB6 mov     [esi+14h], ebx
+
+KEY IESLCRT.dll hits=1
+  string EA=0x006B5694 name=aLoadlibraryIes text='LoadLibrary() IESLCRT.dll failed.'
+    xref=0x00627257 func=0x006271C0 (sub_6271C0) type=1 insn=push    offset aLoadlibraryIes; "LoadLibrary() IESLCRT.dll failed."
+      + 0x0062725C call    sub_626BB0
+      + 0x00627261 add     esp, 4
+      + 0x00627264 lea     ecx, [esp+424h+var_40C]
+      + 0x00627268 call    nullsub_323
+      + 0x0062726D lea     eax, [edi-9]
+      + 0x00627270 pop     edi
+
+KEY softdog hits=0
+
+KEY keypro hits=0
+
+KEY Feature.dat hits=0
+
+KEY TeacherResEx.dll hits=0
+
+KEY Skin.xml hits=0
+
+KEY Resource.xml hits=0
+
+KEY LanguageID hits=3
+  string EA=0x006E7856 name=aGetlanguageidC text='?GetLanguageID@CCheckLegal@@QAEJPAG@Z'
+    xref=0x006E7150 func=0xFFFFFFFFFFFFFFFF (<none>) type=1 insn=dd rva a0cchecklegalQa, rva a0chasphandlerQ, rva a0chasphandlerQ_0
+      + 0x006E7298 dw 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 0Ah, 0Bh, 0Ch, 0Dh, 0Eh
+      + 0x006E733C db 'TeacherMain_Mythware.exe',0
+      + 0x006E7355 db '??0CCheckLegal@@QAE@XZ',0
+      + 0x006E736C db '??0CHaspHandler@@QAE@ABV0@@Z',0
+      + 0x006E7389 db '??0CHaspHandler@@QAE@XZ',0
+      + 0x006E73A1 db '??0CIssuer@@QAE@XZ',0
+  string EA=0x006E787C name=aGetlanguageidC_0 text='?GetLanguageID@CIssuer@@QAEJPAG@Z'
+    xref=0x006E7150 func=0xFFFFFFFFFFFFFFFF (<none>) type=1 insn=dd rva a0cchecklegalQa, rva a0chasphandlerQ, rva a0chasphandlerQ_0
+      + 0x006E7298 dw 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 0Ah, 0Bh, 0Ch, 0Dh, 0Eh
+      + 0x006E733C db 'TeacherMain_Mythware.exe',0
+      + 0x006E7355 db '??0CCheckLegal@@QAE@XZ',0
+      + 0x006E736C db '??0CHaspHandler@@QAE@ABV0@@Z',0
+      + 0x006E7389 db '??0CHaspHandler@@QAE@XZ',0
+      + 0x006E73A1 db '??0CIssuer@@QAE@XZ',0
+  string EA=0x006E7CF8 name=aSetlanguageidC text='?SetLanguageID@CIssuer@@QAEJG@Z'
+    xref=0x006E7150 func=0xFFFFFFFFFFFFFFFF (<none>) type=1 insn=dd rva a0cchecklegalQa, rva a0chasphandlerQ, rva a0chasphandlerQ_0
+      + 0x006E7298 dw 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 0Ah, 0Bh, 0Ch, 0Dh, 0Eh
+      + 0x006E733C db 'TeacherMain_Mythware.exe',0
+      + 0x006E7355 db '??0CCheckLegal@@QAE@XZ',0
+      + 0x006E736C db '??0CHaspHandler@@QAE@ABV0@@Z',0
+      + 0x006E7389 db '??0CHaspHandler@@QAE@XZ',0
+      + 0x006E73A1 db '??0CIssuer@@QAE@XZ',0
+
+KEY GATESRV.exe hits=0
+
+KEY WGlobalConfig.xml hits=0
+
+KEY CustomButton.xml hits=0
+
+KEY GetFileAttributesA hits=1
+  string EA=0x006E4D92 name= text='GetFileAttributesA'
+
+KEY GetFileAttributesW hits=1
+  string EA=0x006E4C9A name= text='GetFileAttributesW'
+
+KEY CreateFileA hits=1
+  string EA=0x006E4D60 name= text='CreateFileA'
+
+KEY CreateFileW hits=1
+  string EA=0x006E4C50 name= text='CreateFileW'
+
+KEY LoadLibraryA hits=1
+  string EA=0x006E4D30 name= text='LoadLibraryA'
+
+KEY LoadLibraryW hits=1
+  string EA=0x006E46CC name= text='LoadLibraryW'
+
+KEY RegQueryValueExA hits=1
+  string EA=0x006E5C48 name= text='RegQueryValueExA'
+
+KEY RegQueryValueExW hits=1
+  string EA=0x006E5AEE name= text='RegQueryValueExW'
+
+KEY FindResourceA hits=0
+
+KEY FindResourceW hits=1
+  string EA=0x006E4882 name= text='FindResourceW'
+
+KEY LoadResource hits=1
+  string EA=0x006E4860 name= text='LoadResource'
+
+KEY SizeofResource hits=1
+  string EA=0x006E4870 name= text='SizeofResource'
+
+KEY GetModuleFileNameA hits=1
+  string EA=0x006E4EA6 name= text='GetModuleFileNameA'
+
+KEY GetModuleFileNameW hits=1
+  string EA=0x006E4746 name= text='GetModuleFileNameW'
+
+KEY OpenProcess hits=2
+  string EA=0x006E4BA6 name= text='OpenProcess'
+  string EA=0x006E5BA8 name= text='OpenProcessToken'
+
+KEY CreateMutexA hits=0
+
+KEY CreateMutexW hits=1
+  string EA=0x006E4C70 name= text='CreateMutexW'
+
+KEY GetLastError hits=1
+  string EA=0x006E4712 name= text='GetLastError'
+
+KEY ExitProcess hits=0
+
+KEY Wks hits=0
+
+KEY Open.dat hits=0
+
+KEY TDUninst.dat hits=0
+
+KEY Predefine.xml hits=0

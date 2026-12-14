@@ -1,0 +1,370 @@
+
+=== 0x00417470 sub_417470 ===
+void __thiscall sub_417470(_DWORD *this, _DWORD *a2, int *a3, _DWORD *a4)
+{
+  int v5; // eax
+  bool v6; // zf
+  unsigned int v7; // ebx
+  _DWORD *v8; // ebp
+  int v9; // eax
+  int v10; // eax
+  _DWORD *v11; // ebx
+  DWORD v12; // eax
+  _DWORD *v13; // edx
+  DWORD *v14; // edi
+  _DWORD *v15; // ebx
+  DWORD TickCount; // eax
+  _DWORD *v17; // edx
+  unsigned int v18; // ecx
+  unsigned int v19; // eax
+  _DWORD *v20; // edx
+  int v21; // edi
+  _DWORD v22[2]; // [esp+14h] [ebp-1Ch] BYREF
+  _DWORD v23[3]; // [esp+1Ch] [ebp-14h] BYREF
+  _DWORD *v24; // [esp+28h] [ebp-8h] BYREF
+  _DWORD *v25; // [esp+2Ch] [ebp-4h]
+
+  if ( a2 != (_DWORD *)*(this + 40) && a2 )
+  {
+    v5 = a3[1];
+    v6 = v5 == *(this + 39);
+    v7 = (unsigned int)a4;
+    v22[0] = a3 + 2;
+    v8 = a4 - 2;
+    if ( v6 )
+    {
+      sub_416F70(v23, &a2);
+      v9 = *a3;
+      if ( (unsigned int)*a3 > 0x4F4E4E41 )
+      {
+        if ( v9 == 1397966157 && v7 > 0xC )
+        {
+          v18 = *(_DWORD *)v22[0];
+          v19 = 4 * *(_DWORD *)v22[0] + 12;
+          if ( v7 > v19 )
+          {
+            if ( v18 )
+            {
+              v20 = a3 + 3;
+              v21 = 0;
+              while ( 1 )
+              {
+                v6 = *(this + 40) == *v20;
+                a4 = v20 + 1;
+                if ( v6 )
+                  break;
+                if ( ++v21 >= v18 )
+                  return;
+                v20 = a4;
+              }
+            }
+            (*(void (__thiscall **)(_DWORD *, int, _DWORD *, _DWORD, unsigned int, unsigned int))(*this + 4))(
+              this,
+              3,
+              a2,
+              *(this + 39),
+              (unsigned int)a3 + v19,
+              v7 - v19);
+          }
+        }
+      }
+      else if ( *a3 == 1330531905 )
+      {
+        v25 = (_DWORD *)*(this + 44);
+        v24 = this + 43;
+        if ( (unsigned __int8)sub_415960(&v24) )
+        {
+          v14 = *(DWORD **)(sub_416170(v23) + 4);
+          *v14 = GetTickCount();
+          v14[1] = 0;
+        }
+        else
+        {
+          v15 = malloc(8u);
+          TickCount = GetTickCount();
+          v17 = a2;
+          *v15 = TickCount;
+          v15[1] = 0;
+          v24 = v17;
+          v25 = v15;
+          sub_417280(v23, &v24);
+          (*(void (__thiscall **)(_DWORD *, int, _DWORD *, _DWORD, _DWORD, _DWORD))(*this + 4))(
+            this,
+            4,
+            a2,
+            *(this + 39),
+            0,
+            0);
+        }
+        (*(void (__thiscall **)(_DWORD *, int, _DWORD *, _DWORD, _DWORD, _DWORD *))(*this + 4))(
+          this,
+          5,
+          a2,
+          *(this + 39),
+          v8 != nullptr ? v22[0] : 0,
+          v8);
+      }
+      else if ( v9 == 1229410124 )
+      {
+        v25 = (_DWORD *)*(this + 44);
+        v24 = this + 43;
+        if ( (unsigned __int8)sub_415930(&v24) )
+        {
+          v11 = malloc(8u);
+          v12 = GetTickCount();
+          v13 = a2;
+          *v11 = v12;
+          v11[1] = 0;
+          v24 = v13;
+          v25 = v11;
+          sub_417280(v23, &v24);
+        }
+        (*(void (__thiscall **)(_DWORD *, _DWORD, _DWORD *, _DWORD, _DWORD, _DWORD *))(*this + 4))(
+          this,
+          0,
+          a2,
+          *(this + 39),
+          v8 != nullptr ? v22[0] : 0,
+          v8);
+      }
+      else if ( v9 == 1330073420 )
+      {
+        v22[1] = *(this + 44);
+        v22[0] = this + 43;
+        if ( (unsigned __int8)sub_415960(v22) )
+        {
+          v10 = sub_416170(v23);
+          free(*(void **)(v10 + 4));
+          sub_4166A0(&v24, v23[0], v23[1]);
+          (*(void (__thiscall **)(_DWORD *, int, _DWORD *, _DWORD, _DWORD, _DWORD))(*this + 4))(
+            this,
+            1,
+            a2,
+            *(this + 39),
+            0,
+            0);
+        }
+      }
+    }
+    else if ( *a3 == 1330531905 )
+    {
+      (*(void (__thiscall **)(_DWORD *, int, _DWORD *, int, unsigned int, _DWORD *))(*this + 4))(
+        this,
+        6,
+        a2,
+        v5,
+        a4 != (_DWORD *)8 ? (unsigned int)(a3 + 2) : 0,
+        a4 - 2);
+    }
+  }
+}
+
+
+=== 0x00416BF0 sub_416BF0 ===
+int __thiscall sub_416BF0(int this)
+{
+  _DWORD *v2; // eax
+  int i; // ecx
+  int v4; // ebx
+  int v5; // edi
+  _DWORD *v6; // edi
+  unsigned int v7; // eax
+  _DWORD *v8; // edi
+  int v9; // ebx
+  _DWORD *v10; // edi
+  size_t v11; // eax
+  unsigned int v13; // [esp+14h] [ebp-2080h]
+  _DWORD *v14; // [esp+30h] [ebp-2064h] BYREF
+  int v15; // [esp+34h] [ebp-2060h] BYREF
+  int v16; // [esp+38h] [ebp-205Ch]
+  unsigned int v17; // [esp+3Ch] [ebp-2058h]
+  DWORD TickCount; // [esp+40h] [ebp-2054h]
+  int v19; // [esp+44h] [ebp-2050h]
+  _BYTE v20[4]; // [esp+48h] [ebp-204Ch] BYREF
+  int v21; // [esp+4Ch] [ebp-2048h]
+  unsigned int v22; // [esp+50h] [ebp-2044h] BYREF
+  _BYTE v23[8196]; // [esp+54h] [ebp-2040h] BYREF
+  _BYTE v24[20]; // [esp+2058h] [ebp-3Ch] BYREF
+  _BYTE v25[20]; // [esp+206Ch] [ebp-28h] BYREF
+  int v26; // [esp+2090h] [ebp-4h]
+
+  *(_DWORD *)(this + 1668) = *(_DWORD *)(this + 156);
+  *(_DWORD *)(this + 1672) = 0;
+  v19 = sub_414E00(600, 2400);
+  TickCount = GetTickCount();
+  v17 = 0;
+  v2 = v23;
+  for ( i = 1023; i >= 0; --i )
+  {
+    *v2 = 0;
+    v2[1] = 0;
+    v2 += 2;
+  }
+  v4 = **(_DWORD **)(this + 176);
+  v5 = this + 172;
+  v16 = v4;
+  v15 = this + 172;
+  v14 = v23;
+  while ( 1 )
+  {
+    v21 = *(_DWORD *)(this + 176);
+    if ( !v5 || v5 != this + 172 )
+      _invalid_parameter_noinfo();
+    if ( v4 == v21 )
+      break;
+    if ( !v5 )
+      _invalid_parameter_noinfo();
+    if ( v4 == *(_DWORD *)(v5 + 4) )
+      _invalid_parameter_noinfo();
+    v6 = *(_DWORD **)(v4 + 16);
+    if ( TickCount - *v6 < *(_DWORD *)(this + 144) )
+    {
+LABEL_19:
+      sub_415C10(&v15);
+      v4 = v16;
+      v5 = v15;
+    }
+    else
+    {
+      if ( !*(_DWORD *)(this + 1660) || v6[1] > 5u )
+      {
+        v7 = (unsigned int)v14;
+        ++v17;
+        *v14 = v15;
+        *(_DWORD *)(v7 + 4) = v4;
+        v14 = (_DWORD *)(v7 + 8);
+        goto LABEL_19;
+      }
+      if ( v4 == *(_DWORD *)(v15 + 4) )
+        _invalid_parameter_noinfo();
+      *(_DWORD *)(this + 1664 + 4 * (*(_DWORD *)(this + 1672))++ + 12) = *(_DWORD *)(v4 + 12);
+      ++v6[1];
+      sub_415C10(&v15);
+      v4 = v16;
+      v5 = v15;
+    }
+  }
+  if ( v17 )
+  {
+    v8 = v23;
+    v14 = (_DWORD *)v17;
+    do
+    {
+      v9 = v8[1];
+      if ( !*v8 )
+        _invalid_parameter_noinfo();
+      if ( v9 == *(_DWORD *)(*v8 + 4) )
+        _invalid_parameter_noinfo();
+      (*(void (__thiscall **)(int, int, _DWORD, _DWORD, _DWORD, _DWORD))(*(_DWORD *)this + 4))(
+        this,
+        2,
+        *(_DWORD *)(v9 + 12),
+        *(_DWORD *)(this + 156),
+        0,
+        0);
+      if ( v9 == *(_DWORD *)(*v8 + 4) )
+        _invalid_parameter_noinfo();
+      free(*(void **)(v9 + 16));
+      sub_4166A0(v20, *v8, v8[1]);
+      v8 += 2;
+      v14 = (_DWORD *)((char *)v14 - 1);
+    }
+    while ( v14 );
+  }
+  v10 = (_DWORD *)(this + 1664);
+  if ( *(_DWORD *)(this + 1672) )
+  {
+    *v10 = 1095061842;
+    CIpAddress::CIpAddress((CIpAddress *)v25, *(_DWORD *)(this + 164), *(_WORD *)(this + 168));
+    v13 = 4 * *(_DWORD *)(this + 1672) + 12;
+    v26 = 0;
+    CUDPSocket::Send(
+      (CUDPSocket *)(this + 4),
+      (const void *)(this + 1664),
+      v13,
+      (unsigned int *)&v14,
+      (const struct CIpAddress *)v25);
+    v19 = sub_414E00(20, 200);
+    v26 = -1;
+    CIpAddress::~CIpAddress((CIpAddress *)v25);
+  }
+  if ( *(_DWORD *)(this + 140) == 2 )
+  {
+    *v10 = 1330531905;
+    *(_DWORD *)(this + 1668) = *(_DWORD *)(this + 156);
+    EnterCriticalSection((LPCRITICAL_SECTION)(this + 1632));
+    v11 = *(_DWORD *)(this + 1624);
+    TickCount = v11 + 8;
+    if ( v11 )
+      memcpy((void *)(this + 1672), (const void *)(this + 184), v11);
+    LeaveCriticalSection((LPCRITICAL_SECTION)(this + 1632));
+    CIpAddress::CIpAddress((CIpAddress *)v24, *(_DWORD *)(this + 1628), *(_WORD *)(this + 168));
+    v26 = 1;
+    CUDPSocket::Send(
+      (CUDPSocket *)(this + 4),
+      (const void *)(this + 1664),
+      TickCount,
+      &v22,
+      (const struct CIpAddress *)v24);
+    v26 = -1;
+    CIpAddress::~CIpAddress((CIpAddress *)v24);
+  }
+  return v19;
+}
+
+
+=== 0x004144E0 <none> ===
+
+=== 0x00414C90 sub_414C90 ===
+void __thiscall sub_414C90(_DWORD *this, int a2, int a3, int a4, _DWORD *Src, size_t Size)
+{
+  int v6; // eax
+  int v7; // eax
+  int v8; // edi
+  struct _RTL_CRITICAL_SECTION *v9; // esi
+  bool v10; // zf
+  BOOL v11; // ebp
+  _DWORD *v12; // ecx
+  _DWORD *v13; // esi
+  _DWORD *v14; // esi
+  int v16[5]; // [esp+20h] [ebp-14h] BYREF
+
+  if ( a2 == 3 && ((v6 = Src[1], v6 == 512) || v6 == 0x4000) || (v7 = *(this + 777)) == 0 || a3 == v7 )
+  {
+    if ( !Src || *Src )
+    {
+      v8 = sub_414B80();
+      v9 = (struct _RTL_CRITICAL_SECTION *)(v8 + 4);
+      EnterCriticalSection((LPCRITICAL_SECTION)(v8 + 4));
+      v10 = *(_DWORD *)(v8 + 40) == 0;
+      v16[4] = 0;
+      v11 = v10;
+      if ( !*(_DWORD *)(v8 + 52) )
+      {
+LABEL_13:
+        LeaveCriticalSection(v9);
+        return;
+      }
+      v12 = *(_DWORD **)(v8 + 48);
+      v13 = (_DWORD *)*v12;
+      if ( (_DWORD *)*v12 == v12 )
+        _invalid_parameter_noinfo();
+      v14 = (_DWORD *)v13[2];
+      sub_414800((int)v16, v8 + 44, **(void ***)(v8 + 48));
+      if ( !v14 )
+      {
+        v9 = (struct _RTL_CRITICAL_SECTION *)(v8 + 4);
+        goto LABEL_13;
+      }
+      *v14 = a2;
+      v14[1] = a3;
+      v14[2] = a4;
+      v14[3] = Size;
+      memcpy(v14 + 4, Src, Size);
+      sub_414C40(v14, Size + 16);
+      if ( v11 )
+        PostMessageW(*(HWND *)(*(this + 776) + 32), 0x464u, 0, 0);
+      LeaveCriticalSection((LPCRITICAL_SECTION)(v8 + 4));
+    }
+  }
+}

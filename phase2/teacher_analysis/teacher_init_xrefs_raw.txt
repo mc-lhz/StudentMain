@@ -1,0 +1,769 @@
+TeacherMain raw-string xrefs
+Input: F:\Reverse\reverse\reverse_analysis\phase2\teacher_analysis\TeacherMain_original.exe
+size=6308640
+
+KEY Failed to initialize raw_hits=1
+  raw off=0x5FD38A enc=utf-16le EA=0x00A0138A
+    (no xrefs to string start 0x00A0138A)
+
+KEY Failed to load Classroom Management raw_hits=1
+  raw off=0x5FD898 enc=utf-16le EA=0x00A01898
+    (no xrefs to string start 0x00A01898)
+
+KEY LimitDate.dat raw_hits=0
+
+KEY Rockey2.dll raw_hits=1
+  raw off=0x28DC5C enc=ascii EA=0x0068DC5C
+    xref=0x0058BE9B func=0x0058BE90 (sub_58BE90) type=1 insn=push    offset LibFileName; "Rockey2.dll"
+      + 0x0058BEA0 mov     dword ptr [esi], offset ??_7CRockeyHidHandle@@6B@; const CRockeyHidHandle::`vftable'
+      + 0x0058BEA6 mov     dword ptr [esi+4], 0FFFFFFFFh
+      + 0x0058BEAD mov     [esi+8], ebx
+      + 0x0058BEB0 mov     [esi+0Ch], ebx
+      + 0x0058BEB3 mov     [esi+10h], ebx
+      + 0x0058BEB6 mov     [esi+14h], ebx
+      + 0x0058BEB9 mov     [esi+18h], ebx
+      + 0x0058BEBC mov     [esi+1Ch], ebx
+      + 0x0058BEBF mov     [esi+20h], ebx
+      + 0x0058BEC2 mov     [esi+24h], ebx
+
+KEY IESLCRT.dll raw_hits=2
+  raw off=0x2B56A2 enc=ascii EA=0x006B56A2
+    (no xrefs to string start 0x006B56A2)
+  raw off=0x2B56B8 enc=utf-16le EA=0x006B56B8
+    xref=0x00627242 func=0x006271C0 (sub_6271C0) type=1 insn=push    offset aIeslcrtDll; "IESLCRT.dll"
+      + 0x00627247 call    ds:__imp_LoadLibraryW
+      + 0x0062724D mov     edi, eax
+      + 0x0062724F test    edi, edi
+      + 0x00627251 mov     [esp+424h+hLibModule], edi
+      + 0x00627255 jnz     short loc_627288
+      + 0x00627257 push    offset aLoadlibraryIes; "LoadLibrary() IESLCRT.dll failed."
+      + 0x0062725C call    sub_626BB0
+      + 0x00627261 add     esp, 4
+      + 0x00627264 lea     ecx, [esp+424h+var_40C]
+      + 0x00627268 call    nullsub_323
+    xref=0x0062736C func=0x006271C0 (sub_6271C0) type=3 insn=mov     ecx, dword ptr ds:aIeslcrtDll; "IESLCRT.dll"
+      + 0x00627372 mov     edx, dword ptr ds:aIeslcrtDll+4; "SLCRT.dll"
+      + 0x00627378 mov     [eax], ecx
+      + 0x0062737A mov     ecx, dword ptr ds:aIeslcrtDll+8; "CRT.dll"
+      + 0x00627380 mov     [eax+4], edx
+      + 0x00627383 mov     edx, dword ptr ds:aIeslcrtDll+0Ch; "T.dll"
+      + 0x00627389 mov     [eax+8], ecx
+      + 0x0062738C mov     ecx, dword ptr ds:aIeslcrtDll+10h; "dll"
+      + 0x00627392 mov     [eax+0Ch], edx
+      + 0x00627395 mov     edx, dword ptr ds:aIeslcrtDll+14h; "l"
+      + 0x0062739B mov     [eax+10h], ecx
+
+KEY softdog raw_hits=1
+  raw off=0x5FFB6A enc=utf-16le EA=0x00A03B6A
+    (no xrefs to string start 0x00A03B6A)
+
+KEY keypro raw_hits=6
+  raw off=0x5FD1E8 enc=utf-16le EA=0x00A011E8
+    (no xrefs to string start 0x00A011E8)
+  raw off=0x5FD476 enc=utf-16le EA=0x00A01476
+    (no xrefs to string start 0x00A01476)
+  raw off=0x5FD6DC enc=utf-16le EA=0x00A016DC
+    (no xrefs to string start 0x00A016DC)
+  raw off=0x5FF93E enc=utf-16le EA=0x00A0393E
+    (no xrefs to string start 0x00A0393E)
+  raw off=0x5FF9DC enc=utf-16le EA=0x00A039DC
+    (no xrefs to string start 0x00A039DC)
+  raw off=0x5FFDCA enc=utf-16le EA=0x00A03DCA
+    (no xrefs to string start 0x00A03DCA)
+
+KEY Feature.dat raw_hits=1
+  raw off=0x2850D4 enc=utf-16le EA=0x006850D4
+    xref=0x00529F8E func=0x00529F40 (sub_529F40) type=1 insn=push    offset off_6850D4
+      + 0x00529F93 lea     ecx, [esp+58h+var_44]
+      + 0x00529F97 call    ds:__imp_??Y?$CStringT@_WV?$StrTraitMFC_DLL@_WV?$ChTraitsCRT@_W@ATL@@@@@ATL@@QAEAAV01@PB_W@Z; ATL::CStringT<wchar_t,StrTraitMFC_DLL<wchar_t,ATL::ChTraitsCRT<wchar_t>>>::operator+=(wchar_t const *)
+      + 0x00529F9D lea     ecx, [esp+54h+var_40]
+      + 0x00529FA1 call    sub_4A9800
+      + 0x00529FA6 lea     ecx, [esp+54h+var_44]
+      + 0x00529FAA mov     byte ptr [esp+54h+var_4], 1
+      + 0x00529FAF call    ds:__imp_??B?$CSimpleStringT@_W$00@ATL@@QBEPB_WXZ; ATL::CSimpleStringT<wchar_t,1>::operator wchar_t const *(void)
+      + 0x00529FB5 push    eax; FileName
+      + 0x00529FB6 lea     ecx, [esp+58h+var_40]
+      + 0x00529FBA call    sub_4A90C0
+
+KEY TeacherResEx.dll raw_hits=1
+  raw off=0x2851CC enc=utf-16le EA=0x006851CC
+    xref=0x0052AB15 func=0x0052A9B0 (sub_52A9B0) type=1 insn=push    offset aTeacherresexDl; "TeacherResEx.dll"
+      + 0x0052AB1A call    sub_52A160
+      + 0x0052AB1F mov     esi, eax
+      + 0x0052AB21 add     esp, 4
+      + 0x0052AB24 cmp     esi, ebx
+      + 0x0052AB26 mov     [ebp+0A8h], esi
+      + 0x0052AB2C jz      short loc_52AB36
+      + 0x0052AB2E call    ?AfxGetModuleState@@YGPAVAFX_MODULE_STATE@@XZ; AfxGetModuleState(void)
+      + 0x0052AB33 mov     [eax+0Ch], esi
+      + 0x0052AB36 cmp     dword_6F1580, ebx
+      + 0x0052AB3C jnz     loc_52B182
+    xref=0x0054230A func=0x00542100 (sub_542100) type=1 insn=push    offset aTeacherresexDl; "TeacherResEx.dll"
+      + 0x0054230F movzx   ecx, di
+      + 0x00542312 push    ecx
+      + 0x00542313 lea     edx, [esp+65Ch+Filename]
+      + 0x0054231A push    edx
+      + 0x0054231B lea     eax, [esp+660h+var_640]
+      + 0x0054231F push    offset aSlanguage04xS; "%sLanguage\\%04x\\%s"
+      + 0x00542324 push    eax
+      + 0x00542325 mov     [esp+668h+var_4], ebx
+      + 0x0054232C call    ds:__imp_?Format@?$CStringT@_WV?$StrTraitMFC_DLL@_WV?$ChTraitsCRT@_W@ATL@@@@@ATL@@QAAXPB_WZZ; ATL::CStringT<wchar_t,StrTraitMFC_DLL<wchar_t,ATL::ChTraitsCRT<wchar_t>>>::Format(wchar_t const *,...)
+      + 0x00542332 add     esp, 14h
+
+KEY Skin.xml raw_hits=0
+
+KEY Resource.xml raw_hits=0
+
+KEY LanguageID raw_hits=4
+  raw off=0x2E785A enc=ascii EA=0x006E785A
+    (no xrefs to string start 0x006E785A)
+  raw off=0x2E7880 enc=ascii EA=0x006E7880
+    (no xrefs to string start 0x006E7880)
+  raw off=0x2E7CFC enc=ascii EA=0x006E7CFC
+    (no xrefs to string start 0x006E7CFC)
+  raw off=0x273870 enc=utf-16le EA=0x00673870
+    xref=0x0049F756 func=0x0049F690 (sub_49F690) type=1 insn=push    offset ValueName; lpValueName
+      + 0x0049F75B push    edx; hKey
+      + 0x0049F75C mov     [esp+40h+cbData], 4
+      + 0x0049F764 call    ds:__imp_RegQueryValueExW
+      + 0x0049F76A mov     esi, eax
+      + 0x0049F76C mov     eax, [esp+28h+hKey]
+      + 0x0049F770 push    eax; hKey
+      + 0x0049F771 call    ds:__imp_RegCloseKey
+      + 0x0049F777 test    esi, esi
+      + 0x0049F779 lea     ecx, [esp+28h+var_20]; void *
+      + 0x0049F77D jnz     short loc_49F727
+
+KEY GATESRV.exe raw_hits=0
+
+KEY WGlobalConfig.xml raw_hits=1
+  raw off=0x27761E enc=utf-16le EA=0x0067761E
+    (no xrefs to string start 0x0067761E)
+
+KEY CustomButton.xml raw_hits=1
+  raw off=0x274E0C enc=utf-16le EA=0x00674E0C
+    xref=0x004C5C13 func=0x004C5B60 (sub_4C5B60) type=1 insn=push    offset aCustombuttonXm; "CustomButton.xml"
+      + 0x004C5C18 lea     edx, [esp+0A4h+var_90]
+      + 0x004C5C1C push    edx
+      + 0x004C5C1D lea     eax, [esp+0A8h+var_88]
+      + 0x004C5C21 push    eax
+      + 0x004C5C22 call    sub_44C0F0
+      + 0x004C5C27 add     esp, 0Ch
+      + 0x004C5C2A push    eax
+      + 0x004C5C2B lea     ecx, [esp+0A4h+var_8C]
+      + 0x004C5C2F mov     byte ptr [esp+0A4h+var_4], 2
+      + 0x004C5C37 call    ds:__imp_??4?$CStringT@_WV?$StrTraitMFC_DLL@_WV?$ChTraitsCRT@_W@ATL@@@@@ATL@@QAEAAV01@ABV01@@Z; ATL::CStringT<wchar_t,StrTraitMFC_DLL<wchar_t,ATL::ChTraitsCRT<wchar_t>>>::operator=(ATL::CStringT<wchar_t,StrTraitMFC_DLL<wchar_t,ATL::ChTraitsCRT<wchar_t>>> const &)
+    xref=0x0055F7E3 func=0x0055F730 (sub_55F730) type=1 insn=push    offset aCustombuttonXm; "CustomButton.xml"
+      + 0x0055F7E8 lea     edx, [esp+0A4h+var_90]
+      + 0x0055F7EC push    edx
+      + 0x0055F7ED lea     eax, [esp+0A8h+var_88]
+      + 0x0055F7F1 push    eax
+      + 0x0055F7F2 call    sub_44C0F0
+      + 0x0055F7F7 add     esp, 0Ch
+      + 0x0055F7FA push    eax
+      + 0x0055F7FB lea     ecx, [esp+0A4h+var_8C]
+      + 0x0055F7FF mov     byte ptr [esp+0A4h+var_4], 2
+      + 0x0055F807 call    ds:__imp_??4?$CStringT@_WV?$StrTraitMFC_DLL@_WV?$ChTraitsCRT@_W@ATL@@@@@ATL@@QAEAAV01@ABV01@@Z; ATL::CStringT<wchar_t,StrTraitMFC_DLL<wchar_t,ATL::ChTraitsCRT<wchar_t>>>::operator=(ATL::CStringT<wchar_t,StrTraitMFC_DLL<wchar_t,ATL::ChTraitsCRT<wchar_t>>> const &)
+
+KEY GetFileAttributesA raw_hits=1
+  raw off=0x2E4D92 enc=ascii EA=0x006E4D92
+    (no xrefs to string start 0x006E4D92)
+
+KEY GetFileAttributesW raw_hits=1
+  raw off=0x2E4C9A enc=ascii EA=0x006E4C9A
+    (no xrefs to string start 0x006E4C9A)
+
+KEY CreateFileA raw_hits=1
+  raw off=0x2E4D60 enc=ascii EA=0x006E4D60
+    (no xrefs to string start 0x006E4D60)
+
+KEY CreateFileW raw_hits=1
+  raw off=0x2E4C50 enc=ascii EA=0x006E4C50
+    (no xrefs to string start 0x006E4C50)
+
+KEY LoadLibraryA raw_hits=1
+  raw off=0x2E4D30 enc=ascii EA=0x006E4D30
+    (no xrefs to string start 0x006E4D30)
+
+KEY LoadLibraryW raw_hits=1
+  raw off=0x2E46CC enc=ascii EA=0x006E46CC
+    (no xrefs to string start 0x006E46CC)
+
+KEY RegQueryValueExA raw_hits=1
+  raw off=0x2E5C48 enc=ascii EA=0x006E5C48
+    (no xrefs to string start 0x006E5C48)
+
+KEY RegQueryValueExW raw_hits=1
+  raw off=0x2E5AEE enc=ascii EA=0x006E5AEE
+    (no xrefs to string start 0x006E5AEE)
+
+KEY FindResourceA raw_hits=0
+
+KEY FindResourceW raw_hits=1
+  raw off=0x2E4882 enc=ascii EA=0x006E4882
+    (no xrefs to string start 0x006E4882)
+
+KEY LoadResource raw_hits=1
+  raw off=0x2E4860 enc=ascii EA=0x006E4860
+    (no xrefs to string start 0x006E4860)
+
+KEY SizeofResource raw_hits=1
+  raw off=0x2E4870 enc=ascii EA=0x006E4870
+    (no xrefs to string start 0x006E4870)
+
+KEY GetModuleFileNameA raw_hits=1
+  raw off=0x2E4EA6 enc=ascii EA=0x006E4EA6
+    (no xrefs to string start 0x006E4EA6)
+
+KEY GetModuleFileNameW raw_hits=1
+  raw off=0x2E4746 enc=ascii EA=0x006E4746
+    (no xrefs to string start 0x006E4746)
+
+KEY OpenProcess raw_hits=2
+  raw off=0x2E4BA6 enc=ascii EA=0x006E4BA6
+    (no xrefs to string start 0x006E4BA6)
+  raw off=0x2E5BA8 enc=ascii EA=0x006E5BA8
+    (no xrefs to string start 0x006E5BA8)
+
+KEY CreateMutexA raw_hits=0
+
+KEY CreateMutexW raw_hits=1
+  raw off=0x2E4C70 enc=ascii EA=0x006E4C70
+    (no xrefs to string start 0x006E4C70)
+
+KEY GetLastError raw_hits=1
+  raw off=0x2E4712 enc=ascii EA=0x006E4712
+    (no xrefs to string start 0x006E4712)
+
+KEY ExitProcess raw_hits=0
+
+KEY Wks raw_hits=1
+  raw off=0x286FF8 enc=utf-16le EA=0x00686FF8
+    xref=0x0053239C func=0x00532300 (sub_532300) type=1 insn=push    offset off_686FF8; Filename
+      + 0x005323A1 lea     ecx, [esp+834h+Dir]
+      + 0x005323A8 push    ecx; Dir
+      + 0x005323A9 lea     edx, [esp+838h+Drive]
+      + 0x005323AD push    edx; Drive
+      + 0x005323AE push    esi; Buffer
+      + 0x005323AF call    ds:__imp__wmakepath
+      + 0x005323B5 mov     ecx, [esp+840h+var_4]
+      + 0x005323BC add     esp, 28h
+      + 0x005323BF pop     esi
+      + 0x005323C0 xor     ecx, esp
+
+KEY Open.dat raw_hits=1
+  raw off=0x2884F2 enc=utf-16le EA=0x006884F2
+    (no xrefs to string start 0x006884F2)
+
+KEY TDUninst.dat raw_hits=1
+  raw off=0x26A0C8 enc=utf-16le EA=0x0066A0C8
+    xref=0x00451C5F func=0x00451BC0 (sub_451BC0) type=1 insn=push    offset aTduninstDat; "TDUninst.dat"
+      + 0x00451C64 lea     ecx, [esp+24h+var_14]
+      + 0x00451C68 call    ds:__imp_??Y?$CStringT@_WV?$StrTraitMFC_DLL@_WV?$ChTraitsCRT@_W@ATL@@@@@ATL@@QAEAAV01@PB_W@Z; ATL::CStringT<wchar_t,StrTraitMFC_DLL<wchar_t,ATL::ChTraitsCRT<wchar_t>>>::operator+=(wchar_t const *)
+      + 0x00451C6E mov     edx, [esp+1Ch+arg_8]
+      + 0x00451C72 push    edx
+      + 0x00451C73 push    ecx; String1
+      + 0x00451C74 lea     eax, [esp+24h+var_10]
+      + 0x00451C78 mov     ecx, esp
+      + 0x00451C7A mov     [esp+24h+arg_8], esp
+      + 0x00451C7E push    eax; int
+      + 0x00451C7F call    ds:__imp_??0?$CStringT@_WV?$StrTraitMFC_DLL@_WV?$ChTraitsCRT@_W@ATL@@@@@ATL@@QAE@ABV01@@Z; ATL::CStringT<wchar_t,StrTraitMFC_DLL<wchar_t,ATL::ChTraitsCRT<wchar_t>>>::CStringT<wchar_t,StrTraitMFC_DLL<wchar_t,ATL::ChTraitsCRT<wchar_t>>>(ATL::CStringT<wchar_t,StrTraitMFC_DLL<wchar_t,ATL::ChTraitsCRT<wchar_t>>> const &)
+    xref=0x00451E75 func=0x00451E10 (sub_451E10) type=1 insn=mov     esi, offset aTduninstDat; "TDUninst.dat"
+      + 0x00451E7A rep movsd
+      + 0x00451E7C lea     ecx, [esp+218h+FileName]
+      + 0x00451E80 push    ecx; lpFileName
+      + 0x00451E81 push    0; nDefault
+      + 0x00451E83 push    offset aMultipointvers; "MultiPointVersion"
+      + 0x00451E88 push    offset AppName; lpAppName
+      + 0x00451E8D movsw
+      + 0x00451E8F call    ds:__imp_GetPrivateProfileIntW
+      + 0x00451E95 mov     ecx, [esp+218h+var_4]
+      + 0x00451E9C pop     edi
+    xref=0x004C2607 func=0x004C2550 (sub_4C2550) type=1 insn=push    offset aTduninstDat; "TDUninst.dat"
+      + 0x004C260C lea     ecx, [esp+0B8h+var_A0]
+      + 0x004C2610 call    ds:__imp_??Y?$CStringT@_WV?$StrTraitMFC_DLL@_WV?$ChTraitsCRT@_W@ATL@@@@@ATL@@QAEAAV01@PB_W@Z; ATL::CStringT<wchar_t,StrTraitMFC_DLL<wchar_t,ATL::ChTraitsCRT<wchar_t>>>::operator+=(wchar_t const *)
+      + 0x004C2616 push    0; AccessMode
+      + 0x004C2618 lea     ecx, [esp+0B8h+var_A0]
+      + 0x004C261C call    ds:__imp_??B?$CSimpleStringT@_W$00@ATL@@QBEPB_WXZ; ATL::CSimpleStringT<wchar_t,1>::operator wchar_t const *(void)
+      + 0x004C2622 push    eax; FileName
+      + 0x004C2623 call    ds:__imp__waccess
+      + 0x004C2629 add     esp, 8
+      + 0x004C262C test    eax, eax
+      + 0x004C262E jnz     loc_4C2729
+    xref=0x005298B1 func=0x005297F0 (sub_5297F0) type=1 insn=mov     esi, offset aTduninstDat; "TDUninst.dat"
+      + 0x005298B6 rep movsd
+      + 0x005298B8 lea     eax, [esp+41Ch+Filename]
+      + 0x005298BC push    eax; lpFileName
+      + 0x005298BD push    0; nDefault
+      + 0x005298BF push    offset off_68504C; lpKeyName
+      + 0x005298C4 push    offset AppName; lpAppName
+      + 0x005298C9 movsw
+      + 0x005298CB call    ds:__imp_GetPrivateProfileIntW
+      + 0x005298D1 test    eax, eax
+      + 0x005298D3 pop     edi
+    xref=0x0053439B func=0x005342E0 (sub_5342E0) type=1 insn=push    offset aTduninstDat; "TDUninst.dat"
+      + 0x005343A0 lea     ecx, [esp+0BCh+var_A4]
+      + 0x005343A4 call    ds:__imp_??Y?$CStringT@_WV?$StrTraitMFC_DLL@_WV?$ChTraitsCRT@_W@ATL@@@@@ATL@@QAEAAV01@PB_W@Z; ATL::CStringT<wchar_t,StrTraitMFC_DLL<wchar_t,ATL::ChTraitsCRT<wchar_t>>>::operator+=(wchar_t const *)
+      + 0x005343AA push    0; AccessMode
+      + 0x005343AC lea     ecx, [esp+0BCh+var_A4]
+      + 0x005343B0 call    ds:__imp_??B?$CSimpleStringT@_W$00@ATL@@QBEPB_WXZ; ATL::CSimpleStringT<wchar_t,1>::operator wchar_t const *(void)
+      + 0x005343B6 push    eax; FileName
+      + 0x005343B7 call    ds:__imp__waccess
+      + 0x005343BD add     esp, 8
+      + 0x005343C0 test    eax, eax
+      + 0x005343C2 jnz     loc_5344B9
+    xref=0x00539C60 func=0x00539BC0 (sub_539BC0) type=1 insn=push    offset aTduninstDat; "TDUninst.dat"
+      + 0x00539C65 lea     ecx, [esp+7Ch+var_68]
+      + 0x00539C69 call    ds:__imp_??Y?$CStringT@_WV?$StrTraitMFC_DLL@_WV?$ChTraitsCRT@_W@ATL@@@@@ATL@@QAEAAV01@PB_W@Z; ATL::CStringT<wchar_t,StrTraitMFC_DLL<wchar_t,ATL::ChTraitsCRT<wchar_t>>>::operator+=(wchar_t const *)
+      + 0x00539C6F push    esi; AccessMode
+      + 0x00539C70 lea     ecx, [esp+7Ch+var_68]
+      + 0x00539C74 call    ds:__imp_??B?$CSimpleStringT@_W$00@ATL@@QBEPB_WXZ; ATL::CSimpleStringT<wchar_t,1>::operator wchar_t const *(void)
+      + 0x00539C7A push    eax; FileName
+      + 0x00539C7B call    ds:__imp__waccess
+      + 0x00539C81 add     esp, 8
+      + 0x00539C84 test    eax, eax
+      + 0x00539C86 jz      short loc_539C99
+    xref=0x0053DD21 func=0x0053DC20 (sub_53DC20) type=1 insn=mov     esi, offset aTduninstDat; "TDUninst.dat"
+      + 0x0053DD26 rep movsd
+      + 0x0053DD28 lea     eax, [esp+450h+Filename]
+      + 0x0053DD2C push    eax
+      + 0x0053DD2D lea     ecx, [esp+454h+var_42C]
+      + 0x0053DD31 movsw
+      + 0x0053DD33 call    sub_52B610
+      + 0x0053DD38 push    offset Default; lpDefault
+      + 0x0053DD3D push    offset aBuild; "Build"
+      + 0x0053DD42 push    offset AppName; lpAppName
+      + 0x0053DD47 lea     ecx, [esp+45Ch+var_430]
+    xref=0x00540B61 func=0x00540A00 (sub_540A00) type=1 insn=mov     esi, offset aTduninstDat; "TDUninst.dat"
+      + 0x00540B66 rep movsd
+      + 0x00540B68 lea     eax, [esp+440h+Filename]
+      + 0x00540B6C push    eax
+      + 0x00540B6D lea     ecx, [esp+444h+var_424]
+      + 0x00540B71 movsw
+      + 0x00540B73 call    sub_52B610
+      + 0x00540B78 push    offset Default; lpDefault
+      + 0x00540B7D push    offset off_687F94; lpKeyName
+      + 0x00540B82 push    offset AppName; lpAppName
+      + 0x00540B87 lea     ecx, [esp+44Ch+var_42C]
+
+KEY Predefine.xml raw_hits=0
+
+KEY CheckLegal raw_hits=20
+  raw off=0x2E7359 enc=ascii EA=0x006E7359
+    (no xrefs to string start 0x006E7359)
+  raw off=0x2E73E5 enc=ascii EA=0x006E73E5
+    (no xrefs to string start 0x006E73E5)
+  raw off=0x2E747E enc=ascii EA=0x006E747E
+    (no xrefs to string start 0x006E747E)
+  raw off=0x2E74BC enc=ascii EA=0x006E74BC
+    (no xrefs to string start 0x006E74BC)
+  raw off=0x2E7502 enc=ascii EA=0x006E7502
+    (no xrefs to string start 0x006E7502)
+  raw off=0x2E758C enc=ascii EA=0x006E758C
+    (no xrefs to string start 0x006E758C)
+  raw off=0x2E75D3 enc=ascii EA=0x006E75D3
+    (no xrefs to string start 0x006E75D3)
+  raw off=0x2E76D4 enc=ascii EA=0x006E76D4
+    (no xrefs to string start 0x006E76D4)
+  raw off=0x2E771F enc=ascii EA=0x006E771F
+    (no xrefs to string start 0x006E771F)
+  raw off=0x2E7866 enc=ascii EA=0x006E7866
+    (no xrefs to string start 0x006E7866)
+  raw off=0x2E78DB enc=ascii EA=0x006E78DB
+    (no xrefs to string start 0x006E78DB)
+  raw off=0x2E7950 enc=ascii EA=0x006E7950
+    (no xrefs to string start 0x006E7950)
+  raw off=0x2E7979 enc=ascii EA=0x006E7979
+    (no xrefs to string start 0x006E7979)
+  raw off=0x2E7A26 enc=ascii EA=0x006E7A26
+    (no xrefs to string start 0x006E7A26)
+  raw off=0x2E7AD0 enc=ascii EA=0x006E7AD0
+    (no xrefs to string start 0x006E7AD0)
+  raw off=0x2E7B3C enc=ascii EA=0x006E7B3C
+    (no xrefs to string start 0x006E7B3C)
+  raw off=0x2E7B6E enc=ascii EA=0x006E7B6E
+    (no xrefs to string start 0x006E7B6E)
+  raw off=0x2E7C0F enc=ascii EA=0x006E7C0F
+    (no xrefs to string start 0x006E7C0F)
+  raw off=0x2E7D4A enc=ascii EA=0x006E7D4A
+    (no xrefs to string start 0x006E7D4A)
+  raw off=0x2E7D71 enc=ascii EA=0x006E7D71
+    (no xrefs to string start 0x006E7D71)
+
+KEY Hasp raw_hits=36
+  raw off=0x2E7370 enc=ascii EA=0x006E7370
+    (no xrefs to string start 0x006E7370)
+  raw off=0x2E738D enc=ascii EA=0x006E738D
+    (no xrefs to string start 0x006E738D)
+  raw off=0x2E73CD enc=ascii EA=0x006E73CD
+    (no xrefs to string start 0x006E73CD)
+  raw off=0x2E7405 enc=ascii EA=0x006E7405
+    (no xrefs to string start 0x006E7405)
+  raw off=0x2E7461 enc=ascii EA=0x006E7461
+    (no xrefs to string start 0x006E7461)
+  raw off=0x2E7478 enc=ascii EA=0x006E7478
+    (no xrefs to string start 0x006E7478)
+  raw off=0x2E7497 enc=ascii EA=0x006E7497
+    (no xrefs to string start 0x006E7497)
+  raw off=0x2E751B enc=ascii EA=0x006E751B
+    (no xrefs to string start 0x006E751B)
+  raw off=0x2E7538 enc=ascii EA=0x006E7538
+    (no xrefs to string start 0x006E7538)
+  raw off=0x2E7559 enc=ascii EA=0x006E7559
+    (no xrefs to string start 0x006E7559)
+  raw off=0x2E7566 enc=ascii EA=0x006E7566
+    (no xrefs to string start 0x006E7566)
+  raw off=0x2E7580 enc=ascii EA=0x006E7580
+    (no xrefs to string start 0x006E7580)
+  raw off=0x2E75EE enc=ascii EA=0x006E75EE
+    (no xrefs to string start 0x006E75EE)
+  raw off=0x2E75F4 enc=ascii EA=0x006E75F4
+    (no xrefs to string start 0x006E75F4)
+  raw off=0x2E76F0 enc=ascii EA=0x006E76F0
+    (no xrefs to string start 0x006E76F0)
+  raw off=0x2E76FB enc=ascii EA=0x006E76FB
+    (no xrefs to string start 0x006E76FB)
+  raw off=0x2E77AB enc=ascii EA=0x006E77AB
+    (no xrefs to string start 0x006E77AB)
+  raw off=0x2E77B5 enc=ascii EA=0x006E77B5
+    (no xrefs to string start 0x006E77B5)
+  raw off=0x2E77D7 enc=ascii EA=0x006E77D7
+    (no xrefs to string start 0x006E77D7)
+  raw off=0x2E77E1 enc=ascii EA=0x006E77E1
+    (no xrefs to string start 0x006E77E1)
+  raw off=0x2E77F9 enc=ascii EA=0x006E77F9
+    (no xrefs to string start 0x006E77F9)
+  raw off=0x2E7817 enc=ascii EA=0x006E7817
+    (no xrefs to string start 0x006E7817)
+  raw off=0x2E781F enc=ascii EA=0x006E781F
+    (no xrefs to string start 0x006E781F)
+  raw off=0x2E783A enc=ascii EA=0x006E783A
+    (no xrefs to string start 0x006E783A)
+  raw off=0x2E7C27 enc=ascii EA=0x006E7C27
+    (no xrefs to string start 0x006E7C27)
+  raw off=0x2E7C2D enc=ascii EA=0x006E7C2D
+    (no xrefs to string start 0x006E7C2D)
+  raw off=0x2E7C4D enc=ascii EA=0x006E7C4D
+    (no xrefs to string start 0x006E7C4D)
+  raw off=0x2E7C53 enc=ascii EA=0x006E7C53
+    (no xrefs to string start 0x006E7C53)
+  raw off=0x2E7C70 enc=ascii EA=0x006E7C70
+    (no xrefs to string start 0x006E7C70)
+  raw off=0x2E7CB1 enc=ascii EA=0x006E7CB1
+    (no xrefs to string start 0x006E7CB1)
+  raw off=0x2E7CBB enc=ascii EA=0x006E7CBB
+    (no xrefs to string start 0x006E7CBB)
+  raw off=0x2E7CD4 enc=ascii EA=0x006E7CD4
+    (no xrefs to string start 0x006E7CD4)
+  raw off=0x2E7CE2 enc=ascii EA=0x006E7CE2
+    (no xrefs to string start 0x006E7CE2)
+  raw off=0x2E7E67 enc=ascii EA=0x006E7E67
+    (no xrefs to string start 0x006E7E67)
+  raw off=0x2E7E6D enc=ascii EA=0x006E7E6D
+    (no xrefs to string start 0x006E7E6D)
+  raw off=0x2E82AD enc=ascii EA=0x006E82AD
+    (no xrefs to string start 0x006E82AD)
+
+KEY License raw_hits=15
+  raw off=0x2806FC enc=ascii EA=0x006806FC
+    (no xrefs to string start 0x006806FC)
+  raw off=0x2E2387 enc=ascii EA=0x006E2387
+    (no xrefs to string start 0x006E2387)
+  raw off=0x2E23B1 enc=ascii EA=0x006E23B1
+    (no xrefs to string start 0x006E23B1)
+  raw off=0x2E23D0 enc=ascii EA=0x006E23D0
+    (no xrefs to string start 0x006E23D0)
+  raw off=0x2E23E1 enc=ascii EA=0x006E23E1
+    (no xrefs to string start 0x006E23E1)
+  raw off=0x2E78A5 enc=ascii EA=0x006E78A5
+    (no xrefs to string start 0x006E78A5)
+  raw off=0x2E791C enc=ascii EA=0x006E791C
+    (no xrefs to string start 0x006E791C)
+  raw off=0x2EA97C enc=ascii EA=0x006EA97C
+    (no xrefs to string start 0x006EA97C)
+  raw off=0x2EB7FC enc=ascii EA=0x006EB7FC
+    (no xrefs to string start 0x006EB7FC)
+  raw off=0x2ECAF9 enc=ascii EA=0x006ECAF9
+    (no xrefs to string start 0x006ECAF9)
+  raw off=0x2779A0 enc=utf-16le EA=0x006779A0
+    xref=0x004E17CF func=0x004E13C0 (sub_4E13C0) type=1 insn=push    offset off_6779A0; "id-GostR3410-94-CryptoPro-B-ParamSet"
+      + 0x004E17D4 push    offset aPreferences; "Preferences"
+      + 0x004E17D9 call    ebx ; CElcModuleConfig::WriteProfileInt(wchar_t const *,wchar_t const *,int); CElcModuleConfig::WriteProfileInt(wchar_t const *,wchar_t const *,int)
+      + 0x004E17DB lea     eax, [esi+0CCh]
+      + 0x004E17E1 push    eax
+      + 0x004E17E2 mov     ecx, offset unk_6F1644
+      + 0x004E17E7 call    ds:__imp_??4?$CStringT@_WV?$StrTraitMFC_DLL@_WV?$ChTraitsCRT@_W@ATL@@@@@ATL@@QAEAAV01@ABV01@@Z; ATL::CStringT<wchar_t,StrTraitMFC_DLL<wchar_t,ATL::ChTraitsCRT<wchar_t>>>::operator=(ATL::CStringT<wchar_t,StrTraitMFC_DLL<wchar_t,ATL::ChTraitsCRT<wchar_t>>> const &)
+      + 0x004E17ED lea     eax, [esi+0C8h]
+      + 0x004E17F3 push    eax
+      + 0x004E17F4 mov     ecx, offset unk_6F1648
+      + 0x004E17F9 call    ds:__imp_??4?$CStringT@_WV?$StrTraitMFC_DLL@_WV?$ChTraitsCRT@_W@ATL@@@@@ATL@@QAEAAV01@ABV01@@Z; ATL::CStringT<wchar_t,StrTraitMFC_DLL<wchar_t,ATL::ChTraitsCRT<wchar_t>>>::operator=(ATL::CStringT<wchar_t,StrTraitMFC_DLL<wchar_t,ATL::ChTraitsCRT<wchar_t>>> const &)
+    xref=0x004E2E4A func=0x004E2D10 (sub_4E2D10) type=1 insn=push    offset off_6779A0; "id-GostR3410-94-CryptoPro-B-ParamSet"
+      + 0x004E2E4F mov     [esi+0D0h], eax
+      + 0x004E2E55 mov     ecx, dword_6F154C
+      + 0x004E2E5B push    offset aPreferences; "Preferences"
+      + 0x004E2E60 call    edi ; CElcModuleConfig::GetProfileIntW(wchar_t const *,wchar_t const *,int); CElcModuleConfig::GetProfileIntW(wchar_t const *,wchar_t const *,int)
+      + 0x004E2E62 mov     ecx, esi
+      + 0x004E2E64 mov     [esi+78h], eax
+      + 0x004E2E67 call    sub_4E2A50
+      + 0x004E2E6C push    0; int
+      + 0x004E2E6E mov     ecx, esi; this
+      + 0x004E2E70 call    ?UpdateData@CWnd@@QAEHH@Z; CWnd::UpdateData(int)
+    xref=0x005425E9 func=0x00542100 (sub_542100) type=1 insn=push    offset off_6779A0; "id-GostR3410-94-CryptoPro-B-ParamSet"
+      + 0x005425EE push    offset aPreferences; "Preferences"
+      + 0x005425F3 mov     [esp+660h+var_624], eax
+      + 0x005425F7 mov     dword ptr [esp+660h+var_620], ebx
+      + 0x005425FB call    ebp ; CElcModuleConfig::GetProfileIntW(wchar_t const *,wchar_t const *,int); CElcModuleConfig::GetProfileIntW(wchar_t const *,wchar_t const *,int)
+      + 0x005425FD push    offset Default
+      + 0x00542602 push    offset off_6779D8; "id-GostR3410-94-CryptoPro-B-ParamSet"
+      + 0x00542607 push    offset aPreferences; "Preferences"
+      + 0x0054260C lea     ecx, [esp+660h+var_63C]
+      + 0x00542610 push    ecx
+      + 0x00542611 mov     ecx, dword_6F154C
+    xref=0x00542718 func=0x00542100 (sub_542100) type=1 insn=push    offset off_6779A0; "id-GostR3410-94-CryptoPro-B-ParamSet"
+      + 0x0054271D push    offset aPreferences; "Preferences"
+      + 0x00542722 call    ebp ; CElcModuleConfig::GetProfileIntW(wchar_t const *,wchar_t const *,int); CElcModuleConfig::GetProfileIntW(wchar_t const *,wchar_t const *,int)
+      + 0x00542724 push    eax
+      + 0x00542725 mov     eax, dword_6F1570
+      + 0x0054272A mov     ecx, [eax+edi*4]
+      + 0x0054272D push    ecx
+      + 0x0054272E call    sub_49F690
+      + 0x00542733 push    eax
+      + 0x00542734 mov     ecx, ebx
+      + 0x00542736 call    sub_4EF5F0
+    xref=0x005427B6 func=0x00542100 (sub_542100) type=1 insn=push    offset off_6779A0; "id-GostR3410-94-CryptoPro-B-ParamSet"
+      + 0x005427BB push    offset aPreferences; "Preferences"
+      + 0x005427C0 call    ebp ; CElcModuleConfig::GetProfileIntW(wchar_t const *,wchar_t const *,int); CElcModuleConfig::GetProfileIntW(wchar_t const *,wchar_t const *,int)
+      + 0x005427C2 mov     [esi+76C0h], eax
+      + 0x005427C8 mov     eax, [esp+654h+Block]
+      + 0x005427CF mov     esi, ds:__imp_free
+      + 0x005427D5 lea     edx, [esp+654h+var_5A8]
+      + 0x005427DC cmp     eax, edx
+      + 0x005427DE jz      short loc_5427E6
+      + 0x005427E0 push    eax; Block
+      + 0x005427E1 call    esi ; __imp_free
+  raw off=0x2779C0 enc=utf-16le EA=0x006779C0
+    xref=0x004E17B6 func=0x004E13C0 (sub_4E13C0) type=1 insn=push    offset off_6779C0; "id-GostR3410-94-CryptoPro-B-ParamSet"
+      + 0x004E17BB push    offset aPreferences; "Preferences"
+      + 0x004E17C0 call    ebx ; CElcModuleConfig::WriteProfileInt(wchar_t const *,wchar_t const *,int); CElcModuleConfig::WriteProfileInt(wchar_t const *,wchar_t const *,int)
+      + 0x004E17C2 mov     eax, [esi+698h]
+      + 0x004E17C8 mov     ecx, dword_6F154C
+      + 0x004E17CE push    eax
+      + 0x004E17CF push    offset off_6779A0; "id-GostR3410-94-CryptoPro-B-ParamSet"
+      + 0x004E17D4 push    offset aPreferences; "Preferences"
+      + 0x004E17D9 call    ebx ; CElcModuleConfig::WriteProfileInt(wchar_t const *,wchar_t const *,int); CElcModuleConfig::WriteProfileInt(wchar_t const *,wchar_t const *,int)
+      + 0x004E17DB lea     eax, [esi+0CCh]
+      + 0x004E17E1 push    eax
+    xref=0x004E2E3C func=0x004E2D10 (sub_4E2D10) type=1 insn=push    offset off_6779C0; "id-GostR3410-94-CryptoPro-B-ParamSet"
+      + 0x004E2E41 push    offset aPreferences; "Preferences"
+      + 0x004E2E46 call    edi ; CElcModuleConfig::GetProfileIntW(wchar_t const *,wchar_t const *,int); CElcModuleConfig::GetProfileIntW(wchar_t const *,wchar_t const *,int)
+      + 0x004E2E48 push    32h ; '2'
+      + 0x004E2E4A push    offset off_6779A0; "id-GostR3410-94-CryptoPro-B-ParamSet"
+      + 0x004E2E4F mov     [esi+0D0h], eax
+      + 0x004E2E55 mov     ecx, dword_6F154C
+      + 0x004E2E5B push    offset aPreferences; "Preferences"
+      + 0x004E2E60 call    edi ; CElcModuleConfig::GetProfileIntW(wchar_t const *,wchar_t const *,int); CElcModuleConfig::GetProfileIntW(wchar_t const *,wchar_t const *,int)
+      + 0x004E2E62 mov     ecx, esi
+      + 0x004E2E64 mov     [esi+78h], eax
+    xref=0x005425D1 func=0x00542100 (sub_542100) type=1 insn=push    offset off_6779C0; "id-GostR3410-94-CryptoPro-B-ParamSet"
+      + 0x005425D6 push    offset aPreferences; "Preferences"
+      + 0x005425DB mov     [esp+660h+var_628], eax
+      + 0x005425DF call    ebp ; CElcModuleConfig::GetProfileIntW(wchar_t const *,wchar_t const *,int); CElcModuleConfig::GetProfileIntW(wchar_t const *,wchar_t const *,int)
+      + 0x005425E1 mov     ecx, dword_6F154C
+      + 0x005425E7 push    32h ; '2'
+      + 0x005425E9 push    offset off_6779A0; "id-GostR3410-94-CryptoPro-B-ParamSet"
+      + 0x005425EE push    offset aPreferences; "Preferences"
+      + 0x005425F3 mov     [esp+660h+var_624], eax
+      + 0x005425F7 mov     dword ptr [esp+660h+var_620], ebx
+      + 0x005425FB call    ebp ; CElcModuleConfig::GetProfileIntW(wchar_t const *,wchar_t const *,int); CElcModuleConfig::GetProfileIntW(wchar_t const *,wchar_t const *,int)
+  raw off=0x2779D8 enc=utf-16le EA=0x006779D8
+    xref=0x004E1799 func=0x004E13C0 (sub_4E13C0) type=1 insn=push    offset off_6779D8; "id-GostR3410-94-CryptoPro-B-ParamSet"
+      + 0x004E179E push    offset aPreferences; "Preferences"
+      + 0x004E17A3 call    ds:__imp_?WriteProfileStringW@CElcModuleConfig@@QAEHPB_W00@Z; CElcModuleConfig::WriteProfileStringW(wchar_t const *,wchar_t const *,wchar_t const *)
+      + 0x004E17A9 mov     edx, [esi+6F0h]
+      + 0x004E17AF mov     ecx, dword_6F154C
+      + 0x004E17B5 push    edx
+      + 0x004E17B6 push    offset off_6779C0; "id-GostR3410-94-CryptoPro-B-ParamSet"
+      + 0x004E17BB push    offset aPreferences; "Preferences"
+      + 0x004E17C0 call    ebx ; CElcModuleConfig::WriteProfileInt(wchar_t const *,wchar_t const *,int); CElcModuleConfig::WriteProfileInt(wchar_t const *,wchar_t const *,int)
+      + 0x004E17C2 mov     eax, [esi+698h]
+      + 0x004E17C8 mov     ecx, dword_6F154C
+    xref=0x004E2DF2 func=0x004E2D10 (sub_4E2D10) type=1 insn=push    offset off_6779D8; "id-GostR3410-94-CryptoPro-B-ParamSet"
+      + 0x004E2DF7 push    offset aPreferences; "Preferences"
+      + 0x004E2DFC lea     eax, [esp+30h+var_10]
+      + 0x004E2E00 push    eax
+      + 0x004E2E01 call    ds:__imp_?GetProfileStringW@CElcModuleConfig@@QAE?AV?$CStringT@_WV?$StrTraitMFC_DLL@_WV?$ChTraitsCRT@_W@ATL@@@@@ATL@@PB_W00@Z; CElcModuleConfig::GetProfileStringW(wchar_t const *,wchar_t const *,wchar_t const *)
+      + 0x004E2E07 push    eax
+      + 0x004E2E08 lea     ecx, [esi+74h]
+      + 0x004E2E0B mov     [esp+28h+var_4], 0
+      + 0x004E2E13 call    ds:__imp_??4?$CStringT@_WV?$StrTraitMFC_DLL@_WV?$ChTraitsCRT@_W@ATL@@@@@ATL@@QAEAAV01@ABV01@@Z; ATL::CStringT<wchar_t,StrTraitMFC_DLL<wchar_t,ATL::ChTraitsCRT<wchar_t>>>::operator=(ATL::CStringT<wchar_t,StrTraitMFC_DLL<wchar_t,ATL::ChTraitsCRT<wchar_t>>> const &)
+      + 0x004E2E19 lea     ecx, [esp+24h+var_10]; void *
+      + 0x004E2E1D mov     [esp+24h+var_4], 0FFFFFFFFh
+    xref=0x00542602 func=0x00542100 (sub_542100) type=1 insn=push    offset off_6779D8; "id-GostR3410-94-CryptoPro-B-ParamSet"
+      + 0x00542607 push    offset aPreferences; "Preferences"
+      + 0x0054260C lea     ecx, [esp+660h+var_63C]
+      + 0x00542610 push    ecx
+      + 0x00542611 mov     ecx, dword_6F154C
+      + 0x00542617 mov     [esp+664h+var_61C], eax
+      + 0x0054261B call    ds:__imp_?GetProfileStringW@CElcModuleConfig@@QAE?AV?$CStringT@_WV?$StrTraitMFC_DLL@_WV?$ChTraitsCRT@_W@ATL@@@@@ATL@@PB_W00@Z; CElcModuleConfig::GetProfileStringW(wchar_t const *,wchar_t const *,wchar_t const *)
+      + 0x00542621 mov     ecx, eax
+      + 0x00542623 mov     [esp+654h+var_4], 4
+      + 0x0054262E call    ds:__imp_??B?$CSimpleStringT@_W$00@ATL@@QBEPB_WXZ; ATL::CSimpleStringT<wchar_t,1>::operator wchar_t const *(void)
+      + 0x00542634 push    eax; lpString
+  raw off=0x277E48 enc=utf-16le EA=0x00677E48
+    xref=0x004E2C7B func=0x004E2C00 (sub_4E2C00) type=1 insn=push    offset off_677E48; "id-GostR3410-94-CryptoPro-B-ParamSet"
+      + 0x004E2C80 push    edx
+      + 0x004E2C81 call    sub_451BC0
+      + 0x004E2C86 add     esp, 8
+      + 0x004E2C89 mov     ecx, eax
+      + 0x004E2C8B call    ds:__imp_?IsEmpty@?$CSimpleStringT@_W$00@ATL@@QBE_NXZ; ATL::CSimpleStringT<wchar_t,1>::IsEmpty(void)
+      + 0x004E2C91 test    al, al
+      + 0x004E2C93 lea     ecx, [esp+10h+arg_0]; void *
+      + 0x004E2C97 setz    bl
+      + 0x004E2C9A call    ds:__imp_??1?$CStringT@_WV?$StrTraitMFC_DLL@_WV?$ChTraitsCRT@_W@ATL@@@@@ATL@@QAE@XZ; ATL::CStringT<wchar_t,StrTraitMFC_DLL<wchar_t,ATL::ChTraitsCRT<wchar_t>>>::~CStringT<wchar_t,StrTraitMFC_DLL<wchar_t,ATL::ChTraitsCRT<wchar_t>>>(void)
+      + 0x004E2CA0 test    bl, bl
+    xref=0x004E2CA8 func=0x004E2C00 (sub_4E2C00) type=1 insn=push    offset off_677E48; "id-GostR3410-94-CryptoPro-B-ParamSet"
+      + 0x004E2CAD push    eax
+      + 0x004E2CAE call    sub_451BC0
+      + 0x004E2CB3 add     esp, 8
+      + 0x004E2CB6 mov     ecx, eax
+      + 0x004E2CB8 call    ds:__imp_??B?$CSimpleStringT@_W$00@ATL@@QBEPB_WXZ; ATL::CSimpleStringT<wchar_t,1>::operator wchar_t const *(void)
+      + 0x004E2CBE push    eax; String
+      + 0x004E2CBF call    ds:__imp__wtoi
+      + 0x004E2CC5 add     esp, 4
+      + 0x004E2CC8 lea     ecx, [esp+10h+arg_0]; void *
+      + 0x004E2CCC mov     edi, eax
+    xref=0x004E2D41 func=0x004E2D10 (sub_4E2D10) type=1 insn=push    offset off_677E48; "id-GostR3410-94-CryptoPro-B-ParamSet"
+      + 0x004E2D46 push    eax
+      + 0x004E2D47 call    sub_451BC0
+      + 0x004E2D4C add     esp, 8
+      + 0x004E2D4F mov     ecx, eax
+      + 0x004E2D51 call    ds:__imp_?IsEmpty@?$CSimpleStringT@_W$00@ATL@@QBE_NXZ; ATL::CSimpleStringT<wchar_t,1>::IsEmpty(void)
+      + 0x004E2D57 test    al, al
+      + 0x004E2D59 lea     ecx, [esp+24h+var_14]; void *
+      + 0x004E2D5D setz    bl
+      + 0x004E2D60 call    ds:__imp_??1?$CStringT@_WV?$StrTraitMFC_DLL@_WV?$ChTraitsCRT@_W@ATL@@@@@ATL@@QAE@XZ; ATL::CStringT<wchar_t,StrTraitMFC_DLL<wchar_t,ATL::ChTraitsCRT<wchar_t>>>::~CStringT<wchar_t,StrTraitMFC_DLL<wchar_t,ATL::ChTraitsCRT<wchar_t>>>(void)
+      + 0x004E2D66 test    bl, bl
+    xref=0x004E2D6E func=0x004E2D10 (sub_4E2D10) type=1 insn=push    offset off_677E48; "id-GostR3410-94-CryptoPro-B-ParamSet"
+      + 0x004E2D73 push    ecx
+      + 0x004E2D74 call    sub_451BC0
+      + 0x004E2D79 add     esp, 8
+      + 0x004E2D7C mov     ecx, eax
+      + 0x004E2D7E call    ds:__imp_??B?$CSimpleStringT@_W$00@ATL@@QBEPB_WXZ; ATL::CSimpleStringT<wchar_t,1>::operator wchar_t const *(void)
+      + 0x004E2D84 push    eax; String
+      + 0x004E2D85 call    ds:__imp__wtoi
+      + 0x004E2D8B add     esp, 4
+      + 0x004E2D8E lea     ecx, [esp+24h+var_14]; void *
+      + 0x004E2D92 mov     edi, eax
+  raw off=0x285108 enc=utf-16le EA=0x00685108
+    xref=0x0052B494 func=0x0052A9B0 (sub_52A9B0) type=1 insn=push    offset off_685108; "id-GostR3410-94-CryptoPro-B-ParamSet"
+      + 0x0052B499 push    offset aPreferences; "Preferences"
+      + 0x0052B49E mov     ecx, eax
+      + 0x0052B4A0 mov     dword_6F154C, eax
+      + 0x0052B4A5 call    ds:__imp_?GetProfileIntW@CElcModuleConfig@@QAEHPB_W0H@Z; CElcModuleConfig::GetProfileIntW(wchar_t const *,wchar_t const *,int)
+      + 0x0052B4AB test    eax, eax
+      + 0x0052B4AD jnz     short loc_52B4B9
+      + 0x0052B4AF mov     dword_6F1558, 9
+      + 0x0052B4B9 push    ebx; struct CWnd *
+      + 0x0052B4BA lea     ecx, [esp+99B8h+var_91F8]
+      + 0x0052B4C1 call    sub_5630B0
+    xref=0x0052CD11 func=0x0052C4C0 (sub_52C4C0) type=1 insn=push    offset off_685108; "id-GostR3410-94-CryptoPro-B-ParamSet"
+      + 0x0052CD16 push    offset aPreferences; "Preferences"
+      + 0x0052CD1B call    edi ; CElcModuleConfig::WriteProfileInt(wchar_t const *,wchar_t const *,int); CElcModuleConfig::WriteProfileInt(wchar_t const *,wchar_t const *,int)
+      + 0x0052CD1D mov     eax, [esi+68C4h]
+      + 0x0052CD23 mov     ecx, dword_6F154C
+      + 0x0052CD29 push    eax
+      + 0x0052CD2A push    offset off_685CB4
+      + 0x0052CD2F push    offset aPreferences; "Preferences"
+      + 0x0052CD34 call    edi ; CElcModuleConfig::WriteProfileInt(wchar_t const *,wchar_t const *,int); CElcModuleConfig::WriteProfileInt(wchar_t const *,wchar_t const *,int)
+      + 0x0052CD36 mov     ecx, [esi+68C8h]
+      + 0x0052CD3C push    ecx
+    xref=0x0053AFB2 func=0x0053A040 (sub_53A040) type=1 insn=push    offset off_685108; "id-GostR3410-94-CryptoPro-B-ParamSet"
+      + 0x0053AFB7 mov     [esi+68B4h], eax
+      + 0x0053AFBD mov     ecx, dword_6F154C
+      + 0x0053AFC3 push    offset aPreferences; "Preferences"
+      + 0x0053AFC8 call    edi ; CElcModuleConfig::GetProfileIntW(wchar_t const *,wchar_t const *,int); CElcModuleConfig::GetProfileIntW(wchar_t const *,wchar_t const *,int)
+      + 0x0053AFCA push    0
+      + 0x0053AFCC push    offset off_685CB4
+      + 0x0053AFD1 mov     [esi+68C0h], eax
+      + 0x0053AFD7 mov     ecx, dword_6F154C
+      + 0x0053AFDD push    offset aPreferences; "Preferences"
+      + 0x0053AFE2 call    edi ; CElcModuleConfig::GetProfileIntW(wchar_t const *,wchar_t const *,int); CElcModuleConfig::GetProfileIntW(wchar_t const *,wchar_t const *,int)
+
+KEY Init raw_hits=19
+  raw off=0x291A23 enc=ascii EA=0x00691A23
+    (no xrefs to string start 0x00691A23)
+  raw off=0x291A3B enc=ascii EA=0x00691A3B
+    (no xrefs to string start 0x00691A3B)
+  raw off=0x291C8B enc=ascii EA=0x00691C8B
+    (no xrefs to string start 0x00691C8B)
+  raw off=0x2DCD49 enc=ascii EA=0x006DCD49
+    (no xrefs to string start 0x006DCD49)
+  raw off=0x2DCDB4 enc=ascii EA=0x006DCDB4
+    (no xrefs to string start 0x006DCDB4)
+  raw off=0x2DE5FC enc=ascii EA=0x006DE5FC
+    (no xrefs to string start 0x006DE5FC)
+  raw off=0x2E3B6C enc=ascii EA=0x006E3B6C
+    (no xrefs to string start 0x006E3B6C)
+  raw off=0x2E3D41 enc=ascii EA=0x006E3D41
+    (no xrefs to string start 0x006E3D41)
+  raw off=0x2E3E9A enc=ascii EA=0x006E3E9A
+    (no xrefs to string start 0x006E3E9A)
+  raw off=0x2E492A enc=ascii EA=0x006E492A
+    (no xrefs to string start 0x006E492A)
+  raw off=0x2E5E56 enc=ascii EA=0x006E5E56
+    (no xrefs to string start 0x006E5E56)
+  raw off=0x2E7AC1 enc=ascii EA=0x006E7AC1
+    (no xrefs to string start 0x006E7AC1)
+  raw off=0x2E7AE4 enc=ascii EA=0x006E7AE4
+    (no xrefs to string start 0x006E7AE4)
+  raw off=0x2E7B03 enc=ascii EA=0x006E7B03
+    (no xrefs to string start 0x006E7B03)
+  raw off=0x5EEE2E enc=utf-16le EA=0x009F2E2E
+    (no xrefs to string start 0x009F2E2E)
+  raw off=0x5F08BC enc=utf-16le EA=0x009F48BC
+    (no xrefs to string start 0x009F48BC)
+  raw off=0x5F09F8 enc=utf-16le EA=0x009F49F8
+    (no xrefs to string start 0x009F49F8)
+  raw off=0x5FBBFC enc=utf-16le EA=0x009FFBFC
+    (no xrefs to string start 0x009FFBFC)
+  raw off=0x5FD25E enc=utf-16le EA=0x00A0125E
+    (no xrefs to string start 0x00A0125E)
+
+KEY TeacherResEx raw_hits=1
+  raw off=0x2851CC enc=utf-16le EA=0x006851CC
+    xref=0x0052AB15 func=0x0052A9B0 (sub_52A9B0) type=1 insn=push    offset aTeacherresexDl; "TeacherResEx.dll"
+      + 0x0052AB1A call    sub_52A160
+      + 0x0052AB1F mov     esi, eax
+      + 0x0052AB21 add     esp, 4
+      + 0x0052AB24 cmp     esi, ebx
+      + 0x0052AB26 mov     [ebp+0A8h], esi
+      + 0x0052AB2C jz      short loc_52AB36
+      + 0x0052AB2E call    ?AfxGetModuleState@@YGPAVAFX_MODULE_STATE@@XZ; AfxGetModuleState(void)
+      + 0x0052AB33 mov     [eax+0Ch], esi
+      + 0x0052AB36 cmp     dword_6F1580, ebx
+      + 0x0052AB3C jnz     loc_52B182
+    xref=0x0054230A func=0x00542100 (sub_542100) type=1 insn=push    offset aTeacherresexDl; "TeacherResEx.dll"
+      + 0x0054230F movzx   ecx, di
+      + 0x00542312 push    ecx
+      + 0x00542313 lea     edx, [esp+65Ch+Filename]
+      + 0x0054231A push    edx
+      + 0x0054231B lea     eax, [esp+660h+var_640]
+      + 0x0054231F push    offset aSlanguage04xS; "%sLanguage\\%04x\\%s"
+      + 0x00542324 push    eax
+      + 0x00542325 mov     [esp+668h+var_4], ebx
+      + 0x0054232C call    ds:__imp_?Format@?$CStringT@_WV?$StrTraitMFC_DLL@_WV?$ChTraitsCRT@_W@ATL@@@@@ATL@@QAAXPB_WZZ; ATL::CStringT<wchar_t,StrTraitMFC_DLL<wchar_t,ATL::ChTraitsCRT<wchar_t>>>::Format(wchar_t const *,...)
+      + 0x00542332 add     esp, 14h
+
+KEY TeacInfo raw_hits=1
+  raw off=0x2787C0 enc=utf-16le EA=0x006787C0
+    xref=0x004E832D func=0x004E82F0 (sub_4E82F0) type=1 insn=push    offset off_6787C0
+      + 0x004E8332 mov     [ebp+var_4], ebx
+      + 0x004E8335 call    sub_49F8B0
+      + 0x004E833A push    8; unsigned int
+      + 0x004E833C call    ??2@YAPAXI@Z; operator new(uint)
+      + 0x004E8341 add     esp, 0Ch
+      + 0x004E8344 cmp     eax, ebx
+      + 0x004E8346 jz      short loc_4E8355
+      + 0x004E8348 mov     dword ptr [eax], offset ??_7CMenu@@6B@; const CMenu::`vftable'
+      + 0x004E834E mov     [eax+4], ebx
+      + 0x004E8351 mov     esi, eax

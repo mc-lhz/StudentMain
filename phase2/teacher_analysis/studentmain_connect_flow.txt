@@ -1,0 +1,1021 @@
+
+=== 0x004431D0 sub_4431D0 ===
+int __thiscall sub_4431D0(int this, void (__stdcall **a2)(HWND, UINT, UINT_PTR, DWORD), int a3)
+{
+  __int16 *v4; // eax
+  _WORD *v5; // edx
+  __int16 v6; // cx
+  __int16 *v7; // eax
+  _WORD *v8; // edx
+  __int16 v9; // cx
+  const WCHAR *v10; // eax
+  CWnd *v11; // ecx
+  int v12; // eax
+  const WCHAR *v13; // ecx
+  int v14; // ecx
+  int v15; // esi
+  int v16; // edi
+  int v17; // eax
+  const WCHAR *v18; // eax
+  bool v19; // bl
+  struct in_addr v21; // [esp-Ch] [ebp-3Ch]
+  void (__stdcall *v22)(HWND, UINT, UINT_PTR, DWORD); // [esp+0h] [ebp-30h] BYREF
+  int v23; // [esp+4h] [ebp-2Ch]
+  int v24; // [esp+8h] [ebp-28h]
+  int v25; // [esp+1Ch] [ebp-14h] BYREF
+  int v26; // [esp+20h] [ebp-10h] BYREF
+  char v27; // [esp+28h] [ebp-8h]
+  int v28; // [esp+2Ch] [ebp-4h]
+  _UNKNOWN *retaddr; // [esp+30h] [ebp+0h] BYREF
+
+  if ( ((*(_BYTE *)(this + 19192) & 1) == 0 || dword_571474)
+    && sub_435DE0(this)
+    && !*(_DWORD *)(this + 9148)
+    && !sub_40C900(*(_DWORD *)(this + 18480)) )
+  {
+    CElcModuleConfig::GetProfileStringW(dword_571464, &v25, L"Preferences", L"ConnectName", 0);
+    v28 = 0;
+    if ( !(unsigned __int8)ATL::CSimpleStringT<wchar_t,1>::IsEmpty(&v25) )
+    {
+      if ( ATL::CSimpleStringT<wchar_t,1>::GetLength(&v25) >= 32 )
+      {
+        qmemcpy(
+          (void *)(this + 9376),
+          (const void *)ATL::CSimpleStringT<wchar_t,1>::operator wchar_t const *(&v25, v24),
+          0x20u);
+        qmemcpy(
+          (void *)(this + 9312),
+          (const void *)ATL::CSimpleStringT<wchar_t,1>::operator wchar_t const *(&v25, v24),
+          0x20u);
+      }
+      else
+      {
+        v4 = (__int16 *)ATL::CSimpleStringT<wchar_t,1>::operator wchar_t const *(&v25, v24);
+        v5 = (_WORD *)(this + 9376);
+        do
+        {
+          v6 = *v4;
+          *v5++ = *v4++;
+        }
+        while ( v6 );
+        v7 = (__int16 *)ATL::CSimpleStringT<wchar_t,1>::operator wchar_t const *(&v25, v24);
+        v8 = (_WORD *)(this + 9312);
+        do
+        {
+          v9 = *v7;
+          *v8++ = *v7++;
+        }
+        while ( v9 );
+      }
+    }
+    *(_DWORD *)(this + 18372) = a2;
+    ATL::CStringT<wchar_t,StrTraitMFC_DLL<wchar_t,ATL::ChTraitsCRT<wchar_t>>>::CStringT<wchar_t,StrTraitMFC_DLL<wchar_t,ATL::ChTraitsCRT<wchar_t>>>(&v26);
+    v23 = *(_DWORD *)(this + 18372);
+    LOBYTE(v28) = 1;
+    ATL::CStringT<wchar_t,StrTraitMFC_DLL<wchar_t,ATL::ChTraitsCRT<wchar_t>>>::Format(&v26, L"m_uChannelId: %d \n", v23);
+    v10 = (const WCHAR *)ATL::CSimpleStringT<wchar_t,1>::operator wchar_t const *(&v26, v24);
+    OutputDebugStringW(v10);
+    v11 = *(CWnd **)(this + 18484);
+    if ( v11 )
+      sub_4245E0(v11);
+    v12 = sub_451E30(&a2, *(_DWORD *)(this + 18372));
+    LOBYTE(v28) = 2;
+    ATL::CStringT<wchar_t,StrTraitMFC_DLL<wchar_t,ATL::ChTraitsCRT<wchar_t>>>::operator=(this + 156, v12);
+    LOBYTE(v28) = 1;
+    ATL::CStringT<wchar_t,StrTraitMFC_DLL<wchar_t,ATL::ChTraitsCRT<wchar_t>>>::~CStringT<wchar_t,StrTraitMFC_DLL<wchar_t,ATL::ChTraitsCRT<wchar_t>>>(&a2);
+    CWnd::ShowWindow(*(CWnd **)(this + 18476), 0);
+    v23 = a3;
+    v22 = (void (__stdcall *)(HWND, UINT, UINT_PTR, DWORD))v13;
+    a2 = &v22;
+    ATL::CStringT<wchar_t,StrTraitMFC_DLL<wchar_t,ATL::ChTraitsCRT<wchar_t>>>::CStringT<wchar_t,StrTraitMFC_DLL<wchar_t,ATL::ChTraitsCRT<wchar_t>>>(&v22);
+    sub_40C9A0(*(CWnd **)(this + 18480), this - 100, v22);
+    v14 = *(_DWORD *)(this + 18372);
+    v22 = nullptr;
+    *(_DWORD *)(this + 6192) = 1;
+    v15 = sub_4407D0(&a2, v14, v22);
+    v21 = *(struct in_addr *)(this + 140);
+    v27 = 3;
+    v16 = sub_42A6F0((int)&retaddr, v21);
+    v22 = (void (__stdcall *)(HWND, UINT, UINT_PTR, DWORD))((*(_DWORD *)(this + 18372) << 9) + 5000);
+    v27 = 4;
+    v17 = ATL::CSimpleStringT<wchar_t,1>::operator wchar_t const *(v15, v22);
+    v18 = (const WCHAR *)ATL::CSimpleStringT<wchar_t,1>::operator wchar_t const *(v16, v17);
+    v19 = sub_416260((LPVOID)(this + 6036), v18, (LPCWSTR)v22, v23) == 0;
+    ATL::CStringT<wchar_t,StrTraitMFC_DLL<wchar_t,ATL::ChTraitsCRT<wchar_t>>>::~CStringT<wchar_t,StrTraitMFC_DLL<wchar_t,ATL::ChTraitsCRT<wchar_t>>>(&a2);
+    LOBYTE(v28) = 1;
+    ATL::CStringT<wchar_t,StrTraitMFC_DLL<wchar_t,ATL::ChTraitsCRT<wchar_t>>>::~CStringT<wchar_t,StrTraitMFC_DLL<wchar_t,ATL::ChTraitsCRT<wchar_t>>>(&a3);
+    if ( v19 )
+    {
+      PostMessageW(*(HWND *)(this + 32), 0x4C9u, 0, 0);
+      sub_40CAD0(*(CWnd **)(this + 18480));
+      ATL::CStringT<wchar_t,StrTraitMFC_DLL<wchar_t,ATL::ChTraitsCRT<wchar_t>>>::~CStringT<wchar_t,StrTraitMFC_DLL<wchar_t,ATL::ChTraitsCRT<wchar_t>>>(&v26);
+      ATL::CStringT<wchar_t,StrTraitMFC_DLL<wchar_t,ATL::ChTraitsCRT<wchar_t>>>::~CStringT<wchar_t,StrTraitMFC_DLL<wchar_t,ATL::ChTraitsCRT<wchar_t>>>(&v25);
+      return -1;
+    }
+    ATL::CStringT<wchar_t,StrTraitMFC_DLL<wchar_t,ATL::ChTraitsCRT<wchar_t>>>::~CStringT<wchar_t,StrTraitMFC_DLL<wchar_t,ATL::ChTraitsCRT<wchar_t>>>(&v26);
+    ATL::CStringT<wchar_t,StrTraitMFC_DLL<wchar_t,ATL::ChTraitsCRT<wchar_t>>>::~CStringT<wchar_t,StrTraitMFC_DLL<wchar_t,ATL::ChTraitsCRT<wchar_t>>>(&v25);
+  }
+  return 0;
+}
+
+
+=== 0x00447860 sub_447860 ===
+int __thiscall sub_447860(int this)
+{
+  HMODULE LibraryW; // eax
+  FARPROC ProcAddress; // eax
+  int v4; // ecx
+  int v5; // eax
+  bool v6; // bl
+  struct ILicenseUI *v7; // eax
+  int v8; // eax
+  unsigned int v9; // eax
+  int v10; // eax
+  int v11; // eax
+  int v12; // eax
+  unsigned int v13; // eax
+  int v14; // eax
+  int v15; // ecx
+  void (__stdcall *v16)(int, _DWORD); // eax
+  int v17; // eax
+  __int16 *v18; // eax
+  _WORD *v19; // edx
+  __int16 v20; // cx
+  __int16 *v21; // eax
+  _WORD *v22; // edx
+  __int16 v23; // cx
+  __int16 *v24; // eax
+  __int16 v25; // cx
+  __int16 *v26; // eax
+  __int16 v27; // cx
+  int v28; // eax
+  int v29; // eax
+  int v30; // eax
+  int v31; // ebx
+  int v32; // eax
+  const wchar_t *v33; // eax
+  int v34; // eax
+  int v35; // eax
+  int v36; // eax
+  int ProfileIntW; // eax
+  int ProfileStringW; // eax
+  bool v39; // bl
+  int v40; // eax
+  bool v41; // bl
+  int v42; // eax
+  int v43; // eax
+  __int16 *v44; // eax
+  _WORD *v45; // edx
+  __int16 v46; // cx
+  __int16 *v47; // eax
+  __int16 v48; // cx
+  int v49; // eax
+  const wchar_t *v50; // eax
+  struct AFX_MODULE_STATE *ModuleState; // eax
+  HICON ImageW; // eax
+  int v53; // ebp
+  HICON v54; // edi
+  const WCHAR *v55; // eax
+  int v56; // eax
+  int v57; // eax
+  int v58; // eax
+  int v59; // eax
+  int v60; // eax
+  int v61; // ecx
+  void (__thiscall *v62)(int, int, int); // eax
+  int v63; // eax
+  int v64; // ecx
+  void (__thiscall *v65)(int, int, int); // eax
+  CElcFloatBar *v66; // eax
+  DWORD v67; // ebx
+  void *v68; // eax
+  CElcFloatBar *v69; // eax
+  int v70; // eax
+  int v71; // eax
+  void (__stdcall *v72)(DWORD); // edi
+  void *v74; // eax
+  struct CGdiObject *v75; // eax
+  int v76; // eax
+  WCHAR v77; // cx
+  HFONT v78; // eax
+  int v79; // eax
+  int v80; // ecx
+  void (__thiscall *v81)(int, int, int); // eax
+  const WCHAR *String; // eax
+  struct AFX_MODULE_STATE *v83; // eax
+  __int16 *v84; // edi
+  __int16 v85; // ax
+  __int16 *v86; // eax
+  __int16 v87; // cx
+  UINT v88; // eax
+  HWND v89; // [esp+19Ch] [ebp-99Ch]
+  int v90; // [esp+1A4h] [ebp-994h]
+  int v91; // [esp+1A8h] [ebp-990h]
+  int v92; // [esp+1ACh] [ebp-98Ch]
+  int v93; // [esp+1ACh] [ebp-98Ch]
+  int v94; // [esp+1ACh] [ebp-98Ch]
+  int v95; // [esp+1ACh] [ebp-98Ch]
+  int v96; // [esp+1ACh] [ebp-98Ch]
+  int v97; // [esp+1ACh] [ebp-98Ch]
+  int v98; // [esp+1ACh] [ebp-98Ch]
+  int v99; // [esp+1ACh] [ebp-98Ch]
+  int v100; // [esp+1ACh] [ebp-98Ch]
+  int v101; // [esp+1ACh] [ebp-98Ch]
+  int v102; // [esp+1ACh] [ebp-98Ch]
+  void *Src; // [esp+1C0h] [ebp-978h] BYREF
+  DWORD CurrentProcessId; // [esp+1C4h] [ebp-974h]
+  _BYTE v105[4]; // [esp+1C8h] [ebp-970h] BYREF
+  _BYTE v106[4]; // [esp+1CCh] [ebp-96Ch] BYREF
+  _BYTE v107[4]; // [esp+1D0h] [ebp-968h] BYREF
+  _BYTE v108[4]; // [esp+1D4h] [ebp-964h] BYREF
+  DWORD nSize; // [esp+1D8h] [ebp-960h] BYREF
+  LOGFONTW pv; // [esp+1DCh] [ebp-95Ch] BYREF
+  void *Block; // [esp+238h] [ebp-900h] BYREF
+  _BYTE v112[128]; // [esp+23Ch] [ebp-8FCh] BYREF
+  _BYTE v113[92]; // [esp+2BCh] [ebp-87Ch] BYREF
+  wchar_t Drive[3]; // [esp+318h] [ebp-820h] BYREF
+  __int16 v115; // [esp+31Eh] [ebp-81Ah] BYREF
+  WCHAR Filename[260]; // [esp+320h] [ebp-818h] BYREF
+  WCHAR OutputString; // [esp+528h] [ebp-610h] BYREF
+  _BYTE v118[510]; // [esp+52Ah] [ebp-60Eh] BYREF
+  unsigned __int16 v119[256]; // [esp+728h] [ebp-410h] BYREF
+  wchar_t Dir[256]; // [esp+928h] [ebp-210h] BYREF
+  int v121; // [esp+B34h] [ebp-4h]
+
+  CDialog::OnInitDialog((CDialog *)this);
+  if ( !sub_424690() )
+    goto LABEL_12;
+  OutputString = 0;
+  memset(v118, 0, sizeof(v118));
+  memset(v119, 0, sizeof(v119));
+  if ( !sub_458AA0(&OutputString) || !sub_4589D0(v119) || wcscmp(&OutputString, L"Winlogon") || wcscmp(v119, L"Default") )
+  {
+    LibraryW = LoadLibraryW(L"User32.dll");
+    if ( !LibraryW )
+      return 0;
+    ProcAddress = GetProcAddress(LibraryW, "RegisterPowerSettingNotification");
+    if ( this )
+      v4 = *(_DWORD *)(this + 32);
+    else
+      v4 = 0;
+    ((void (__stdcall *)(int, void *, _DWORD))ProcAddress)(v4, &unk_5265C0, 0);
+LABEL_12:
+    v5 = sub_40D0E0(&Src, L"Accelerator");
+    v121 = 0;
+    v6 = ATL::CStringT<wchar_t,StrTraitMFC_DLL<wchar_t,ATL::ChTraitsCRT<wchar_t>>>::Compare(v5, L"1") == 0;
+    v121 = -1;
+    ATL::CStringT<wchar_t,StrTraitMFC_DLL<wchar_t,ATL::ChTraitsCRT<wchar_t>>>::~CStringT<wchar_t,StrTraitMFC_DLL<wchar_t,ATL::ChTraitsCRT<wchar_t>>>(&Src);
+    if ( v6 )
+      *(_DWORD *)(this + 19916) = 1;
+    sub_435E10(this);
+    if ( dword_56C6D0 == 7 || dword_56C6D0 == 8 )
+    {
+      v7 = LicenseUICreateInstance();
+      *(_DWORD *)(this + 19156) = v7;
+      if ( !v7 )
+        return 0;
+      (**(void (__thiscall ***)(struct ILicenseUI *, int, int, int, int, int, _DWORD, int, int))v7)(
+        v7,
+        this + 136,
+        1,
+        dword_571468,
+        dword_57146C,
+        4,
+        0,
+        30,
+        30);
+      if ( *(_DWORD *)(this + 19152) )
+      {
+        *(_DWORD *)(this + 9538) |= 0x4000000u;
+      }
+      else
+      {
+        if ( (*(int (__thiscall **)(_DWORD))(**(_DWORD **)(this + 19156) + 12))(*(_DWORD *)(this + 19156)) != 1 )
+        {
+          v8 = (*(int (__thiscall **)(_DWORD))(**(_DWORD **)(this + 19156) + 44))(*(_DWORD *)(this + 19156));
+          if ( v8 == 1 || v8 == 2 )
+          {
+            v9 = _time64(nullptr);
+            srand(v9);
+            v10 = rand();
+            Sleep(v10 % 10000 + 1000);
+            (*(void (__thiscall **)(_DWORD, int))(**(_DWORD **)(this + 19156) + 48))(*(_DWORD *)(this + 19156), 3);
+            while ( (*(int (__thiscall **)(_DWORD))(**(_DWORD **)(this + 19156) + 12))(*(_DWORD *)(this + 19156)) != 1 )
+            {
+              OutputString = 0;
+              memset(v118, 0, 0xFEu);
+              v11 = (*(int (__thiscall **)(_DWORD))(**(_DWORD **)(this + 19156) + 52))(*(_DWORD *)(this + 19156));
+              wprintf(aM_1, L"failed", v11);
+              OutputDebugStringW(&OutputString);
+              v12 = rand();
+              Sleep(v12 % 120000 + 60000);
+              (*(void (__thiscall **)(_DWORD, int))(**(_DWORD **)(this + 19156) + 48))(*(_DWORD *)(this + 19156), 3);
+            }
+            if ( (*(int (__thiscall **)(_DWORD))(**(_DWORD **)(this + 19156) + 12))(*(_DWORD *)(this + 19156)) != 1 )
+            {
+              CDialog::EndDialog((CDialog *)this, 0);
+              return 0;
+            }
+          }
+        }
+        v13 = _time64(nullptr);
+        srand(v13);
+        v14 = rand();
+        SetTimer(*(HWND *)(this + 32), 9u, 1000 * (v14 % 600 + 1), nullptr);
+      }
+    }
+    if ( sub_410730() )
+      *(_DWORD *)(this + 19192) |= 1u;
+    if ( this )
+      v15 = *(_DWORD *)(this + 32);
+    else
+      v15 = 0;
+    v16 = *(void (__stdcall **)(int, _DWORD))(this + 19200);
+    if ( v16 )
+      v16(v15, 0);
+    sub_422BA0(v92);
+    sub_43B9E0(v93);
+    sub_43C590(this);
+    *(_DWORD *)(this + 19188) = RegisterWindowMessageW(L"TaskbarCreated");
+    if ( (unsigned int)sub_4372A0(this) >= 6 )
+      *(_DWORD *)(this + 19184) = 1;
+    v17 = sub_42CD30(&Src);
+    v121 = 1;
+    ATL::CStringT<wchar_t,StrTraitMFC_DLL<wchar_t,ATL::ChTraitsCRT<wchar_t>>>::operator=(this + 17816, v17);
+    v121 = -1;
+    ATL::CStringT<wchar_t,StrTraitMFC_DLL<wchar_t,ATL::ChTraitsCRT<wchar_t>>>::~CStringT<wchar_t,StrTraitMFC_DLL<wchar_t,ATL::ChTraitsCRT<wchar_t>>>(&Src);
+    nSize = 32;
+    GetComputerNameW((LPWSTR)(this + 9248), &nSize);
+    CElcModuleConfig::GetProfileStringW(dword_571464, v105, L"Preferences", L"ConnectName", 0);
+    v121 = 2;
+    if ( (unsigned __int8)ATL::CSimpleStringT<wchar_t,1>::IsEmpty(v105) )
+    {
+      if ( dword_571474 )
+      {
+        v24 = (__int16 *)(this + 9248);
+        do
+        {
+          v25 = *v24;
+          v24[64] = *v24;
+          ++v24;
+        }
+        while ( v25 );
+        v26 = (__int16 *)(this + 9248);
+        do
+        {
+          v27 = *v26;
+          v26[32] = *v26;
+          ++v26;
+        }
+        while ( v27 );
+        CElcModuleConfig::WriteProfileStringW(
+          (CElcModuleConfig *)dword_571464,
+          L"Preferences",
+          L"ConnectName",
+          (const wchar_t *)(this + 9376));
+      }
+    }
+    else
+    {
+      v18 = (__int16 *)ATL::CSimpleStringT<wchar_t,1>::operator wchar_t const *(v105, v94);
+      v19 = (_WORD *)(this + 9376);
+      do
+      {
+        v20 = *v18;
+        *v19++ = *v18++;
+      }
+      while ( v20 );
+      v21 = (__int16 *)ATL::CSimpleStringT<wchar_t,1>::operator wchar_t const *(v105, v95);
+      v22 = (_WORD *)(this + 9312);
+      do
+      {
+        v23 = *v21;
+        *v22++ = *v21++;
+      }
+      while ( v23 );
+    }
+    v28 = sub_43D050(this);
+    *(_DWORD *)(this + 18372) = v28;
+    *(_DWORD *)(this + 17832) = 1 << (v28 - 1);
+    v29 = sub_433360(L"Software\\TopDomain\\e-Learning Class\\Student", L"OfflineDuration");
+    *(_DWORD *)(this + 18392) = v29;
+    if ( v29 == -1 )
+      *(_DWORD *)(this + 18392) = CElcModuleConfig::GetProfileIntW(
+                                    (CElcModuleConfig *)dword_571464,
+                                    L"Preferences",
+                                    L"OfflineDuration",
+                                    60);
+    v30 = sub_433360(L"Software\\TopDomain\\e-Learning Class\\Student", L"LocalInterface");
+    *(_DWORD *)(this + 140) = v30;
+    if ( v30 == -1 )
+      *(_DWORD *)(this + 140) = CElcModuleConfig::GetProfileIntW(
+                                  (CElcModuleConfig *)dword_571464,
+                                  L"Preferences",
+                                  L"LocalInterface",
+                                  0);
+    if ( sub_433360(L"Software\\TopDomain\\e-Learning Class\\Student", L"UseExitKey") == 1 )
+      *(_DWORD *)(this + 18412) = 1;
+    if ( sub_433360(L"Software\\TopDomain\\e-Learning Class\\Student", L"UseSetupKey") == 1 )
+      *(_DWORD *)(this + 18416) = 1;
+    v31 = sub_433360(L"Software\\TopDomain\\e-Learning Class\\Student", L"PreventKill");
+    if ( v31 == -1 )
+    {
+      v32 = sub_40D0E0(&Src, L"PreventKill");
+      v33 = (const wchar_t *)ATL::CSimpleStringT<wchar_t,1>::operator wchar_t const *(v32, v94);
+      v31 = _wtoi(v33);
+      ATL::CStringT<wchar_t,StrTraitMFC_DLL<wchar_t,ATL::ChTraitsCRT<wchar_t>>>::~CStringT<wchar_t,StrTraitMFC_DLL<wchar_t,ATL::ChTraitsCRT<wchar_t>>>(&Src);
+      sub_433300(L"Software\\TopDomain\\e-Learning Class\\Student", L"PreventKill", v31 != 0);
+    }
+    Src = (void *)(v31 != 0);
+    if ( v31 )
+      CurrentProcessId = GetCurrentProcessId();
+    else
+      CurrentProcessId = 0;
+    if ( sub_424770() )
+      sub_437860(
+        L"Global\\ProcProtect Share Memory In MasterHelper.exe",
+        L"Global\\TopDomain ProcProtect X64 Event",
+        &Src,
+        8u);
+    else
+      sub_437860(
+        L"Global\\ProcProtect Share Memory In MasterHelper.exe",
+        L"Global\\TopDomain ProcProtect Event",
+        &Src,
+        8u);
+    v34 = sub_433360(L"Software\\TopDomain\\e-Learning Class\\Student", L"KnockScreen");
+    *(_DWORD *)(this + 17820) = v34 != -1 ? v34 : 0;
+    v35 = sub_433360(L"Software\\TopDomain\\e-Learning Class\\Student", L"EnableLockScreen");
+    *(_DWORD *)(this + 17824) = v35 != -1 ? v35 : 0;
+    if ( v35 == -1 )
+      sub_433300(L"Software\\TopDomain\\e-Learning Class\\Student", L"EnableLockScreen", 0);
+    v36 = sub_433360(L"Software\\TopDomain\\e-Learning Class\\Student", L"EnableChangeName");
+    *(_DWORD *)(this + 17828) = v36 != -1 ? v36 : 0;
+    if ( v36 == -1 )
+      sub_433300(L"Software\\TopDomain\\e-Learning Class\\Student", L"EnableChangeName", 0);
+    ProfileIntW = CElcModuleConfig::GetProfileIntW(
+                    (CElcModuleConfig *)dword_571464,
+                    L"Preferences",
+                    L"BroadcastTopmost",
+                    -1);
+    if ( ProfileIntW == -1 )
+      *(_DWORD *)(this + 18424) = 1;
+    else
+      *(_DWORD *)(this + 18424) = ProfileIntW;
+    *(_DWORD *)(this + 16776) = CElcModuleConfig::GetProfileIntW(
+                                  (CElcModuleConfig *)dword_571464,
+                                  L"Preferences",
+                                  L"UseWhenFullScreen",
+                                  0);
+    ProfileStringW = CElcModuleConfig::GetProfileStringW(dword_571464, &Src, L"Preferences", L"unlockscreen", 0);
+    LOBYTE(v121) = 3;
+    v39 = ATL::CStringT<wchar_t,StrTraitMFC_DLL<wchar_t,ATL::ChTraitsCRT<wchar_t>>>::Compare(ProfileStringW, &Default) == 0;
+    LOBYTE(v121) = 2;
+    ATL::CStringT<wchar_t,StrTraitMFC_DLL<wchar_t,ATL::ChTraitsCRT<wchar_t>>>::~CStringT<wchar_t,StrTraitMFC_DLL<wchar_t,ATL::ChTraitsCRT<wchar_t>>>(&Src);
+    if ( v39 )
+      CElcModuleConfig::WriteProfileStringW(
+        (CElcModuleConfig *)dword_571464,
+        L"Preferences",
+        L"unlockscreen",
+        L"topdomain");
+    if ( CElcModuleConfig::GetProfileIntW((CElcModuleConfig *)dword_571464, L"Preferences", L"Enablelockscreen", -1) == -1 )
+      CElcModuleConfig::WriteProfileInt((CElcModuleConfig *)dword_571464, L"Preferences", L"Enablelockscreen", 0);
+    if ( CElcModuleConfig::GetProfileIntW((CElcModuleConfig *)dword_571464, L"Preferences", L"HideFloatBar", -1) == -1 )
+      CElcModuleConfig::WriteProfileInt((CElcModuleConfig *)dword_571464, L"Preferences", L"HideFloatBar", 0);
+    *(_DWORD *)(this + 19168) = CElcModuleConfig::GetProfileIntW(
+                                  (CElcModuleConfig *)dword_571464,
+                                  L"Preferences",
+                                  L"HideFloatBar",
+                                  0);
+    v40 = sub_40D0E0(&Src, L"EnableFloatBar");
+    LOBYTE(v121) = 4;
+    v41 = ATL::CStringT<wchar_t,StrTraitMFC_DLL<wchar_t,ATL::ChTraitsCRT<wchar_t>>>::Compare(v40, L"0") == 0;
+    LOBYTE(v121) = 2;
+    ATL::CStringT<wchar_t,StrTraitMFC_DLL<wchar_t,ATL::ChTraitsCRT<wchar_t>>>::~CStringT<wchar_t,StrTraitMFC_DLL<wchar_t,ATL::ChTraitsCRT<wchar_t>>>(&Src);
+    if ( v41 )
+      *(_DWORD *)(this + 19168) = 1;
+    *(_DWORD *)(this + 18380) = CElcModuleConfig::GetProfileIntW(
+                                  (CElcModuleConfig *)dword_571464,
+                                  L"Preferences",
+                                  L"LimiteSize",
+                                  0);
+    *(_DWORD *)(this + 18384) = CElcModuleConfig::GetProfileIntW(
+                                  (CElcModuleConfig *)dword_571464,
+                                  L"Preferences",
+                                  L"LimiteNums",
+                                  0);
+    v42 = sub_433360(L"Software\\TopDomain\\e-Learning Class\\Student", L"AutoAdjustPowerScheme");
+    if ( v42 == -1 )
+    {
+      sub_433300(L"Software\\TopDomain\\e-Learning Class\\Student", L"AutoAdjustPowerScheme", 0);
+    }
+    else if ( v42 == 1 )
+    {
+      *(_DWORD *)(this + 19044) = 1;
+    }
+    sub_40D0E0(v106, L"ShowMonitorNotify");
+    LOBYTE(v121) = 5;
+    if ( ATL::CStringT<wchar_t,StrTraitMFC_DLL<wchar_t,ATL::ChTraitsCRT<wchar_t>>>::Compare(v106, L"1") )
+      *(_DWORD *)(this + 18420) = 0;
+    else
+      *(_DWORD *)(this + 18420) = CElcModuleConfig::GetProfileIntW(
+                                    (CElcModuleConfig *)dword_571464,
+                                    L"Preferences",
+                                    L"ShowMonitorNotify",
+                                    1);
+    sub_43FAE0(v94);
+    sub_445DA0(v96);
+    if ( *(_DWORD *)(this + 19932) && *(_DWORD *)(this + 9176) )
+    {
+      v43 = sub_42A6F0((int)&Src, *(struct in_addr *)(this + 9176));
+      v44 = (__int16 *)ATL::CSimpleStringT<wchar_t,1>::operator wchar_t const *(v43, v97);
+      v45 = (_WORD *)(this + 9376);
+      do
+      {
+        v46 = *v44;
+        *v45++ = *v44++;
+      }
+      while ( v46 );
+      ATL::CStringT<wchar_t,StrTraitMFC_DLL<wchar_t,ATL::ChTraitsCRT<wchar_t>>>::~CStringT<wchar_t,StrTraitMFC_DLL<wchar_t,ATL::ChTraitsCRT<wchar_t>>>(&Src);
+      v47 = (__int16 *)(this + 9376);
+      do
+      {
+        v48 = *v47;
+        *(v47 - 32) = *v47;
+        ++v47;
+      }
+      while ( v48 );
+      CElcModuleConfig::WriteProfileStringW(
+        (CElcModuleConfig *)dword_571464,
+        L"Preferences",
+        L"ConnectName",
+        (const wchar_t *)(this + 9376));
+    }
+    SendMessageW(*(HWND *)(this + 32), 0x80u, 1u, *(_DWORD *)(this + 18352));
+    SendMessageW(*(HWND *)(this + 32), 0x80u, 0, *(_DWORD *)(this + 18352));
+    ATL::CStringT<wchar_t,StrTraitMFC_DLL<wchar_t,ATL::ChTraitsCRT<wchar_t>>>::CStringT<wchar_t,StrTraitMFC_DLL<wchar_t,ATL::ChTraitsCRT<wchar_t>>>(v108);
+    LOBYTE(v121) = 6;
+    ATL::CStringT<wchar_t,StrTraitMFC_DLL<wchar_t,ATL::ChTraitsCRT<wchar_t>>>::LoadStringW(v108, 128);
+    v49 = sub_40D0E0(&Src, L"Title");
+    LOBYTE(v121) = 7;
+    v50 = (const wchar_t *)ATL::CSimpleStringT<wchar_t,1>::operator wchar_t const *(v49, v97);
+    CWnd::SetWindowTextW((CWnd *)this, v50);
+    LOBYTE(v121) = 6;
+    ATL::CStringT<wchar_t,StrTraitMFC_DLL<wchar_t,ATL::ChTraitsCRT<wchar_t>>>::~CStringT<wchar_t,StrTraitMFC_DLL<wchar_t,ATL::ChTraitsCRT<wchar_t>>>(&Src);
+    sub_434D70(v107);
+    LOBYTE(v121) = 8;
+    ModuleState = AfxGetModuleState();
+    ImageW = (HICON)LoadImageW(*((HINSTANCE *)ModuleState + 3), (LPCWSTR)0x85, 1u, 16, 16, 0);
+    v53 = *(_DWORD *)(this + 32);
+    v54 = ImageW;
+    v55 = (const WCHAR *)ATL::CSimpleStringT<wchar_t,1>::operator wchar_t const *(v107, v98);
+    if ( sub_431BB0(v53, 0, 1000, v54, v55) )
+    {
+      *(_DWORD *)(this + 18448) = 1;
+      if ( sub_42C570() )
+      {
+        RegCloseKey(HKEY_CURRENT_USER);
+        sub_438FF0();
+      }
+    }
+    else
+    {
+      SetTimer(*(HWND *)(this + 32), 4u, 0x1388u, nullptr);
+      SystemParametersInfoW(0x11u, 0, nullptr, 0);
+    }
+    Src = operator new(0x94u);
+    LOBYTE(v121) = 9;
+    if ( Src )
+      v56 = sub_452320(nullptr);
+    else
+      v56 = 0;
+    *(_DWORD *)(this + 18428) = v56;
+    *(_DWORD *)(v56 + 140) = this;
+    v57 = *(_DWORD *)(this + 18428);
+    LOBYTE(v121) = 8;
+    *(_DWORD *)(v57 + 144) = 1226;
+    Src = operator new(0x94u);
+    LOBYTE(v121) = 10;
+    if ( Src )
+      v58 = sub_452320(nullptr);
+    else
+      v58 = 0;
+    *(_DWORD *)(this + 18432) = v58;
+    *(_DWORD *)(v58 + 140) = this;
+    v59 = *(_DWORD *)(this + 18432);
+    LOBYTE(v121) = 8;
+    *(_DWORD *)(v59 + 144) = 1248;
+    Src = operator new(0x278u);
+    LOBYTE(v121) = 11;
+    if ( Src )
+      v60 = sub_451B60(nullptr);
+    else
+      v60 = 0;
+    *(_DWORD *)(this + 18476) = v60;
+    v61 = v60;
+    v62 = *(void (__thiscall **)(int, int, int))(*(_DWORD *)v60 + 316);
+    LOBYTE(v121) = 8;
+    v62(v61, 158, this);
+    CWnd::SetWindowPos(*(CWnd **)(this + 18476), CWnd::wndTopMost, 0, 0, 0, 0, 3u);
+    *(_DWORD *)(*(_DWORD *)(this + 18476) + 116) = this;
+    Src = operator new(0x84u);
+    LOBYTE(v121) = 12;
+    if ( Src )
+      v63 = sub_40C880(nullptr);
+    else
+      v63 = 0;
+    *(_DWORD *)(this + 18480) = v63;
+    v64 = v63;
+    v65 = *(void (__thiscall **)(int, int, int))(*(_DWORD *)v63 + 316);
+    LOBYTE(v121) = 8;
+    v65(v64, 159, this);
+    Src = operator new(0x430u);
+    LOBYTE(v121) = 13;
+    if ( Src )
+      v66 = (CElcFloatBar *)sub_41EAB0(v99);
+    else
+      v66 = nullptr;
+    LOBYTE(v121) = 8;
+    *(_DWORD *)(this + 2012) = v66;
+    CElcFloatBar::CreateBar(v66, (struct CWnd *)this);
+    sub_41E6D0(v99);
+    if ( dword_571474 )
+    {
+      CElcFloatBar::DelItem(*(CElcFloatBar **)(this + 2012), 0x8193u);
+      CElcFloatBar::DelItem(*(CElcFloatBar **)(this + 2012), 0xFFABu);
+    }
+    if ( (*(_BYTE *)(this + 19192) & 1) == 0 || dword_571474 )
+    {
+      v67 = this + 132;
+      (*(void (__thiscall **)(int, _DWORD, _DWORD, bool))(*(_DWORD *)(this + 132) + 16))(
+        this + 132,
+        0,
+        0,
+        *(_DWORD *)(this + 19168) == 0);
+    }
+    else
+    {
+      v67 = this + 132;
+      (*(void (__thiscall **)(int, _DWORD, _DWORD, _DWORD))(*(_DWORD *)(this + 132) + 16))(this + 132, 0, 0, 0);
+    }
+    v68 = operator new(0x424u);
+    Src = v68;
+    LOBYTE(v121) = 14;
+    if ( v68 )
+      v69 = (CElcFloatBar *)sub_41EDC0(v68);
+    else
+      v69 = nullptr;
+    LOBYTE(v121) = 8;
+    *(_DWORD *)(this + 2016) = v69;
+    CElcFloatBar::CreateBar(v69, (struct CWnd *)this);
+    sub_41EE20(v100);
+    CElcFloatBar::ShowBar(*(CElcFloatBar **)(this + 2016), 0);
+    *(_DWORD *)(this + 9542) = 438;
+    *(_DWORD *)(this + 9148) = 0;
+    *(_DWORD *)(this + 9160) = 0;
+    *(_DWORD *)(this + 9164) = 0;
+    *(_DWORD *)(this + 9546) = sub_438CD0(v101);
+    *(_BYTE *)(this + 9550) = 1;
+    *(_BYTE *)(this + 9551) = sub_4372A0(this);
+    *(_BYTE *)(this + 9552) = sub_437300(this);
+    sub_43B860(this);
+    *(_DWORD *)(this + 18444) = 0;
+    v70 = sub_40D0E0(&Src, L"BindMask");
+    LOBYTE(v121) = 15;
+    ATL::CStringT<wchar_t,StrTraitMFC_DLL<wchar_t,ATL::ChTraitsCRT<wchar_t>>>::operator=(this + 17836, v70);
+    LOBYTE(v121) = 8;
+    ATL::CStringT<wchar_t,StrTraitMFC_DLL<wchar_t,ATL::ChTraitsCRT<wchar_t>>>::~CStringT<wchar_t,StrTraitMFC_DLL<wchar_t,ATL::ChTraitsCRT<wchar_t>>>(&Src);
+    if ( !sub_442190(&Src) )
+    {
+      (*(void (__thiscall **)(int, int, int))(*(_DWORD *)(this + 248) + 316))(this + 248, 144, this);
+      (*(void (__thiscall **)(int, int, int))(*(_DWORD *)(this + 5912) + 316))(this + 5912, 137, this);
+      (*(void (__thiscall **)(int, int, int))(*(_DWORD *)(this + 1700) + 316))(this + 1700, 156, this);
+      PostMessageW(*(HWND *)(this + 32), 0x4C9u, 0, 0);
+      if ( *(_DWORD *)(this + 18412) )
+        RegisterHotKey(*(HWND *)(this + 32), 2, 7u, 0x79u);
+      if ( *(_DWORD *)(this + 18416) )
+        RegisterHotKey(*(HWND *)(this + 32), 1, 7u, 0x7Au);
+      v89 = *(HWND *)(this + 32);
+      *(_DWORD *)(this + 18444) = 0;
+      SetTimer(v89, 3u, 0x1388u, nullptr);
+LABEL_167:
+      ATL::CStringT<wchar_t,StrTraitMFC_DLL<wchar_t,ATL::ChTraitsCRT<wchar_t>>>::~CStringT<wchar_t,StrTraitMFC_DLL<wchar_t,ATL::ChTraitsCRT<wchar_t>>>(v107);
+      ATL::CStringT<wchar_t,StrTraitMFC_DLL<wchar_t,ATL::ChTraitsCRT<wchar_t>>>::~CStringT<wchar_t,StrTraitMFC_DLL<wchar_t,ATL::ChTraitsCRT<wchar_t>>>(v108);
+      ATL::CStringT<wchar_t,StrTraitMFC_DLL<wchar_t,ATL::ChTraitsCRT<wchar_t>>>::~CStringT<wchar_t,StrTraitMFC_DLL<wchar_t,ATL::ChTraitsCRT<wchar_t>>>(v106);
+      ATL::CStringT<wchar_t,StrTraitMFC_DLL<wchar_t,ATL::ChTraitsCRT<wchar_t>>>::~CStringT<wchar_t,StrTraitMFC_DLL<wchar_t,ATL::ChTraitsCRT<wchar_t>>>(v105);
+      return 0;
+    }
+    v71 = *(_DWORD *)(this + 140);
+    *(_DWORD *)(this + 18444) = 1;
+    *(_DWORD *)(this + 9180) = v71;
+    sub_437480(this);
+    if ( !*(_DWORD *)(this + 19932) )
+    {
+      if ( dword_571478 )
+      {
+        if ( !sub_441E30(this + 9440, *(_DWORD *)(this + 140)) )
+        {
+          v72 = Sleep;
+          do
+            Sleep(0x3E8u);
+          while ( !sub_441E30(this + 9440, *(_DWORD *)(this + 140)) );
+          goto LABEL_138;
+        }
+      }
+      else if ( !sub_441AB0(this + 9440, v102) )
+      {
+        v72 = Sleep;
+        do
+          Sleep(0x3E8u);
+        while ( !sub_441AB0(this + 9440, v102) );
+        goto LABEL_138;
+      }
+    }
+    v72 = Sleep;
+LABEL_138:
+    sub_414B80(1440, 256);
+    if ( !sub_4469D0(v90, v91) )
+    {
+      sub_40D1D0(61292, 0x10u, *(HWND *)(this + 32));
+      CDialog::EndDialog((CDialog *)this, 1);
+      ATL::CStringT<wchar_t,StrTraitMFC_DLL<wchar_t,ATL::ChTraitsCRT<wchar_t>>>::~CStringT<wchar_t,StrTraitMFC_DLL<wchar_t,ATL::ChTraitsCRT<wchar_t>>>(v107);
+      ATL::CStringT<wchar_t,StrTraitMFC_DLL<wchar_t,ATL::ChTraitsCRT<wchar_t>>>::~CStringT<wchar_t,StrTraitMFC_DLL<wchar_t,ATL::ChTraitsCRT<wchar_t>>>(v108);
+      ATL::CStringT<wchar_t,StrTraitMFC_DLL<wchar_t,ATL::ChTraitsCRT<wchar_t>>>::~CStringT<wchar_t,StrTraitMFC_DLL<wchar_t,ATL::ChTraitsCRT<wchar_t>>>(v106);
+      ATL::CStringT<wchar_t,StrTraitMFC_DLL<wchar_t,ATL::ChTraitsCRT<wchar_t>>>::~CStringT<wchar_t,StrTraitMFC_DLL<wchar_t,ATL::ChTraitsCRT<wchar_t>>>(v105);
+      return -1;
+    }
+    if ( !sub_435DE0(this) || sub_4434A0(v102) )
+    {
+      SetForegroundWindow(*(HWND *)(this + 32));
+      BringWindowToTop(*(HWND *)(this + 32));
+      (*(void (__thiscall **)(int, int, int))(*(_DWORD *)(this + 5912) + 316))(this + 5912, 137, this);
+      sub_44E390(this, v67);
+      SetTimer(*(HWND *)(this + 32), 1u, 0x3E8u, nullptr);
+      if ( *(_DWORD *)(this + 18412) )
+        RegisterHotKey(*(HWND *)(this + 32), 2, 7u, 0x79u);
+      if ( *(_DWORD *)(this + 18416) )
+        RegisterHotKey(*(HWND *)(this + 32), 1, 7u, 0x7Au);
+      (*(void (__thiscall **)(int, int, int))(*(_DWORD *)(this + 248) + 316))(this + 248, 144, this);
+      (*(void (__thiscall **)(int, int, int))(*(_DWORD *)(this + 1700) + 316))(this + 1700, 156, this);
+      CWnd::SetWindowPos((CWnd *)this, nullptr, 0, 0, 0, 0, 0x84u);
+      sub_40D560(this);
+      sub_40E7B0(0x80u);
+      SetTimer(*(HWND *)(this + 32), 3u, 0x1388u, nullptr);
+      sub_451870();
+      v74 = (void *)SendMessageW(*(HWND *)(this + 32), 0x31u, 0, 0);
+      v75 = CGdiObject::FromHandle(v74);
+      GetObjectW(*((HANDLE *)v75 + 1), 92, &pv);
+      pv.lfWeight = 700;
+      pv.lfHeight = 50;
+      pv.lfWidth = 0;
+      if ( h )
+      {
+        GetObjectW((HANDLE)h, 92, v113);
+        v76 = 0;
+        do
+        {
+          v77 = *(_WORD *)&v113[v76 * 2 + 28];
+          pv.lfFaceName[v76++] = v77;
+        }
+        while ( v77 );
+      }
+      v78 = CreateFontIndirectW(&pv);
+      CGdiObject::Attach((CGdiObject *)&off_56C6DC, v78);
+      if ( sub_435DE0(this) )
+      {
+        Src = operator new(0x74u);
+        LOBYTE(v121) = 16;
+        if ( Src )
+          v79 = sub_424580(nullptr);
+        else
+          v79 = 0;
+        *(_DWORD *)(this + 18484) = v79;
+        v80 = v79;
+        v81 = *(void (__thiscall **)(int, int, int))(*(_DWORD *)v79 + 316);
+        LOBYTE(v121) = 8;
+        v81(v80, 173, this);
+        CWnd::SetWindowPos(*(CWnd **)(this + 18484), nullptr, 0, 0, 0, 0, 3u);
+      }
+      sub_456900(this + 19780);
+      String = (const WCHAR *)ElcGetString(&off_528F28);
+      if ( !sub_456DC0(String) )
+        OutputDebugStringW(L"StudentMain: CWebPolicyClient Start FakeWebServer Fail");
+      v83 = AfxGetModuleState();
+      GetModuleFileNameW(*((HMODULE *)v83 + 2), Filename, 0x104u);
+      _wsplitpath(Filename, Drive, Dir, nullptr, nullptr);
+      _wmakepath(Filename, Drive, Dir, nullptr, nullptr);
+      if ( Filename[wcslen(Filename) - 1] != 92 )
+      {
+        v84 = &v115;
+        do
+        {
+          v85 = v84[1];
+          ++v84;
+        }
+        while ( v85 );
+        *(_DWORD *)v84 = 92;
+      }
+      v86 = &v115;
+      do
+      {
+        v87 = v86[1];
+        ++v86;
+      }
+      while ( v87 );
+      *(_DWORD *)v86 = 7471173;
+      *((_DWORD *)v86 + 1) = 7274610;
+      *((_DWORD *)v86 + 2) = 3014770;
+      *((_DWORD *)v86 + 3) = 7864421;
+      *((_DWORD *)v86 + 4) = 101;
+      Block = v112;
+      v88 = ((UINT (__stdcall *)())off_5712C0)();
+      sub_415EC0((int)&Block, Filename, v88);
+      LOBYTE(v121) = 17;
+      TDProcHookSetDenyReportExecPath(Block);
+      TDUsbFileSetDenyReportExecPath(Block);
+      TDProcHookEnableProcFilter();
+      *(_DWORD *)(this + 19256) = 0;
+      sub_43AFB0();
+      sub_43CE20(this);
+      sub_42C7C0(&unk_571480);
+      if ( dword_571474 )
+      {
+        CElcFloatBar::DelItem(*(CElcFloatBar **)(this + 2012), 0x8193u);
+        CElcFloatBar::DelItem(*(CElcFloatBar **)(this + 2012), 0xFFABu);
+        CWnd::ShowWindow(*(CWnd **)(this + 18476), 0);
+      }
+      sub_4581A0();
+      sub_43BE30(v102);
+      if ( Block != v112 )
+        free(Block);
+    }
+    else
+    {
+      v72(0x3E8u);
+      PostMessageW(*(HWND *)(this + 32), 0x4C8u, 0, 0);
+    }
+    goto LABEL_167;
+  }
+  PostMessageW(*(HWND *)(this + 32), 0x4C8u, 0, 0);
+  return 0;
+}
+
+
+=== 0x00451F30 sub_451F30 ===
+void __thiscall sub_451F30(HWND *this, int a2)
+{
+  HWND Parent; // eax
+  struct CWnd *v4; // eax
+  WPARAM ItemData; // ebx
+  int ProfileStringW; // eax
+  HWND v7; // eax
+  int ItemText; // eax
+  int v9; // ecx
+  HWND v10; // [esp+1Ch] [ebp-ACh]
+  _BYTE v11[4]; // [esp+34h] [ebp-94h] BYREF
+  int v12; // [esp+38h] [ebp-90h] BYREF
+  struct CWnd *v13; // [esp+3Ch] [ebp-8Ch]
+  _BYTE v14[116]; // [esp+40h] [ebp-88h] BYREF
+  struct CWnd *v15; // [esp+B4h] [ebp-14h]
+  int v16; // [esp+B8h] [ebp-10h] BYREF
+  int v17; // [esp+C4h] [ebp-4h]
+
+  Parent = GetParent(*(this + 8));
+  v4 = CWnd::FromHandle(Parent);
+  v13 = v4;
+  if ( v4 && sub_435EA0(v4) )
+  {
+    ItemData = CThumbListCtrl::GetItemData((CThumbListCtrl *)(this + 30), a2);
+    CWnd::ShowWindow((CWnd *)this, 0);
+    ATL::CStringT<wchar_t,StrTraitMFC_DLL<wchar_t,ATL::ChTraitsCRT<wchar_t>>>::CStringT<wchar_t,StrTraitMFC_DLL<wchar_t,ATL::ChTraitsCRT<wchar_t>>>(v11);
+    v17 = 0;
+    ProfileStringW = CElcModuleConfig::GetProfileStringW(dword_571464, &v12, L"Preferences", L"ConnectName", 0);
+    LOBYTE(v17) = 1;
+    ATL::CStringT<wchar_t,StrTraitMFC_DLL<wchar_t,ATL::ChTraitsCRT<wchar_t>>>::operator=(v11, ProfileStringW);
+    LOBYTE(v17) = 0;
+    ATL::CStringT<wchar_t,StrTraitMFC_DLL<wchar_t,ATL::ChTraitsCRT<wchar_t>>>::~CStringT<wchar_t,StrTraitMFC_DLL<wchar_t,ATL::ChTraitsCRT<wchar_t>>>(&v12);
+    if ( (unsigned __int8)ATL::CSimpleStringT<wchar_t,1>::IsEmpty(v11) )
+    {
+      if ( IsWindow(*((HWND *)v13 + 4791)) )
+        SendMessageW(*((HWND *)v13 + 4791), 0x111u, 2u, 0);
+      sub_40CDA0(nullptr);
+      v10 = *(this + 8);
+      LOBYTE(v17) = 2;
+      v7 = GetParent(v10);
+      v15 = CWnd::FromHandle(v7);
+      if ( CDialog::DoModal((CDialog *)v14) != 1
+        || a2 >= CThumbListCtrl::GetItemCount((CThumbListCtrl *)(this + 30))
+        || CThumbListCtrl::GetItemData((CThumbListCtrl *)(this + 30), a2) != ItemData )
+      {
+        CWnd::ShowWindow((CWnd *)this, 5);
+        LOBYTE(v17) = 0;
+        ATL::CStringT<wchar_t,StrTraitMFC_DLL<wchar_t,ATL::ChTraitsCRT<wchar_t>>>::~CStringT<wchar_t,StrTraitMFC_DLL<wchar_t,ATL::ChTraitsCRT<wchar_t>>>(&v16);
+        CDialog::~CDialog((CDialog *)v14);
+LABEL_12:
+        ATL::CStringT<wchar_t,StrTraitMFC_DLL<wchar_t,ATL::ChTraitsCRT<wchar_t>>>::~CStringT<wchar_t,StrTraitMFC_DLL<wchar_t,ATL::ChTraitsCRT<wchar_t>>>(v11);
+        return;
+      }
+      LOBYTE(v17) = 0;
+      sub_40CE20((CDialog *)v14);
+    }
+    ItemText = CThumbListCtrl::GetItemText(this + 30, &v12, a2);
+    v9 = (int)(*(this + 29) + 39);
+    LOBYTE(v17) = 3;
+    ATL::CStringT<wchar_t,StrTraitMFC_DLL<wchar_t,ATL::ChTraitsCRT<wchar_t>>>::operator=(v9, ItemText);
+    ATL::CStringT<wchar_t,StrTraitMFC_DLL<wchar_t,ATL::ChTraitsCRT<wchar_t>>>::~CStringT<wchar_t,StrTraitMFC_DLL<wchar_t,ATL::ChTraitsCRT<wchar_t>>>(&v12);
+    PostMessageW(*((HWND *)*(this + 29) + 8), 0x4D3u, ItemData, 1);
+    goto LABEL_12;
+  }
+}
+
+
+=== 0x00452160 sub_452160 ===
+void __thiscall sub_452160(CWnd *this)
+{
+  HWND v1; // esi
+  int NextItem; // eax
+
+  v1 = (HWND)this;
+  NextItem = CThumbListCtrl::GetNextItem((CWnd *)((char *)this + 120), -1, 2);
+  if ( NextItem == -1 )
+  {
+    if ( v1 )
+      v1 = *((HWND *)v1 + 8);
+    sub_40D1D0(61323, 0, v1);
+  }
+  else
+  {
+    sub_451F30((HWND *)v1, NextItem);
+  }
+}
+
+
+=== 0x00451DD0 sub_451DD0 ===
+void __thiscall sub_451DD0(int this, int a2)
+{
+  CThumbListCtrl *v2; // edi
+  int ItemCount; // ebx
+  int v4; // esi
+
+  v2 = (CThumbListCtrl *)(this + 120);
+  ItemCount = CThumbListCtrl::GetItemCount((CThumbListCtrl *)(this + 120));
+  v4 = 0;
+  if ( ItemCount > 0 )
+  {
+    while ( a2 != CThumbListCtrl::GetItemData(v2, v4) )
+    {
+      if ( ++v4 >= ItemCount )
+        goto LABEL_6;
+    }
+    CThumbListCtrl::DeleteItem(v2, v4);
+  }
+LABEL_6:
+  CThumbListCtrl::AutoArrange(v2);
+}
+
+
+=== 0x00448EC0 sub_448EC0 ===
+int __thiscall sub_448EC0(CWnd **this)
+{
+  CWnd **v2; // edi
+  int v3; // eax
+  _DWORD *v4; // eax
+  CWnd *v5; // ecx
+  _DWORD v7[2]; // [esp+14h] [ebp-8h] BYREF
+
+  v2 = this + 1509;
+  *(this + 2287) = nullptr;
+  sub_414F40();
+  sub_416B20(v2);
+  v3 = (int)*(this + 4602);
+  *(_DWORD *)(v3 + 4) = 512;
+  *(_DWORD *)(v3 + 8) = 0;
+  *(_DWORD *)*(this + 4602) = 21;
+  v4 = (_DWORD *)((char *)*(this + 4602) + 12);
+  *v4 = 34;
+  v4[1] = *(this + 2295);
+  (*((void (__thiscall **)(CWnd **, CWnd **, int, _DWORD, _DWORD))*(this + 33) + 11))(
+    this + 33,
+    this + 2397,
+    1,
+    *(this + 4602),
+    *(_DWORD *)*(this + 4602));
+  *(this + 2397) = nullptr;
+  *(this + 2286) = nullptr;
+  sub_446F40();
+  v5 = *(this + 4619);
+  if ( v5 && !dword_571474 )
+    CWnd::ShowWindow(v5, 5);
+  v7[0] = 8;
+  v7[1] = 0;
+  TDProcHookSetExecuteRule(v7);
+  *(this + 4809) = nullptr;
+  sub_4569F0(this + 4945);
+  *(this + 4810) = nullptr;
+  TDUsbFiltFree();
+  *(this + 4812) = nullptr;
+  TDCdFiltFree();
+  *(this + 4813) = nullptr;
+  *(this + 4814) = nullptr;
+  return sub_43AFB0();
+}

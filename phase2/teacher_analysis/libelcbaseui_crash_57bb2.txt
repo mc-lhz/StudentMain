@@ -1,0 +1,32 @@
+EA=0x10057BB2 func=ElcBase_FilterDllMsg
+int __cdecl ElcBase_FilterDllMsg(int a1)
+{
+  struct AFX_MODULE_STATE *v1; // eax
+  struct CWinThread *Thread; // eax
+  int v3; // esi
+  int v5; // [esp+0h] [ebp-3Ch] BYREF
+  int v6; // [esp+10h] [ebp-2Ch] BYREF
+  int v7; // [esp+14h] [ebp-28h]
+  unsigned int v8; // [esp+18h] [ebp-24h]
+  int v9; // [esp+1Ch] [ebp-20h]
+  _BYTE v10[4]; // [esp+20h] [ebp-1Ch] BYREF
+  int *v11; // [esp+2Ch] [ebp-10h]
+  int v12; // [esp+38h] [ebp-4h]
+
+  v11 = &v5;
+  v1 = (struct AFX_MODULE_STATE *)sub_10071565();
+  AFX_MAINTAIN_STATE2::AFX_MAINTAIN_STATE2((AFX_MAINTAIN_STATE2 *)&v6, v1);
+  v12 = 0;
+  AFX_EXCEPTION_LINK::AFX_EXCEPTION_LINK((AFX_EXCEPTION_LINK *)v10);
+  LOBYTE(v12) = 2;
+  Thread = AfxGetThread();
+  v3 = (*(int (__thiscall **)(struct CWinThread *, int))(*(_DWORD *)Thread + 96))(Thread, a1);
+  LOBYTE(v12) = 0;
+  AfxTryCleanup();
+  v12 = -1;
+  if ( v7 )
+    *(_DWORD *)(v7 + 4) = v6;
+  if ( v9 )
+    AfxDeactivateActCtx(0, v8);
+  return v3;
+}

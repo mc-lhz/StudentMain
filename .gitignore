@@ -28,6 +28,10 @@ work/
 
 # ---- 运行期产物 / 临时数据 ----
 phase2/*.json
+phase2/*.pcapng
+!phase2/teacher_student_discovery.pcapng
+!phase2/handshake_udp.pcapng
+phase2/original_e2e_result.png
 phase2/shot*.png
 phase2/windows*.json
 phase2/children*.json

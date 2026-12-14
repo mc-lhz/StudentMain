@@ -1,8 +1,8 @@
-# PrintWindow 抓取指定窗口内容为 PNG（不受遮挡影响）
-import ctypes, ctypes.wintypes as wt, struct, zlib, sys, os, subprocess
+# 抓取指定窗口为PNG（PrintWindow全内容）
+import ctypes, ctypes.wintypes as wt, struct, zlib, sys, os
 
-u = ctypes.windll.user32
-g = ctypes.windll.gdi32
+user32 = ctypes.windll.user32
+gdi32 = ctypes.windll.gdi32
 PW_RENDERFULLCONTENT = 0x00000002
 
 class BITMAPINFOHEADER(ctypes.Structure):
@@ -32,18 +32,15 @@ def write_png(path, w, h, bgra):
 
 def capture(hwnd, out):
     r = wt.RECT()
-    u.GetWindowRect(hwnd, ctypes.byref(r))
+    user32.GetWindowRect(hwnd, ctypes.byref(r))
     w, h = r.right - r.left, r.bottom - r.top
     if w <= 0 or h <= 0:
-        print("bad rect", w, h)
         return False
-    hdc = u.GetWindowDC(hwnd)
-    mem = g.CreateCompatibleDC(hdc)
-    bmp = g.CreateCompatibleBitmap(hdc, w, h)
-    g.SelectObject(mem, bmp)
-    ok = u.PrintWindow(hwnd, mem, PW_RENDERFULLCONTENT)
-    if not ok:
-        ok = u.PrintWindow(hwnd, mem, 0)
+    hdc = user32.GetWindowDC(hwnd)
+    mem = gdi32.CreateCompatibleDC(hdc)
+    bmp = gdi32.CreateCompatibleBitmap(hdc, w, h)
+    gdi32.SelectObject(mem, bmp)
+    ok = user32.PrintWindow(hwnd, mem, PW_RENDERFULLCONTENT)
     bi = BITMAPINFOHEADER()
     bi.biSize = ctypes.sizeof(BITMAPINFOHEADER)
     bi.biWidth = w
@@ -52,35 +49,20 @@ def capture(hwnd, out):
     bi.biBitCount = 32
     bi.biCompression = 0
     buf = ctypes.create_string_buffer(w * h * 4)
-    g.GetDIBits(mem, bmp, 0, h, buf, ctypes.byref(bi), 0)
-    g.DeleteObject(bmp)
-    g.DeleteDC(mem)
-    u.ReleaseDC(hwnd, hdc)
+    gdi32.GetDIBits(mem, bmp, 0, h, buf, ctypes.byref(bi), 0)
+    gdi32.DeleteObject(bmp)
+    gdi32.DeleteDC(mem)
+    user32.ReleaseDC(hwnd, hdc)
     write_png(out, w, h, buf.raw)
-    print("captured hwnd=0x%X %dx%d printwindow_ok=%s -> %s" % (hwnd, w, h, bool(ok), out))
+    print("captured hwnd=0x%X %dx%d ok=%s -> %s" % (hwnd, w, h, bool(ok), out))
     return True
 
-def find_visible(pid):
-    res = []
-    P = ctypes.WINFUNCTYPE(wt.BOOL, wt.HWND, wt.LPARAM)
-    def cb(h, l):
-        p = wt.DWORD(); u.GetWindowThreadProcessId(h, ctypes.byref(p))
-        if p.value != pid: return True
-        if not u.IsWindowVisible(h): return True
-        n = u.GetWindowTextLengthW(h); t = ""
-        if n:
-            b = ctypes.create_unicode_buffer(n+1); u.GetWindowTextW(h, b, n+1); t = b.value
-        r = wt.RECT(); u.GetWindowRect(h, ctypes.byref(r))
-        res.append((h, t, (r.right-r.left)*(r.bottom-r.top)))
-        return True
-    u.EnumWindows(P(cb), 0)
-    res.sort(key=lambda x: -x[2])
-    return res
-
 if __name__ == "__main__":
+    import subprocess
     arg = sys.argv[1]
     out = sys.argv[2] if len(sys.argv) > 2 else r"F:\Reverse\reverse\reverse_analysis\phase2\win.png"
-    if arg.lower().endswith(".exe"):
+    hwnd = int(arg, 0) if not arg.lower().endswith(".exe") else None
+    if hwnd is None:
         o = subprocess.run(["tasklist", "/FI", "IMAGENAME eq "+arg, "/FO", "CSV", "/NH"],
                            capture_output=True, text=True, encoding="gbk", errors="replace")
         pid = None
@@ -90,16 +72,25 @@ if __name__ == "__main__":
                 pid = int(parts[1].strip('"'))
                 break
         if pid is None:
-            print("process not found")
-            sys.exit(1)
-        cands = find_visible(pid)
-        print("pid=%d visible windows=%d" % (pid, len(cands)))
-        for h, t, a in cands:
-            print("   0x%X area=%d title=%s" % (h, a, t))
-        if not cands:
-            sys.exit(2)
-        hwnd = cands[0][0]
-    else:
-        hwnd = int(arg, 0)
-    ok = capture(hwnd, out)
-    sys.exit(0 if ok else 3)
+            print("process not found"); sys.exit(1)
+        P = ctypes.WINFUNCTYPE(wt.BOOL, wt.HWND, wt.LPARAM)
+        state = {"best": None}
+        def cb(h, l):
+            p = wt.DWORD(); user32.GetWindowThreadProcessId(h, ctypes.byref(p))
+            if p.value != pid: return True
+            if not user32.IsWindowVisible(h): return True
+            n = user32.GetWindowTextLengthW(h)
+            t = ""
+            if n:
+                b = ctypes.create_unicode_buffer(n+1); user32.GetWindowTextW(h, b, n+1); t = b.value
+            r = wt.RECT(); user32.GetWindowRect(h, ctypes.byref(r))
+            area = (r.right - r.left) * (r.bottom - r.top)
+            if state["best"] is None or area > state["best"][2]:
+                state["best"] = (h, t, area)
+            return True
+        user32.EnumWindows(P(cb), 0)
+        if state["best"] is None:
+            print("no visible window"); sys.exit(2)
+        hwnd = state["best"][0]
+        print("auto-pick hwnd=0x%X title=%s" % (hwnd, state["best"][1]))
+    capture(hwnd, out)

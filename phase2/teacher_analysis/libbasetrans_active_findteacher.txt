@@ -1,0 +1,422 @@
+
+=== ?OnReceiveComplete@CFindTeacherTransaction@@UAEXPAXK@Z 0x100056F0 ===
+void __thiscall CFindTeacherTransaction::OnReceiveComplete(CFindTeacherTransaction *this, char *a2, unsigned int a3)
+{
+  struct _RTL_CRITICAL_SECTION *v4; // ebx
+  int v5; // ecx
+  int v6; // ecx
+  int v7; // ecx
+  unsigned int v8; // eax
+  int v9; // ebp
+  int v10; // ebp
+  int v11; // ebp
+
+  v4 = (struct _RTL_CRITICAL_SECTION *)((char *)this + 16);
+  EnterCriticalSection((LPCRITICAL_SECTION)((char *)this + 16));
+  v5 = *(_DWORD *)a2;
+  if ( *(_DWORD *)a2 > 0x434E4654u )
+  {
+    if ( v5 == 1129205583 )
+    {
+      if ( !*((_DWORD *)this + 14)
+        || *((_DWORD *)a2 + 7) == *((_DWORD *)this + 10)
+        || (*((_DWORD *)a2 + 9) & *((_DWORD *)this + 15)) == 0
+        || *((_DWORD *)a2 + 10) < *((_DWORD *)this + 1572) )
+      {
+        goto LABEL_29;
+      }
+      goto LABEL_28;
+    }
+    if ( v5 == 1129595726 )
+      CFindTeacherTransaction::ReportConnectCanceledEvent(this, (unsigned __int8 *)a2 + 28, *(_DWORD *)(a2 + 34));
+  }
+  else
+  {
+    if ( *(_DWORD *)a2 == 1129203284 )
+    {
+      if ( *((_DWORD *)this + 12) || *((_DWORD *)a2 + 7) == *((_DWORD *)this + 10) )
+        goto LABEL_29;
+      (*(void (__thiscall **)(_DWORD, _DWORD, _DWORD))(**((_DWORD **)this + 2) + 44))(
+        *((_DWORD *)this + 2),
+        *((_DWORD *)this + 3),
+        0);
+      if ( !*((_DWORD *)this + 14) )
+      {
+        v11 = rand();
+        *((_DWORD *)this + 11) = (v11 + GetTickCount()) % 0x64;
+        *((_DWORD *)this + 13) = GetTickCount();
+        CFindTeacherTransaction::SendApplyChannel(this);
+        (*(void (__thiscall **)(_DWORD, _DWORD, int, _DWORD))(**((_DWORD **)this + 2) + 40))(
+          *((_DWORD *)this + 2),
+          *((_DWORD *)this + 3),
+          50,
+          0);
+        goto LABEL_29;
+      }
+      goto LABEL_28;
+    }
+    v6 = v5 - 1094926667;
+    if ( v6 )
+    {
+      v7 = v6 - 34275331;
+      if ( v7 )
+      {
+        if ( v7 == 2 && *((_DWORD *)this + 11) == *((_DWORD *)a2 + 7) )
+        {
+          v8 = *((_DWORD *)a2 + 8);
+          if ( *((_DWORD *)this + 10) != v8 )
+          {
+            CFindTeacherTransaction::SendFightChannel(this, v8);
+            if ( !*((_DWORD *)this + 12) )
+            {
+              (*(void (__thiscall **)(_DWORD, _DWORD, _DWORD))(**((_DWORD **)this + 2) + 44))(
+                *((_DWORD *)this + 2),
+                *((_DWORD *)this + 3),
+                0);
+              *((_DWORD *)this + 13) = GetTickCount();
+              v9 = rand();
+              *((_DWORD *)this + 11) = (v9 + GetTickCount()) % 0x64;
+              CFindTeacherTransaction::SendApplyChannel(this);
+              (*(void (__thiscall **)(_DWORD, _DWORD, int, _DWORD))(**((_DWORD **)this + 2) + 40))(
+                *((_DWORD *)this + 2),
+                *((_DWORD *)this + 3),
+                50,
+                0);
+            }
+          }
+        }
+        goto LABEL_29;
+      }
+      if ( !*((_DWORD *)this + 14) || (unsigned __int8)a2[28] != *((_DWORD *)this + 11) )
+      {
+        if ( !*((_DWORD *)this + 12) && (unsigned __int8)a2[28] == *((_DWORD *)this + 11) )
+        {
+          (*(void (__thiscall **)(_DWORD, _DWORD, _DWORD))(**((_DWORD **)this + 2) + 44))(
+            *((_DWORD *)this + 2),
+            *((_DWORD *)this + 3),
+            0);
+          v10 = rand();
+          *((_DWORD *)this + 11) = (v10 + GetTickCount()) % 0x64;
+          *((_DWORD *)this + 13) = GetTickCount();
+          CFindTeacherTransaction::SendApplyChannel(this);
+          (*(void (__thiscall **)(_DWORD, _DWORD, int, _DWORD))(**((_DWORD **)this + 2) + 40))(
+            *((_DWORD *)this + 2),
+            *((_DWORD *)this + 3),
+            50,
+            0);
+        }
+        goto LABEL_29;
+      }
+LABEL_28:
+      CFindTeacherTransaction::ReportOnlyOneFailedEvent(this);
+      goto LABEL_29;
+    }
+    if ( *((_DWORD *)this + 12) )
+      CFindTeacherTransaction::SendAnswerAccessible(this, *((_DWORD *)a2 + 7));
+  }
+LABEL_29:
+  LeaveCriticalSection(v4);
+}
+
+
+=== ?SendAnswerAccessible@CFindTeacherTransaction@@IAEXK@Z 0x10005EF0 ===
+void __thiscall CFindTeacherTransaction::SendAnswerAccessible(CFindTeacherTransaction *this, unsigned int a2)
+{
+  int v3; // esi
+  unsigned __int16 v4; // ax
+  _DWORD *v5; // eax
+  _DWORD *v6; // ecx
+  _DWORD v7[8]; // [esp-14h] [ebp-20h] BYREF
+
+  v3 = (*(int (__thiscall **)(_DWORD))(**((_DWORD **)this + 2) + 48))(*((_DWORD *)this + 2));
+  if ( v3 )
+  {
+    (*(void (__thiscall **)(int, _DWORD))(*(_DWORD *)v3 + 20))(v3, *((_DWORD *)this + 3));
+    v4 = (*(int (__thiscall **)(_DWORD))(**((_DWORD **)this + 2) + 28))(*((_DWORD *)this + 2));
+    v7[7] = v7;
+    CIpAddress::CIpAddress((CIpAddress *)v7, a2, v4);
+    (*(void (__thiscall **)(int))(*(_DWORD *)v3 + 28))(v3);
+    v5 = (_DWORD *)(**(int (__thiscall ***)(int))v3)(v3);
+    *v5 = 1094926679;
+    v5[1] = 0x10000;
+    v5[2] = 8;
+    v6 = *((_DWORD **)this + 3);
+    v5[3] = *v6;
+    v5[4] = v6[1];
+    v5[5] = v6[2];
+    v5[6] = v6[3];
+    v5[7] = *((_DWORD *)this + 10);
+    v5[8] = *((_DWORD *)this + 11);
+    (*(void (__thiscall **)(int, int))(*(_DWORD *)v3 + 8))(v3, v5[2] + 28);
+    (*(void (__thiscall **)(_DWORD, int))(**((_DWORD **)this + 2) + 52))(*((_DWORD *)this + 2), v3);
+  }
+}
+
+
+=== ?AddUnconnectedMember@CFindTeacherTransaction@@QAEXPAUtagCLIENTID@@@Z 0x10005220 ===
+void __thiscall CFindTeacherTransaction::AddUnconnectedMember(CFindTeacherTransaction *this, struct tagCLIENTID *a2)
+{
+  struct _RTL_CRITICAL_SECTION *v3; // esi
+  int v4; // eax
+  char *v5; // ebx
+  char *v6; // eax
+  int v7; // [esp+8h] [ebp-8h]
+  struct _RTL_CRITICAL_SECTION *v8; // [esp+Ch] [ebp-4h]
+
+  v3 = (struct _RTL_CRITICAL_SECTION *)((char *)this + 16);
+  v8 = (struct _RTL_CRITICAL_SECTION *)((char *)this + 16);
+  EnterCriticalSection((LPCRITICAL_SECTION)((char *)this + 16));
+  v4 = *((_DWORD *)this + 34);
+  if ( v4 < 1024 )
+  {
+    v7 = 0;
+    if ( v4 <= 0 )
+    {
+LABEL_8:
+      v6 = (char *)this + 6 * *((_DWORD *)this + 34) + 140;
+      *(_DWORD *)v6 = *(_DWORD *)a2;
+      *((_WORD *)v6 + 2) = *((_WORD *)a2 + 2);
+      ++*((_DWORD *)this + 34);
+      LeaveCriticalSection(v3);
+    }
+    else
+    {
+      v5 = (char *)this + 140;
+      while ( memcmp(v5, a2, 6u) )
+      {
+        v5 += 6;
+        if ( ++v7 >= *((_DWORD *)this + 34) )
+        {
+          v3 = v8;
+          goto LABEL_8;
+        }
+      }
+      LeaveCriticalSection(v8);
+    }
+  }
+  else
+  {
+    LeaveCriticalSection(v3);
+  }
+}
+
+
+=== ?SendAnnounceAutoConnect@CFindTeacherTransaction@@IAEXXZ 0x10005C60 ===
+// bad sp value at call has been detected, the output may be wrong!
+void __thiscall CFindTeacherTransaction::SendAnnounceAutoConnect(CFindTeacherTransaction *this)
+{
+  int v2; // edi
+  int v3; // ebx
+  int v4; // eax
+  unsigned int v5; // eax
+  int v6; // eax
+  _DWORD *v7; // ecx
+  __int16 *v8; // ecx
+  __int16 v9; // bx
+  _WORD *v10; // ecx
+  _DWORD v12[5]; // [esp-14h] [ebp-28h] BYREF
+  unsigned __int16 v13; // [esp+0h] [ebp-14h]
+  _DWORD *v14; // [esp+10h] [ebp-4h]
+
+  v2 = (*(int (__thiscall **)(_DWORD))(**((_DWORD **)this + 2) + 48))(*((_DWORD *)this + 2));
+  if ( v2 )
+  {
+    (*(void (__thiscall **)(int, _DWORD))(*(_DWORD *)v2 + 20))(v2, *((_DWORD *)this + 3));
+    v3 = *((_DWORD *)this + 2);
+    v4 = (*(int (**)(void))(*(_DWORD *)v3 + 28))();
+    v14 = v12;
+    v5 = (*(int (__thiscall **)(int, int, _DWORD, _DWORD, _DWORD, _DWORD, _DWORD))(*(_DWORD *)v3 + 24))(
+           v3,
+           v4,
+           v12[0],
+           v12[1],
+           v12[2],
+           v12[3],
+           v12[4]);
+    CIpAddress::CIpAddress((CIpAddress *)v12, v5, v13);
+    (*(void (__thiscall **)(int))(*(_DWORD *)v2 + 28))(v2);
+    v6 = (**(int (__thiscall ***)(int))v2)(v2);
+    *(_DWORD *)v6 = 1129201987;
+    *(_DWORD *)(v6 + 4) = 0x10000;
+    v7 = *((_DWORD **)this + 3);
+    *(_DWORD *)(v6 + 12) = *v7;
+    *(_DWORD *)(v6 + 16) = v7[1];
+    *(_DWORD *)(v6 + 20) = v7[2];
+    *(_DWORD *)(v6 + 24) = v7[3];
+    *(_DWORD *)(v6 + 32) = *((_DWORD *)this + 10);
+    *(_BYTE *)(v6 + 28) = *((_BYTE *)this + 44);
+    *(_DWORD *)(v6 + 28) &= ~0x10000u;
+    *(_BYTE *)(v6 + 29) = 0;
+    *(_DWORD *)(v6 + 36) = *((_DWORD *)this + 15);
+    v8 = (__int16 *)((char *)this + 64);
+    *(_DWORD *)(v6 + 40) = 1;
+    do
+    {
+      v9 = *v8;
+      *(__int16 *)((char *)v8 + v6 + 44 - ((_DWORD)this + 64)) = *v8;
+      ++v8;
+    }
+    while ( v9 );
+    v10 = (_WORD *)(v6 + 44);
+    while ( *v10++ )
+      ;
+    *(_DWORD *)(v6 + 28) = (((int)v10 - v6 - 46) >> 1 << 17) | *(_DWORD *)(v6 + 28) & 0x1FFFF;
+    *(_DWORD *)(v6 + 8) = 84;
+    (*(void (__thiscall **)(int, int))(*(_DWORD *)v2 + 8))(v2, 112);
+    (*(void (__thiscall **)(_DWORD, int))(**((_DWORD **)this + 2) + 52))(*((_DWORD *)this + 2), v2);
+  }
+}
+
+
+=== ?SendAnnounceChannel@CFindTeacherTransaction@@IAEXXZ 0x10005A10 ===
+// bad sp value at call has been detected, the output may be wrong!
+void __thiscall CFindTeacherTransaction::SendAnnounceChannel(CFindTeacherTransaction *this)
+{
+  int v2; // ebx
+  int v3; // esi
+  int v4; // eax
+  unsigned int v5; // eax
+  int v6; // esi
+  _DWORD *v7; // eax
+  __int16 *v8; // eax
+  __int16 v9; // dx
+  _WORD *v10; // eax
+  int v12; // eax
+  bool v13; // zf
+  unsigned __int8 v14; // al
+  int v15; // eax
+  int v16; // eax
+  _DWORD v17[5]; // [esp-14h] [ebp-28h] BYREF
+  unsigned __int16 v18; // [esp+0h] [ebp-14h]
+  _DWORD *v19; // [esp+10h] [ebp-4h]
+
+  v2 = (*(int (__thiscall **)(_DWORD))(**((_DWORD **)this + 2) + 48))(*((_DWORD *)this + 2));
+  if ( v2 )
+  {
+    (*(void (__thiscall **)(int, _DWORD))(*(_DWORD *)v2 + 20))(v2, *((_DWORD *)this + 3));
+    v3 = *((_DWORD *)this + 2);
+    v4 = (*(int (**)(void))(*(_DWORD *)v3 + 28))();
+    v19 = v17;
+    v5 = (*(int (__thiscall **)(int, int, _DWORD, _DWORD, _DWORD, _DWORD, _DWORD))(*(_DWORD *)v3 + 24))(
+           v3,
+           v4,
+           v17[0],
+           v17[1],
+           v17[2],
+           v17[3],
+           v17[4]);
+    CIpAddress::CIpAddress((CIpAddress *)v17, v5, v18);
+    (*(void (__thiscall **)(int))(*(_DWORD *)v2 + 28))(v2);
+    v6 = (**(int (__thiscall ***)(int))v2)(v2);
+    *(_DWORD *)v6 = 1129201998;
+    *(_DWORD *)(v6 + 4) = 0x10000;
+    v7 = *((_DWORD **)this + 3);
+    *(_DWORD *)(v6 + 12) = *v7;
+    *(_DWORD *)(v6 + 16) = v7[1];
+    *(_DWORD *)(v6 + 20) = v7[2];
+    *(_DWORD *)(v6 + 24) = v7[3];
+    *(_DWORD *)(v6 + 32) = *((_DWORD *)this + 10);
+    *(_BYTE *)(v6 + 28) = *((_BYTE *)this + 44);
+    *(_DWORD *)(v6 + 28) ^= (*(_DWORD *)(v6 + 28) ^ (*((_DWORD *)this + 33) << 16)) & 0x10000;
+    v8 = (__int16 *)((char *)this + 64);
+    *(_BYTE *)(v6 + 29) = 0;
+    do
+    {
+      v9 = *v8;
+      *(__int16 *)((char *)v8 + v6 + 36 - ((_DWORD)this + 64)) = *v8;
+      ++v8;
+    }
+    while ( v9 );
+    v10 = (_WORD *)(v6 + 36);
+    while ( *v10++ )
+      ;
+    v12 = ((int)v10 - v6 - 38) >> 1 << 17;
+    v13 = (v12 & 0x10000 | *(_DWORD *)(v6 + 28) & 0x10000) == 0;
+    *(_DWORD *)(v6 + 28) = v12 | *(_DWORD *)(v6 + 28) & 0x1FFFF;
+    if ( !v13 )
+    {
+      v14 = *((_BYTE *)this + 136);
+      *(_BYTE *)(v6 + 29) = v14;
+      if ( v14 )
+        memcpy((void *)(v6 + 2 * (*(_DWORD *)(v6 + 28) >> 17) + 38), (char *)this + 140, 6 * v14);
+    }
+    v15 = 2 * (*(_DWORD *)(v6 + 28) >> 17) + 11;
+    *(_DWORD *)(v6 + 8) = v15;
+    v16 = v15 + 6 * *(unsigned __int8 *)(v6 + 29);
+    *(_DWORD *)(v6 + 8) = v16;
+    (*(void (__thiscall **)(int, int))(*(_DWORD *)v2 + 8))(v2, v16 + 28);
+    (*(void (__thiscall **)(_DWORD, int))(**((_DWORD **)this + 2) + 52))(*((_DWORD *)this + 2), v2);
+  }
+}
+
+
+=== ?Startup@CFindTeacherTransaction@@QAEHPA_WKPAUtagCLIENTID@@HPAKHK@Z 0x10004F80 ===
+int __userpurge CFindTeacherTransaction::Startup@<eax>(
+        CFindTeacherTransaction *this@<ecx>,
+        int a2@<ebx>,
+        int a3@<edi>,
+        wchar_t *a4,
+        unsigned int a5,
+        struct tagCLIENTID *Src,
+        int a7,
+        unsigned int *a8,
+        int a9,
+        unsigned int a10)
+{
+  wchar_t *v11; // eax
+  wchar_t v12; // cx
+
+  if ( !*((_DWORD *)this + 32) )
+  {
+    *((_DWORD *)this + 14) = a9;
+    v11 = a4;
+    *((_DWORD *)this + 15) = a10;
+    do
+    {
+      v12 = *v11;
+      *(wchar_t *)((char *)v11 + (CFindTeacherTransaction *)((char *)this + 64) - (CFindTeacherTransaction *)a4) = *v11;
+      ++v11;
+    }
+    while ( v12 );
+    *((_DWORD *)this + 10) = a5;
+    *((_DWORD *)this + 34) = a7 % 1024;
+    memcpy((char *)this + 140, Src, 6 * a7);
+    if ( *((_DWORD *)this + 14) )
+    {
+      *((_DWORD *)this + 11) = *a8;
+      *((_DWORD *)this + 12) = 1;
+      CFindTeacherTransaction::SendAnnounceOnlyOne(this);
+      (*(void (__thiscall **)(_DWORD, _DWORD, int, int, int))(**((_DWORD **)this + 2) + 40))(
+        *((_DWORD *)this + 2),
+        *((_DWORD *)this + 3),
+        1000,
+        2,
+        a2);
+      CFindTeacherTransaction::SendAnnounceAutoConnect(this);
+    }
+    else
+    {
+      *((_DWORD *)this + 11) = GetTickCount() % 0x64;
+      *((_DWORD *)this + 13) = GetTickCount();
+      *((_DWORD *)this + 1571) = CreateEventW(nullptr, 1, 0, nullptr);
+      CFindTeacherTransaction::SendApplyChannel(this);
+      (*(void (__thiscall **)(_DWORD, _DWORD, int, _DWORD, int))(**((_DWORD **)this + 2) + 40))(
+        *((_DWORD *)this + 2),
+        *((_DWORD *)this + 3),
+        50,
+        0,
+        a3);
+      WaitForSingleObject(*((HANDLE *)this + 1571), 0xFFFFFFFF);
+      CloseHandle(*((HANDLE *)this + 1571));
+      *((_DWORD *)this + 1571) = 0;
+      CFindTeacherTransaction::SendAnnounceChannel(this);
+    }
+    (*(void (__thiscall **)(_DWORD, _DWORD, int))(**((_DWORD **)this + 2) + 40))(
+      *((_DWORD *)this + 2),
+      *((_DWORD *)this + 3),
+      1000);
+    *a8 = *((_DWORD *)this + 11);
+    *((_DWORD *)this + 32) = 1;
+  }
+  return 1;
+}

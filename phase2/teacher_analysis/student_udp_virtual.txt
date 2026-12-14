@@ -1,0 +1,151 @@
+
+=== 0x004156E0 sub_4156E0 ===
+int __thiscall sub_4156E0(HANDLE *this)
+{
+  unsigned int Handle; // eax
+  DWORD TickCount; // ebx
+  __time64_t v4; // rax
+  unsigned int v5; // ebp
+  DWORD v6; // eax
+  unsigned int IpAddress; // eax
+  int v8; // edx
+  int v9; // eax
+  DWORD v10; // edi
+  unsigned int v12; // [esp-4h] [ebp-608h]
+  int v13; // [esp+18h] [ebp-5ECh]
+  int v14; // [esp+1Ch] [ebp-5E8h]
+  unsigned int v15; // [esp+20h] [ebp-5E4h] BYREF
+  _BYTE v16[4]; // [esp+24h] [ebp-5E0h] BYREF
+  int v17; // [esp+28h] [ebp-5DCh] BYREF
+  HANDLE hEvents[4]; // [esp+30h] [ebp-5D4h] BYREF
+  _BYTE v19[20]; // [esp+40h] [ebp-5C4h] BYREF
+  _DWORD v20[2]; // [esp+54h] [ebp-5B0h] BYREF
+  unsigned int v21; // [esp+5Ch] [ebp-5A8h]
+  _DWORD v22[357]; // [esp+60h] [ebp-5A4h]
+  int v23; // [esp+600h] [ebp-4h]
+
+  CNetworkEvent::CNetworkEvent((CNetworkEvent *)v16);
+  v23 = 0;
+  CNetworkEvent::Create((CNetworkEvent *)v16);
+  Handle = CUDPSocket::GetHandle((CUDPSocket *)(this + 18));
+  CNetworkEvent::Select((CNetworkEvent *)&v17, Handle);
+  hEvents[0] = *(this + 38);
+  hEvents[1] = CNetworkEvent::GetHandle((CNetworkEvent *)v16);
+  TickCount = GetTickCount();
+  v14 = 1;
+  v13 = 0;
+  v4 = _time64(nullptr);
+  v12 = v4 ^ ((_DWORD)*(this + 40) << 16);
+  hEvents[3] = (HANDLE)HIDWORD(v4);
+  srand(v12);
+  v5 = sub_414E00(600, 2400);
+  CIpAddress::CIpAddress((CIpAddress *)v19);
+  LOBYTE(v23) = 1;
+  do
+  {
+    v6 = WSAWaitForMultipleEvents(2u, hEvents, 0, 0x64u, 0);
+    if ( v6 )
+    {
+      if ( v6 == 1 )
+      {
+        CNetworkEvent::Reset((CNetworkEvent *)v16);
+        if ( CUDPSocket::Receive((CUDPSocket *)(this + 18), v20, 0x5A0u, &v15, (struct CIpAddress *)v19) )
+        {
+          IpAddress = CIpAddress::GetIpAddress((CIpAddress *)v19);
+          v8 = (int)*(this + 40);
+          if ( IpAddress != v8 )
+          {
+            if ( IpAddress )
+            {
+              if ( v20[0] == 1095061842 )
+              {
+                v9 = 0;
+                if ( v21 )
+                {
+                  while ( v22[v9] != v8 )
+                  {
+                    if ( ++v9 >= v21 )
+                      goto LABEL_15;
+                  }
+                  ++v13;
+                }
+              }
+              else
+              {
+                (*((void (__thiscall **)(HANDLE *, unsigned int, _DWORD *, unsigned int))*this + 3))(
+                  this,
+                  IpAddress,
+                  v20,
+                  v15);
+              }
+            }
+          }
+        }
+      }
+    }
+    else
+    {
+      v14 = 0;
+    }
+LABEL_15:
+    v10 = GetTickCount();
+    if ( v5 <= v10 - TickCount || v13 && v10 - TickCount >= 0x64 )
+    {
+      v5 = (*((int (__thiscall **)(HANDLE *))*this + 4))(this);
+      TickCount = v10;
+      v13 = 0;
+    }
+  }
+  while ( v14 );
+  LOBYTE(v23) = 0;
+  CIpAddress::~CIpAddress((CIpAddress *)v19);
+  v23 = -1;
+  CNetworkEvent::~CNetworkEvent((CNetworkEvent *)v16);
+  return 0;
+}
+
+
+=== 0x00415570 sub_415570 ===
+int __thiscall sub_415570(int this, int a2, unsigned int a3, const void *a4, size_t Size)
+{
+  int v5; // eax
+  _DWORD *v6; // esi
+  int v7; // edi
+  unsigned int v8; // ebx
+  unsigned int v10; // [esp-Ch] [ebp-54h]
+  unsigned int v12; // [esp+20h] [ebp-28h] BYREF
+  _BYTE v13[20]; // [esp+24h] [ebp-24h] BYREF
+  int v14; // [esp+44h] [ebp-4h]
+
+  v5 = a2;
+  if ( *(_DWORD *)(this + 140) != 2 || Size - 1 > 0x393 || !a3 || !a2 )
+    return 0;
+  v6 = (_DWORD *)(this + 1664);
+  *(_DWORD *)(this + 1664) = 1397966157;
+  v7 = 0;
+  *(_DWORD *)(this + 1668) = *(_DWORD *)(this + 156);
+  while ( 1 )
+  {
+    v8 = *(_DWORD *)(v5 + 4 * v7);
+    v6[2] = 1;
+    v6[3] = v8;
+    memcpy(v6 + 4, a4, Size);
+    CIpAddress::CIpAddress((CIpAddress *)v13, v8, *(_WORD *)(this + 168));
+    v10 = Size + 4 * v6[2] + 12;
+    v14 = 0;
+    CUDPSocket::Send((CUDPSocket *)(this + 4), v6, v10, &v12, (const struct CIpAddress *)v13);
+    v14 = -1;
+    CIpAddress::~CIpAddress((CIpAddress *)v13);
+    if ( ++v7 >= a3 )
+      break;
+    v5 = a2;
+  }
+  return 1;
+}
+
+
+=== 0x004156D0 sub_4156D0 ===
+DWORD __stdcall sub_4156D0(LPVOID lpThreadParameter)
+{
+  return (*(DWORD (__thiscall **)(LPVOID))(*(_DWORD *)lpThreadParameter + 8))(lpThreadParameter);
+}

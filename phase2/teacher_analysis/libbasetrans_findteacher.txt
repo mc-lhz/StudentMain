@@ -1,0 +1,466 @@
+LibBaseTrans find-teacher analysis
+Input: F:\Reverse\reverse\reverse_analysis\phase2\teacher_analysis\LibBaseTrans.dll
+
+=== KEY b'CANC' ===
+off=0x5CC3 EA=0x10005CC3
+off=0x6586 EA=0x10006586
+off=0x317B5 EA=0x100317B5
+off=0x31801 EA=0x10031801
+
+=== KEY b'OONC' ===
+off=0x58E6 EA=0x100058E6
+off=0x5BE5 EA=0x10005BE5
+
+=== KEY b'FINDTEACHER' ===
+off=0x2F238 EA=0x1002F238
+off=0x2F297 EA=0x1002F297
+off=0x35980 EA=0x10035980
+off=0x359EB EA=0x100359EB
+
+=== KEY b'FindTeacher' ===
+off=0x2B831 EA=0x1002B831
+off=0x2B859 EA=0x1002B859
+off=0x2BBC7 EA=0x1002BBC7
+off=0x2BBF6 EA=0x1002BBF6
+off=0x2C8AC EA=0x1002C8AC
+off=0x2C9D7 EA=0x1002C9D7
+off=0x2CF9D EA=0x1002CF9D
+off=0x2D110 EA=0x1002D110
+off=0x2D73D EA=0x1002D73D
+off=0x2D858 EA=0x1002D858
+off=0x2DE3B EA=0x1002DE3B
+off=0x2E1E5 EA=0x1002E1E5
+off=0x2E3C4 EA=0x1002E3C4
+off=0x2E7AB EA=0x1002E7AB
+off=0x2EC4F EA=0x1002EC4F
+off=0x2F103 EA=0x1002F103
+off=0x2F216 EA=0x1002F216
+off=0x2F275 EA=0x1002F275
+off=0x2F47C EA=0x1002F47C
+off=0x2FB87 EA=0x1002FB87
+off=0x2FD19 EA=0x1002FD19
+off=0x30439 EA=0x10030439
+off=0x305B6 EA=0x100305B6
+off=0x30C3F EA=0x10030C3F
+off=0x30D84 EA=0x10030D84
+off=0x31F0D EA=0x10031F0D
+off=0x32257 EA=0x10032257
+off=0x3229D EA=0x1003229D
+off=0x322DE EA=0x100322DE
+off=0x32326 EA=0x10032326
+off=0x32369 EA=0x10032369
+off=0x323AE EA=0x100323AE
+off=0x323F1 EA=0x100323F1
+off=0x32562 EA=0x10032562
+off=0x32A2F EA=0x10032A2F
+off=0x333D0 EA=0x100333D0
+off=0x33458 EA=0x10033458
+off=0x3348D EA=0x1003348D
+off=0x334C2 EA=0x100334C2
+off=0x3361E EA=0x1003361E
+off=0x33711 EA=0x10033711
+off=0x3374B EA=0x1003374B
+off=0x33914 EA=0x10033914
+off=0x33D55 EA=0x10033D55
+off=0x3415E EA=0x1003415E
+off=0x341D5 EA=0x100341D5
+off=0x34A0F EA=0x10034A0F
+off=0x34A41 EA=0x10034A41
+off=0x34F0A EA=0x10034F0A
+off=0x34F8F EA=0x10034F8F
+off=0x3548D EA=0x1003548D
+off=0x3552C EA=0x1003552C
+off=0x3595E EA=0x1003595E
+off=0x359C9 EA=0x100359C9
+off=0x365C0 EA=0x100365C0
+off=0x365E9 EA=0x100365E9
+
+=== DECOMPILE ?OnReceiveComplete@CPassiveFindTeacherTransaction@@UAEXPAXK@Z EA=0x10006520 ===
+void __thiscall CPassiveFindTeacherTransaction::OnReceiveComplete(
+        CPassiveFindTeacherTransaction *this,
+        _DWORD *a2,
+        unsigned int a3)
+{
+  struct _RTL_CRITICAL_SECTION *v4; // ebx
+  int v5; // eax
+  int v6; // eax
+  int v7; // eax
+  unsigned int v8; // edx
+  int HasChannel; // eax
+  struct tagFINDTEACHER_ANNOUNCE_AUTO_CONNECT *v10; // [esp-4h] [ebp-40h]
+  struct tagFINDTEACHER_ANNOUNCE_CHANNEL *v11; // [esp-4h] [ebp-40h]
+  struct _RTL_CRITICAL_SECTION *v12; // [esp+14h] [ebp-28h]
+  CPassiveFindTeacherTransaction *v13; // [esp+1Ch] [ebp-20h]
+  int v14; // [esp+20h] [ebp-1Ch]
+  int v15; // [esp+28h] [ebp-14h]
+
+  v4 = (struct _RTL_CRITICAL_SECTION *)((char *)this + 16);
+  v12 = (struct _RTL_CRITICAL_SECTION *)((char *)this + 16);
+  EnterCriticalSection((LPCRITICAL_SECTION)((char *)this + 16));
+  v5 = *a2;
+  if ( *a2 > 0x434E414Eu )
+  {
+    if ( v5 == 1129206100 )
+    {
+      if ( CPassiveFindTeacherTransaction::HasChannel(this, a2[7]) )
+        CPassiveFindTeacherTransaction::DeleteChannel(this, a2[7]);
+    }
+    else if ( v5 == 1129599562 )
+    {
+      CPassiveFindTeacherTransaction::ReportChannelRejectEvent(this, a2[7], a2[8], a2[9]);
+    }
+  }
+  else if ( *a2 == 1129201998 )
+  {
+    if ( !*((_DWORD *)this + 14) )
+    {
+      HasChannel = CPassiveFindTeacherTransaction::HasChannel(this, *((unsigned __int8 *)a2 + 28));
+      v11 = (struct tagFINDTEACHER_ANNOUNCE_CHANNEL *)(a2 + 7);
+      if ( HasChannel )
+      {
+        CPassiveFindTeacherTransaction::UpdateChannelLastAnnounce(this, v11);
+      }
+      else
+      {
+        CPassiveFindTeacherTransaction::InsertChannel(this, v11);
+        CPassiveFindTeacherTransaction::SendAskAccessible(this, a2[8]);
+      }
+    }
+  }
+  else if ( v5 == 1094926679 )
+  {
+    sub_1001B410();
+    v15 = *((_DWORD *)this + 19);
+    if ( !v13 || v13 != (CPassiveFindTeacherTransaction *)((char *)this + 72) )
+      invalid_parameter_noinfo();
+    if ( v14 != v15 )
+    {
+      v7 = *(_DWORD *)(sub_1001B560() + 4);
+      if ( !*(_DWORD *)(v7 + 12) )
+      {
+        v8 = *(_DWORD *)v7;
+        *(_DWORD *)(v7 + 12) = 1;
+        CPassiveFindTeacherTransaction::ReportChannelArriveEvent(this, (const wchar_t *)(v7 + 16), v8, a2[8]);
+      }
+    }
+    v4 = v12;
+  }
+  else if ( v5 == 1129201987 && *((_DWORD *)this + 14) )
+  {
+    v6 = CPassiveFindTeacherTransaction::HasChannel(this, *((unsigned __int8 *)a2 + 28));
+    v10 = (struct tagFINDTEACHER_ANNOUNCE_AUTO_CONNECT *)(a2 + 7);
+    if ( v6 )
+    {
+      CPassiveFindTeacherTransaction::UpdateChannelLastAnnounce(this, v10);
+    }
+    else
+    {
+      CPassiveFindTeacherTransaction::InsertChannel(this, v10);
+      CPassiveFindTeacherTransaction::SendAskAccessible(this, a2[8]);
+    }
+  }
+  LeaveCriticalSection(v4);
+}
+
+
+=== DECOMPILE ?InsertChannel@CPassiveFindTeacherTransaction@@IAEXPAUtagFINDTEACHER_ANNOUNCE_AUTO_CONNECT@@@Z EA=0x10007000 ===
+void __thiscall CPassiveFindTeacherTransaction::InsertChannel(
+        CPassiveFindTeacherTransaction *this,
+        struct tagFINDTEACHER_ANNOUNCE_AUTO_CONNECT *a2)
+{
+  char *v2; // esi
+  char *v3; // ebx
+  char *v4; // ebx
+  __int16 *v5; // eax
+  __int16 v6; // cx
+  char *v7; // ecx
+  char *v8; // [esp+14h] [ebp-14h] BYREF
+  char *v9; // [esp+18h] [ebp-10h]
+  char v10[12]; // [esp+1Ch] [ebp-Ch] BYREF
+
+  v2 = (char *)this + 72;
+  sub_1001B410();
+  v3 = *((char **)v2 + 1);
+  if ( !v8 || v8 != v2 )
+    invalid_parameter_noinfo();
+  if ( v9 == v3 )
+  {
+    v4 = (char *)malloc(0x58u);
+    *(_DWORD *)v4 = *((_DWORD *)a2 + 1);
+    *((_DWORD *)v4 + 1) = *((_BYTE *)a2 + 2) & 1;
+    *((_DWORD *)v4 + 2) = GetTickCount();
+    *((_DWORD *)v4 + 3) = 0;
+    *((_DWORD *)v4 + 20) = 1;
+    *((_DWORD *)v4 + 21) = *((_DWORD *)a2 + 2);
+    v5 = (__int16 *)((char *)a2 + 16);
+    do
+    {
+      v6 = *v5;
+      *(__int16 *)((char *)v5 + v4 - (char *)a2) = *v5;
+      ++v5;
+    }
+    while ( v6 );
+    v7 = (char *)*(unsigned __int8 *)a2;
+    v9 = v4;
+    v8 = v7;
+    sub_1001B2B0(v10, &v8);
+  }
+}
+
+
+=== DECOMPILE ?InsertChannel@CPassiveFindTeacherTransaction@@IAEXPAUtagFINDTEACHER_ANNOUNCE_CHANNEL@@@Z EA=0x10006E00 ===
+void __thiscall CPassiveFindTeacherTransaction::InsertChannel(
+        CPassiveFindTeacherTransaction *this,
+        struct tagFINDTEACHER_ANNOUNCE_CHANNEL *a2)
+{
+  char *v2; // esi
+  _DWORD *v3; // ebx
+  _DWORD *v4; // ebx
+  __int16 *v5; // eax
+  __int16 v6; // cx
+  char *v7; // eax
+  char *v8; // [esp+14h] [ebp-14h] BYREF
+  _DWORD *v9; // [esp+18h] [ebp-10h]
+  char v10[12]; // [esp+1Ch] [ebp-Ch] BYREF
+
+  v2 = (char *)this + 72;
+  sub_1001B410();
+  v3 = *((_DWORD **)v2 + 1);
+  if ( !v8 || v8 != v2 )
+    invalid_parameter_noinfo();
+  if ( v9 == v3 )
+  {
+    v4 = malloc(0x58u);
+    *v4 = *((_DWORD *)a2 + 1);
+    v4[1] = *((_BYTE *)a2 + 2) & 1;
+    v4[2] = GetTickCount();
+    v4[3] = 0;
+    v4[20] = 0;
+    v4[21] = 0;
+    v5 = (__int16 *)((char *)a2 + 8);
+    do
+    {
+      v6 = *v5;
+      *(__int16 *)((char *)v5 + (char *)(v4 + 4) - ((char *)a2 + 8)) = *v5;
+      ++v5;
+    }
+    while ( v6 );
+    v7 = (char *)*(unsigned __int8 *)a2;
+    v9 = v4;
+    v8 = v7;
+    sub_1001B2B0(v10, &v8);
+  }
+}
+
+
+=== DECOMPILE ?SendAskAccessible@CPassiveFindTeacherTransaction@@IAEXK@Z EA=0x10006B00 ===
+void __thiscall CPassiveFindTeacherTransaction::SendAskAccessible(
+        CPassiveFindTeacherTransaction *this,
+        unsigned int a2)
+{
+  int v3; // esi
+  unsigned __int16 v4; // ax
+  _DWORD *v5; // eax
+  _DWORD *v6; // ecx
+  _DWORD v7[8]; // [esp-14h] [ebp-20h] BYREF
+
+  v3 = (*(int (__thiscall **)(_DWORD))(**((_DWORD **)this + 2) + 48))(*((_DWORD *)this + 2));
+  if ( v3 )
+  {
+    (*(void (__thiscall **)(int, _DWORD))(*(_DWORD *)v3 + 20))(v3, *((_DWORD *)this + 3));
+    v4 = (*(int (__thiscall **)(_DWORD))(**((_DWORD **)this + 2) + 28))(*((_DWORD *)this + 2));
+    v7[7] = v7;
+    CIpAddress::CIpAddress((CIpAddress *)v7, a2, v4);
+    (*(void (__thiscall **)(int))(*(_DWORD *)v3 + 28))(v3);
+    v5 = (_DWORD *)(**(int (__thiscall ***)(int))v3)(v3);
+    *v5 = 1094926667;
+    v5[1] = 0x10000;
+    v5[2] = 4;
+    v6 = *((_DWORD **)this + 3);
+    v5[3] = *v6;
+    v5[4] = v6[1];
+    v5[5] = v6[2];
+    v5[6] = v6[3];
+    v5[7] = *((_DWORD *)this + 10);
+    (*(void (__thiscall **)(int, int))(*(_DWORD *)v3 + 8))(v3, v5[2] + 28);
+    (*(void (__thiscall **)(_DWORD, int))(**((_DWORD **)this + 2) + 52))(*((_DWORD *)this + 2), v3);
+  }
+}
+
+
+=== DECOMPILE ?Startup@CPassiveFindTeacherTransaction@@QAEHKPAUtagCLIENTID@@HK@Z EA=0x10006180 ===
+int __thiscall CPassiveFindTeacherTransaction::Startup(
+        CPassiveFindTeacherTransaction *this,
+        unsigned int a2,
+        struct tagCLIENTID *a3,
+        int a4,
+        unsigned int a5)
+{
+  __int16 v7; // dx
+
+  if ( *((_DWORD *)this + 11) )
+    return 1;
+  *((_DWORD *)this + 10) = a2;
+  *((_DWORD *)this + 16) = *(_DWORD *)a3;
+  v7 = *((_WORD *)a3 + 2);
+  *((_DWORD *)this + 15) = a5;
+  *((_WORD *)this + 34) = v7;
+  *((_DWORD *)this + 14) = a4;
+  CPassiveFindTeacherTransaction::CheckChannelLastAnnounceTime(this);
+  (*(void (__thiscall **)(_DWORD, _DWORD, int, _DWORD))(**((_DWORD **)this + 2) + 40))(
+    *((_DWORD *)this + 2),
+    *((_DWORD *)this + 3),
+    1000,
+    0);
+  *((_DWORD *)this + 11) = 1;
+  return 1;
+}
+
+
+=== DECOMPILE ?SetLogIn@CPassiveFindTeacherTransaction@@QAEXHK@Z EA=0x100062C0 ===
+void __thiscall CPassiveFindTeacherTransaction::SetLogIn(CPassiveFindTeacherTransaction *this, int a2, unsigned int a3)
+{
+  struct _RTL_CRITICAL_SECTION *v4; // edi
+
+  v4 = (struct _RTL_CRITICAL_SECTION *)((char *)this + 16);
+  EnterCriticalSection((LPCRITICAL_SECTION)((char *)this + 16));
+  *((_DWORD *)this + 12) = a2;
+  *((_DWORD *)this + 13) = a3;
+  LeaveCriticalSection(v4);
+}
+
+
+=== DECOMPILE ?CheckChannelLastAnnounceTime@CPassiveFindTeacherTransaction@@IAEXXZ EA=0x10006980 ===
+void __thiscall CPassiveFindTeacherTransaction::CheckChannelLastAnnounceTime(CPassiveFindTeacherTransaction *this)
+{
+  _DWORD *v2; // eax
+  int i; // ecx
+  int v4; // edi
+  char *v5; // esi
+  _DWORD *v6; // ebx
+  char *v7; // ebp
+  int v8; // ebp
+  int *v9; // ebx
+  int v10; // edi
+  int v11; // esi
+  int v12; // esi
+  int (__thiscall ***v13)(_DWORD); // eax
+  int (__thiscall ***v14)(_DWORD); // edi
+  _DWORD *v15; // eax
+  int v16; // [esp+10h] [ebp-2018h]
+  char *v17; // [esp+14h] [ebp-2014h]
+  int v18; // [esp+14h] [ebp-2014h]
+  int v19; // [esp+18h] [ebp-2010h]
+  int v21; // [esp+20h] [ebp-2008h] BYREF
+  int v22; // [esp+24h] [ebp-2004h]
+  _BYTE v23[8192]; // [esp+28h] [ebp-2000h] BYREF
+
+  v16 = 0;
+  v2 = v23;
+  for ( i = 1023; i >= 0; --i )
+  {
+    *v2 = 0;
+    v2[1] = 0;
+    v2 += 2;
+  }
+  v4 = **((_DWORD **)this + 19);
+  v5 = (char *)this + 72;
+  v19 = v4;
+  v17 = v5;
+  v6 = v23;
+  while ( 1 )
+  {
+    v7 = (char *)this + 72;
+    v22 = *((_DWORD *)this + 19);
+    if ( !v5 || v5 != v7 )
+      invalid_parameter_noinfo();
+    if ( v4 == v22 )
+      break;
+    if ( !v5 )
+      invalid_parameter_noinfo();
+    if ( v4 == *((_DWORD *)v5 + 1) )
+      invalid_parameter_noinfo();
+    v8 = *(_DWORD *)(v4 + 16);
+    if ( GetTickCount() - *(_DWORD *)(v8 + 8) > 0x2710 )
+    {
+      ++v16;
+      *v6 = v5;
+      v6[1] = v4;
+      v6 += 2;
+    }
+    sub_1001E7C0();
+    v4 = v19;
+    v5 = v17;
+  }
+  if ( v16 )
+  {
+    v9 = (int *)v23;
+    do
+    {
+      v10 = *v9;
+      v11 = v9[1];
+      if ( !*v9 )
+        invalid_parameter_noinfo();
+      if ( v11 == *(_DWORD *)(v10 + 4) )
+        invalid_parameter_noinfo();
+      v18 = *(_DWORD *)(v11 + 12);
+      if ( v11 == *(_DWORD *)(v10 + 4) )
+        invalid_parameter_noinfo();
+      free(*(void **)(v11 + 16));
+      sub_1001E3C0(v7, (int)&v21, v10, v11);
+      v12 = (***((int (__thiscall ****)(_DWORD))this + 2))(*((_DWORD *)this + 2));
+      v13 = (int (__thiscall ***)(_DWORD))(*(int (__thiscall **)(int, int, _DWORD))(*(_DWORD *)v12 + 12))(v12, 84, 0);
+      v14 = v13;
+      if ( v13 )
+      {
+        v15 = (_DWORD *)(**v13)(v13);
+        *v15 = -2147483640;
+        v15[1] = 76;
+        v15[2] = v18;
+        (*(void (__thiscall **)(int, int (__thiscall ***)(_DWORD)))(*(_DWORD *)v12 + 20))(v12, v14);
+        (*(void (__thiscall **)(int))(*(_DWORD *)v12 + 8))(v12);
+      }
+      v9 += 2;
+      --v16;
+    }
+    while ( v16 );
+  }
+}
+
+
+=== DECOMPILE ?ReportChannelArriveEvent@CPassiveFindTeacherTransaction@@IAEXPB_WKK@Z EA=0x100066C0 ===
+void __thiscall CPassiveFindTeacherTransaction::ReportChannelArriveEvent(
+        CPassiveFindTeacherTransaction *this,
+        const wchar_t *a2,
+        unsigned int a3,
+        unsigned int a4)
+{
+  int v4; // edi
+  int (__thiscall ***v5)(_DWORD); // esi
+  _DWORD *v6; // eax
+  const wchar_t *v7; // ecx
+  int v8; // edx
+  wchar_t v9; // ax
+
+  v4 = (***((int (__thiscall ****)(_DWORD))this + 2))(*((_DWORD *)this + 2));
+  v5 = (int (__thiscall ***)(_DWORD))(*(int (__thiscall **)(int, int, _DWORD))(*(_DWORD *)v4 + 12))(v4, 84, 0);
+  if ( v5 )
+  {
+    v6 = (_DWORD *)(**v5)(v5);
+    *v6 = -2147483642;
+    v6[1] = 76;
+    v6[4] = a3;
+    v6[2] = a4;
+    v7 = a2;
+    v8 = (char *)(v6 + 5) - (char *)a2;
+    do
+    {
+      v9 = *v7;
+      *(const wchar_t *)((char *)v7 + v8) = *v7;
+      ++v7;
+    }
+    while ( v9 );
+    (*(void (__thiscall **)(int, int (__thiscall ***)(_DWORD)))(*(_DWORD *)v4 + 20))(v4, v5);
+    (*(void (__thiscall **)(int))(*(_DWORD *)v4 + 8))(v4);
+  }
+}
